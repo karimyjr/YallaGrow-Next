@@ -28,6 +28,11 @@ export interface NavItem {
   badge?: number | string
   /** Optional colored dot (e.g. sky / purple / green) shown left of label in expanded. */
   dot?: 'sky' | 'purple' | 'green' | 'orange'
+  /** Optional nested child items. When present, the item renders a disclosure
+   *  chevron and expands/collapses to reveal the children, indented. Children
+   *  can't have children of their own (one level only — keeps the sidebar
+   *  from turning into a file tree). */
+  children?: NavItem[]
 }
 
 export interface NavGroup {
@@ -119,6 +124,27 @@ export default function GlassSidebar({
   const collapsed = override ?? storedCollapsed
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchQ, setSearchQ] = useState('')
+
+  // Which items with children are currently expanded. Auto-expands the
+  // parent of whichever item is currently active so the user doesn't have
+  // to click to see where they are.
+  const autoExpanded = new Set<string>()
+  for (const g of groups) {
+    for (const it of g.items) {
+      if (it.children?.some(c => c.id === activeId)) autoExpanded.add(it.id)
+      if (it.id === activeId && it.children?.length) autoExpanded.add(it.id)
+    }
+  }
+  const [manualExpanded, setManualExpanded] = useState<Set<string>>(new Set())
+  const expandedIds = new Set<string>([...autoExpanded, ...manualExpanded])
+  const toggleExpanded = (id: string) => {
+    setManualExpanded(prev => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
 
   const toggle = () => {
     const next = !collapsed
@@ -245,47 +271,18 @@ export default function GlassSidebar({
           {groups.map((group, gi) => (
             <div key={gi} className="gs-group">
               {group.label && <div className="gs-group-label">{group.label}</div>}
-              {group.items.map(item => {
-                const isActive = item.id === activeId
-                const inner = (
-                  <>
-                    <span className="gs-item-icon" aria-hidden="true">
-                      <Icon name={item.icon} size={16} />
-                    </span>
-                    <span className="gs-item-label">{item.label}</span>
-                    {item.dot && <span className={`gs-item-dot gs-dot-${item.dot}`} aria-hidden="true" />}
-                    {item.badge != null && String(item.badge) !== '0' && (
-                      <span className="gs-item-badge">{item.badge}</span>
-                    )}
-                  </>
-                )
-                if (item.href) {
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      onClick={closeMobile}
-                      className={`gs-item ${isActive ? 'gs-item-active' : ''}`}
-                      aria-current={isActive ? 'page' : undefined}
-                      title={collapsed ? item.label : undefined}
-                    >
-                      {inner}
-                    </Link>
-                  )
-                }
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => { onSelect?.(item.id); closeMobile() }}
-                    className={`gs-item ${isActive ? 'gs-item-active' : ''}`}
-                    aria-current={isActive ? 'page' : undefined}
-                    title={collapsed ? item.label : undefined}
-                  >
-                    {inner}
-                  </button>
-                )
-              })}
+              {group.items.map(item => (
+                <NavItemNode
+                  key={item.id}
+                  item={item}
+                  activeId={activeId}
+                  collapsed={collapsed}
+                  onSelect={onSelect}
+                  closeMobile={closeMobile}
+                  expanded={expandedIds.has(item.id)}
+                  onToggle={() => toggleExpanded(item.id)}
+                />
+              ))}
             </div>
           ))}
         </nav>
@@ -604,6 +601,71 @@ export default function GlassSidebar({
           transition: opacity 0.2s, transform 0.2s;
         }
 
+        /* ── CHEVRON on items with children ── */
+        .gs-chev {
+          flex: none;
+          width: 20px;
+          height: 20px;
+          display: ${collapsed ? 'none' : 'grid'};
+          place-items: center;
+          background: transparent;
+          border: 0;
+          border-radius: 5px;
+          color: rgba(255,255,255,0.5);
+          cursor: pointer;
+          transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), background 0.15s, color 0.15s;
+        }
+        .gs-chev:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .gs-item-active .gs-chev { color: rgba(10,15,26,0.6); }
+        .gs-item-active .gs-chev:hover { background: rgba(0,0,0,0.08); color: #0a0f1a; }
+        .gs-chev-open { transform: rotate(-180deg); }
+
+        /* ── CHILDREN of expandable items ── */
+        .gs-children {
+          display: ${collapsed ? 'none' : 'flex'};
+          flex-direction: column;
+          gap: 1px;
+          margin: 3px 0 6px 18px;
+          padding-left: 10px;
+          border-left: 1px solid rgba(255,255,255,0.08);
+          position: relative;
+        }
+        .gs-child {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          padding: 6px 8px;
+          border-radius: 7px;
+          font-size: 0.74rem;
+          font-weight: 500;
+          color: rgba(255,255,255,0.58);
+          background: transparent;
+          border: 1px solid transparent;
+          cursor: pointer;
+          text-align: left;
+          text-decoration: none;
+          font-family: inherit;
+          transition: background 0.15s, color 0.15s;
+          position: relative;
+        }
+        .gs-child:hover { background: rgba(255,255,255,0.04); color: #fff; }
+        .gs-child-active {
+          background: linear-gradient(180deg, rgba(16,161,219,0.14), rgba(16,161,219,0.05));
+          color: #fff;
+          border-color: rgba(16,161,219,0.25);
+        }
+        .gs-child-rail {
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.3);
+          flex: none;
+          transition: background 0.15s, transform 0.15s;
+        }
+        .gs-child:hover .gs-child-rail { background: var(--sky); transform: scale(1.3); }
+        .gs-child-active .gs-child-rail { background: var(--sky); box-shadow: 0 0 6px rgba(16,161,219,0.8); }
+        .gs-child-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
         /* ── FOOTER ── */
         .gs-footer {
           display: flex;
@@ -784,6 +846,118 @@ export default function GlassSidebar({
           }
         }
       `}</style>
+    </>
+  )
+}
+
+/* ──────── Nav item (recursive one level) ──────── */
+
+interface NavItemNodeProps {
+  item: NavItem
+  activeId?: string
+  collapsed: boolean
+  onSelect?: (id: string) => void
+  closeMobile: () => void
+  expanded: boolean
+  onToggle: () => void
+}
+
+function NavItemNode({ item, activeId, collapsed, onSelect, closeMobile, expanded, onToggle }: NavItemNodeProps) {
+  const isActive = item.id === activeId
+  const hasChildren = !!item.children?.length
+
+  const inner = (
+    <>
+      <span className="gs-item-icon" aria-hidden="true">
+        <Icon name={item.icon} size={16} />
+      </span>
+      <span className="gs-item-label">{item.label}</span>
+      {item.dot && <span className={`gs-item-dot gs-dot-${item.dot}`} aria-hidden="true" />}
+      {item.badge != null && String(item.badge) !== '0' && (
+        <span className="gs-item-badge">{item.badge}</span>
+      )}
+      {hasChildren && (
+        <button
+          type="button"
+          className={`gs-chev ${expanded ? 'gs-chev-open' : ''}`}
+          onClick={e => { e.preventDefault(); e.stopPropagation(); onToggle() }}
+          aria-label={expanded ? 'Collapse section' : 'Expand section'}
+          aria-expanded={expanded}
+        >
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      )}
+    </>
+  )
+
+  const parentEl = item.href ? (
+    <Link
+      href={item.href}
+      onClick={closeMobile}
+      className={`gs-item ${isActive ? 'gs-item-active' : ''}`}
+      aria-current={isActive ? 'page' : undefined}
+      title={collapsed ? item.label : undefined}
+    >
+      {inner}
+    </Link>
+  ) : (
+    <button
+      type="button"
+      onClick={() => {
+        if (hasChildren) onToggle()
+        onSelect?.(item.id)
+        closeMobile()
+      }}
+      className={`gs-item ${isActive ? 'gs-item-active' : ''}`}
+      aria-current={isActive ? 'page' : undefined}
+      title={collapsed ? item.label : undefined}
+    >
+      {inner}
+    </button>
+  )
+
+  return (
+    <>
+      {parentEl}
+      {hasChildren && expanded && !collapsed && (
+        <div className="gs-children" role="group" aria-label={`${item.label} sub-items`}>
+          {item.children!.map(child => {
+            const childActive = child.id === activeId
+            const childInner = (
+              <>
+                <span className="gs-child-rail" aria-hidden="true" />
+                <span className="gs-child-label">{child.label}</span>
+                {child.badge != null && String(child.badge) !== '0' && (
+                  <span className="gs-item-badge">{child.badge}</span>
+                )}
+              </>
+            )
+            return child.href ? (
+              <Link
+                key={child.id}
+                href={child.href}
+                onClick={closeMobile}
+                className={`gs-child ${childActive ? 'gs-child-active' : ''}`}
+                aria-current={childActive ? 'page' : undefined}
+              >
+                {childInner}
+              </Link>
+            ) : (
+              <button
+                key={child.id}
+                type="button"
+                onClick={() => { onSelect?.(child.id); closeMobile() }}
+                className={`gs-child ${childActive ? 'gs-child-active' : ''}`}
+                aria-current={childActive ? 'page' : undefined}
+              >
+                {childInner}
+              </button>
+            )
+          })}
+        </div>
+      )}
     </>
   )
 }

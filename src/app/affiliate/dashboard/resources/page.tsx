@@ -148,6 +148,7 @@ If not, no worries at all.
   // ─── Channel matrix ─── benchmarks with their sources.
   const channels = [
     {
+      anchor: 'ch-whatsapp',
       name: 'WhatsApp (personal or Business)',
       replyRate: '1–5% true cold · 8–15% semi-warm',
       openRate: '90–98%',
@@ -159,6 +160,7 @@ If not, no worries at all.
       source: 'sulsaly',
     },
     {
+      anchor: 'ch-ig',
       name: 'Instagram DM',
       replyRate: '8–15% personalized · <3% generic',
       openRate: 'Unknown — likely 60–80%',
@@ -170,6 +172,7 @@ If not, no worries at all.
       source: 'phantom-ig',
     },
     {
+      anchor: 'ch-face',
       name: 'Face-to-face walk-in',
       replyRate: 'No clean benchmark · best conversion if owner is present',
       openRate: '100% (you\'re standing there)',
@@ -181,6 +184,7 @@ If not, no worries at all.
       source: 'inc',
     },
     {
+      anchor: 'ch-phone',
       name: 'Phone call',
       replyRate: '15–25% pickup for Lebanese cold numbers · 2–8% conversation-to-interest',
       openRate: 'Rings once',
@@ -192,6 +196,7 @@ If not, no worries at all.
       source: 'phantom-stats',
     },
     {
+      anchor: 'ch-email',
       name: 'Email',
       replyRate: '1–2% generic · 3–5% personalized · 8–12% hyper-personalized (video/Loom)',
       openRate: '21–35% in 2026',
@@ -400,7 +405,7 @@ If not, no worries at all.
       </div>
 
       {/* 1. Where to find leads */}
-      <SectionTitle title="1. Where to find leads" subtitle="Ranked by yield for Lebanese SMBs. Burn free sources first before going cold." />
+      <SectionTitle id="leads" title="1. Where to find leads" subtitle="Ranked by yield for Lebanese SMBs. Burn free sources first before going cold." />
       <div style={{ display: 'grid', gap: '10px', marginBottom: '36px' }}>
         {leadSources.map((s, i) => (
           <LeadSourceCard key={i} index={i + 1} {...s} />
@@ -408,13 +413,17 @@ If not, no worries at all.
       </div>
 
       {/* 2. Pick the channel */}
-      <SectionTitle title="2. Pick the channel" subtitle="2026 industry benchmarks. Match the channel to the business, don't blast one thing everywhere." />
+      <SectionTitle id="channels" title="2. Pick the channel" subtitle="2026 industry benchmarks. Match the channel to the business, don't blast one thing everywhere." />
       <div style={{ display: 'grid', gap: '12px', marginBottom: '36px' }}>
-        {channels.map(c => <ChannelCard key={c.name} {...c} />)}
+        {channels.map(c => (
+          <div key={c.name} id={c.anchor} style={{ scrollMarginTop: '24px' }}>
+            <ChannelCard {...c} />
+          </div>
+        ))}
       </div>
 
       {/* 3. Timing */}
-      <SectionTitle title="3. When to send" subtitle="Beirut time. Industry data + Lebanese market norms." />
+      <SectionTitle id="timing" title="3. When to send" subtitle="Beirut time. Industry data + Lebanese market norms." />
       <div style={{
         padding: '18px 20px',
         background: 'linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01))',
@@ -455,19 +464,23 @@ If not, no worries at all.
       </div>
 
       {/* 4. Scripts */}
-      <SectionTitle title="4. Copy-paste scripts" subtitle="Your referral link is baked into each. Replace [BRACKETED] with real details. Never leave the brackets in." />
+      <SectionTitle id="scripts" title="4. Copy-paste scripts" subtitle="Your referral link is baked into each. Replace [BRACKETED] with real details. Never leave the brackets in." />
       <div style={{ display: 'grid', gap: '12px', marginBottom: '36px' }}>
-        {templates.map(t => <TemplateCard key={t.id} {...t} />)}
+        {templates.map(t => (
+          <div key={t.id} id={`script-${t.id}`} style={{ scrollMarginTop: '24px' }}>
+            <TemplateCard {...t} />
+          </div>
+        ))}
       </div>
 
       {/* 5. Objections */}
-      <SectionTitle title="5. Handling the real objections" subtitle="The seven answers Lebanese SMBs actually give. Memorize these." />
+      <SectionTitle id="objections" title="5. Handling the real objections" subtitle="The seven answers Lebanese SMBs actually give. Memorize these." />
       <div style={{ display: 'grid', gap: '10px', marginBottom: '36px' }}>
         {objections.map((o, i) => <ObjectionCard key={i} {...o} />)}
       </div>
 
       {/* 6. Don'ts */}
-      <SectionTitle title="6. What NOT to do" subtitle="Each of these drops your reply rate below 1% and burns your number." />
+      <SectionTitle id="dont" title="6. What NOT to do" subtitle="Each of these drops your reply rate below 1% and burns your number." />
       <div style={{
         padding: '18px 20px',
         background: 'linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.02))',
@@ -491,7 +504,7 @@ If not, no worries at all.
       </div>
 
       {/* 7. Pitch cheat-sheet */}
-      <SectionTitle title="7. Pitch cheat-sheet" subtitle="Rules of thumb when someone asks you what YallaGrow is." />
+      <SectionTitle id="pitch" title="7. Pitch cheat-sheet" subtitle="Rules of thumb when someone asks you what YallaGrow is." />
       <div style={{
         padding: '4px 0',
         background: 'linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01))',
@@ -516,7 +529,7 @@ If not, no worries at all.
       </div>
 
       {/* 8. FAQ */}
-      <SectionTitle title="8. FAQ" subtitle="The questions affiliates ask most." />
+      <SectionTitle id="faq" title="8. FAQ" subtitle="The questions affiliates ask most." />
       <div style={{ display: 'grid', gap: '10px', marginBottom: '36px' }}>
         {faqs.map((f, i) => <FaqCard key={i} q={f.q} a={f.a} />)}
       </div>
@@ -612,6 +625,8 @@ function TemplateCard({ title, context, body, channel }: TemplateCardProps) {
 }
 
 interface ChannelCardProps {
+  anchor?: string
+  source?: string
   name: string
   replyRate: string
   openRate: string

@@ -69,10 +69,20 @@ export function PageHeader({ eyebrow, title, subtitle, right }: {
   )
 }
 
-/** Section title like the referrals table heading. */
-export function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+/** Section title like the referrals table heading.
+ *  Pass `id` to make it a hash-navigable anchor — the sidebar deep-links
+ *  into these via /affiliate/dashboard/resources#<id>. scroll-margin-top
+ *  on the wrapper leaves clearance so the heading isn't pinned to the
+ *  very top of the viewport when scrolled to. */
+export function SectionTitle({ id, title, subtitle }: { id?: string; title: string; subtitle?: string }) {
   return (
-    <div style={{ marginBottom: '12px' }}>
+    <div
+      id={id}
+      style={{
+        marginBottom: '12px',
+        scrollMarginTop: '24px',
+      }}
+    >
       <h2 style={{ fontFamily: 'Syne,sans-serif', fontSize: '1.05rem', fontWeight: 700, color: 'var(--white)', letterSpacing: '-0.3px', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
         <span style={{ display: 'inline-block', width: '3px', height: '16px', background: 'var(--sky)', borderRadius: '2px', boxShadow: '0 0 8px rgba(16,161,219,0.5)' }} />
         {title}
