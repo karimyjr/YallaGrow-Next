@@ -145,14 +145,16 @@ export default function AffiliateDashboardLayout({ children }: { children: React
         <div
           className="aff-content"
           style={{
-            paddingLeft: `calc(var(--yg-sidebar-width, ${GLASS_SIDEBAR_WIDTH_EXPANDED}px) + 24px)`,
-            paddingRight: '24px',
-            paddingTop: '32px',
-            paddingBottom: '60px',
+            paddingLeft: `calc(var(--yg-sidebar-width, ${GLASS_SIDEBAR_WIDTH_EXPANDED}px) + 28px)`,
+            paddingRight: '28px',
+            paddingTop: '24px',
+            paddingBottom: '48px',
             position: 'relative',
             zIndex: 1,
             transition: 'padding-left 0.38s cubic-bezier(0.22, 1, 0.36, 1)',
-            maxWidth: '1200px',
+            // Removed the 1200px cap — it was pinning content to the left
+            // and leaving a huge black void on 1440+ screens. Bento grid
+            // below handles its own layout within the full width.
           }}
         >
           {children}
