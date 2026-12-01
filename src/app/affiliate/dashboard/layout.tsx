@@ -17,19 +17,17 @@ import AffiliateLogin from '@/components/affiliate/AffiliateLogin'
 const ROOT_PATH = '/affiliate/dashboard'
 const RES = '/affiliate/dashboard/resources'
 
-// Sections the sub-nav deep-links into. Keeping this as a set means the
-// active-item resolver stays O(1) and typo-safe.
-const RES_TOP_SECTIONS = new Set(['leads', 'channels', 'scripts', 'timing', 'objections', 'dont', 'pitch', 'faq'])
-
-/** Turn a hash fragment into the matching sidebar item id. Children win
- *  over parents (e.g. #ch-whatsapp → 'ch-whatsapp', not 'res-channels'). */
-function resolveResourceActiveId(hash: string): string {
-  if (!hash) return 'res-leads'
-  // Exact match on a child id (channel or script) → own id.
-  if (hash.startsWith('ch-') || hash.startsWith('script-') || hash.startsWith('leads-')) return hash
-  // Top-level section → prefixed id.
-  if (RES_TOP_SECTIONS.has(hash)) return `res-${hash}`
-  return 'res-leads'
+/** Map playbook sub-route segment → the sidebar item id for its top-level
+ *  parent. Used to resolve activeId when on /resources/<segment>. */
+const RES_SUBROUTE_TO_ID: Record<string, string> = {
+  leads: 'res-leads',
+  channels: 'res-channels',
+  scripts: 'res-scripts',
+  timing: 'res-timing',
+  objections: 'res-objections',
+  dont: 'res-dont',
+  pitch: 'res-pitch',
+  faq: 'res-faq',
 }
 
 /** window.location.hash, kept in sync with the browser. Returns the hash
@@ -62,48 +60,52 @@ const GROUPS: NavGroup[] = [
   {
     label: 'The playbook',
     items: [
+      // Each top-level item routes to its own sub-page. Children, where
+      // present, deep-link to anchors WITHIN that sub-page — since each
+      // sub-page is short (one section), the scroll is instant and the
+      // "glitch" of jumping within a 2000-line parent page is gone.
       {
         id: 'res-leads', icon: 'search', label: 'Find leads',
-        href: `${RES}#leads`,
+        href: `${RES}/leads`,
         children: [
-          { id: 'leads-ig',       icon: 'search', label: 'Instagram tags',    href: `${RES}#leads` },
-          { id: 'leads-delivery', icon: 'search', label: 'Delivery apps',     href: `${RES}#leads` },
-          { id: 'leads-maps',     icon: 'search', label: 'Google Maps',       href: `${RES}#leads` },
-          { id: 'leads-walk',     icon: 'search', label: 'Street walks',      href: `${RES}#leads` },
-          { id: 'leads-yp',       icon: 'search', label: 'Yellow Pages LB',   href: `${RES}#leads` },
-          { id: 'leads-fb',       icon: 'search', label: 'Facebook groups',   href: `${RES}#leads` },
-          { id: 'leads-net',      icon: 'search', label: 'Your network',      href: `${RES}#leads` },
+          { id: 'leads-instagram',    icon: 'search', label: 'Instagram tags',    href: `${RES}/leads#leads-instagram` },
+          { id: 'leads-delivery',     icon: 'search', label: 'Delivery apps',     href: `${RES}/leads#leads-delivery` },
+          { id: 'leads-maps',         icon: 'search', label: 'Google Maps',       href: `${RES}/leads#leads-maps` },
+          { id: 'leads-walks',        icon: 'search', label: 'Street walks',      href: `${RES}/leads#leads-walks` },
+          { id: 'leads-yellow-pages', icon: 'search', label: 'Yellow Pages LB',   href: `${RES}/leads#leads-yellow-pages` },
+          { id: 'leads-facebook',     icon: 'search', label: 'Facebook groups',   href: `${RES}/leads#leads-facebook` },
+          { id: 'leads-network',      icon: 'search', label: 'Your network',      href: `${RES}/leads#leads-network` },
         ],
       },
       {
         id: 'res-channels', icon: 'sparkle', label: 'Channels',
-        href: `${RES}#channels`,
+        href: `${RES}/channels`,
         children: [
-          { id: 'ch-whatsapp', icon: 'sparkle', label: 'WhatsApp',      href: `${RES}#ch-whatsapp` },
-          { id: 'ch-ig',       icon: 'sparkle', label: 'Instagram DM',  href: `${RES}#ch-ig` },
-          { id: 'ch-face',     icon: 'sparkle', label: 'Face-to-face',  href: `${RES}#ch-face` },
-          { id: 'ch-phone',    icon: 'sparkle', label: 'Phone call',    href: `${RES}#ch-phone` },
-          { id: 'ch-email',    icon: 'sparkle', label: 'Email',         href: `${RES}#ch-email` },
+          { id: 'ch-whatsapp', icon: 'sparkle', label: 'WhatsApp',      href: `${RES}/channels#ch-whatsapp` },
+          { id: 'ch-ig',       icon: 'sparkle', label: 'Instagram DM',  href: `${RES}/channels#ch-ig` },
+          { id: 'ch-face',     icon: 'sparkle', label: 'Face-to-face',  href: `${RES}/channels#ch-face` },
+          { id: 'ch-phone',    icon: 'sparkle', label: 'Phone call',    href: `${RES}/channels#ch-phone` },
+          { id: 'ch-email',    icon: 'sparkle', label: 'Email',         href: `${RES}/channels#ch-email` },
         ],
       },
       {
         id: 'res-scripts', icon: 'edit', label: 'Scripts',
-        href: `${RES}#scripts`,
+        href: `${RES}/scripts`,
         children: [
-          { id: 'script-whatsapp-first', icon: 'edit', label: 'WhatsApp — first',   href: `${RES}#script-whatsapp-first` },
-          { id: 'script-ig-warmed',      icon: 'edit', label: 'Instagram — warmed', href: `${RES}#script-ig-warmed` },
-          { id: 'script-ig-cold',        icon: 'edit', label: 'Instagram — cold',   href: `${RES}#script-ig-cold` },
-          { id: 'script-face-to-face',   icon: 'edit', label: 'Face-to-face',       href: `${RES}#script-face-to-face` },
-          { id: 'script-phone-opener',   icon: 'edit', label: 'Phone opener',       href: `${RES}#script-phone-opener` },
-          { id: 'script-followup-day3',  icon: 'edit', label: 'Day-3 follow-up',    href: `${RES}#script-followup-day3` },
-          { id: 'script-email-formal',   icon: 'edit', label: 'Email — formal',     href: `${RES}#script-email-formal` },
+          { id: 'script-whatsapp-first', icon: 'edit', label: 'WhatsApp — first',   href: `${RES}/scripts#script-whatsapp-first` },
+          { id: 'script-ig-warmed',      icon: 'edit', label: 'Instagram — warmed', href: `${RES}/scripts#script-ig-warmed` },
+          { id: 'script-ig-cold',        icon: 'edit', label: 'Instagram — cold',   href: `${RES}/scripts#script-ig-cold` },
+          { id: 'script-face-to-face',   icon: 'edit', label: 'Face-to-face',       href: `${RES}/scripts#script-face-to-face` },
+          { id: 'script-phone-opener',   icon: 'edit', label: 'Phone opener',       href: `${RES}/scripts#script-phone-opener` },
+          { id: 'script-followup-day3',  icon: 'edit', label: 'Day-3 follow-up',    href: `${RES}/scripts#script-followup-day3` },
+          { id: 'script-email-formal',   icon: 'edit', label: 'Email — formal',     href: `${RES}/scripts#script-email-formal` },
         ],
       },
-      { id: 'res-timing',     icon: 'bar-chart', label: 'When to send',   href: `${RES}#timing` },
-      { id: 'res-objections', icon: 'brain',     label: 'Objections',     href: `${RES}#objections` },
-      { id: 'res-dont',       icon: 'close',     label: 'What NOT to do', href: `${RES}#dont` },
-      { id: 'res-pitch',      icon: 'star',      label: 'Pitch sheet',    href: `${RES}#pitch` },
-      { id: 'res-faq',        icon: 'brain',     label: 'FAQ',            href: `${RES}#faq` },
+      { id: 'res-timing',     icon: 'bar-chart', label: 'When to send',   href: `${RES}/timing` },
+      { id: 'res-objections', icon: 'brain',     label: 'Objections',     href: `${RES}/objections` },
+      { id: 'res-dont',       icon: 'close',     label: 'What NOT to do', href: `${RES}/dont` },
+      { id: 'res-pitch',      icon: 'star',      label: 'Pitch sheet',    href: `${RES}/pitch` },
+      { id: 'res-faq',        icon: 'brain',     label: 'FAQ',            href: `${RES}/faq` },
     ],
   },
 ]
@@ -167,20 +169,28 @@ export default function AffiliateDashboardLayout({ children }: { children: React
   }
 
   // Logged in — provide context, render sidebar + content frame.
-  let activeId: string
+  // activeId resolution:
+  //   /referrals*                    → 'referrals'
+  //   /payouts*                      → 'payouts'
+  //   /resources (index)             → no highlight (undefined)
+  //   /resources/<segment>           → 'res-<segment>' (parent highlighted)
+  //   /resources/<segment>#<anchor>  → the anchor id (child highlighted)
+  //   anything else                  → 'overview'
+  let activeId: string | undefined
   if (pathname.startsWith('/affiliate/dashboard/referrals')) {
     activeId = 'referrals'
   } else if (pathname.startsWith('/affiliate/dashboard/payouts')) {
     activeId = 'payouts'
-  } else if (pathname.startsWith('/affiliate/dashboard/resources')) {
-    // On resources, the active item is the child matching the hash if any,
-    // falling back to the top-level section parent.
-    if (hash) {
-      // Matches on exact anchor id (ch-whatsapp, script-whatsapp-first, …)
-      activeId = resolveResourceActiveId(hash)
-    } else {
-      activeId = 'res-leads'  // first section
-    }
+  } else if (pathname.startsWith('/affiliate/dashboard/resources/')) {
+    // Extract the segment after /resources/.
+    const seg = pathname.split('/affiliate/dashboard/resources/')[1]?.split('/')[0] || ''
+    const parentId = RES_SUBROUTE_TO_ID[seg]
+    // Hash wins — e.g. /resources/channels#ch-whatsapp → 'ch-whatsapp'.
+    activeId = hash || parentId
+  } else if (pathname === '/affiliate/dashboard/resources') {
+    // Index page — no sub-item highlighted. Parent "playbook" group is
+    // the implicit location.
+    activeId = undefined
   } else {
     activeId = 'overview'
   }
