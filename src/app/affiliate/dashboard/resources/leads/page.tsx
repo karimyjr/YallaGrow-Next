@@ -9,7 +9,7 @@ import { ResourceShell, LinkBar, LeadSourceCard, LEAD_SOURCES, SourcesFooter } f
 export default function LeadsPage() {
   const { affiliate } = useAffiliate()
   const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://yallagrow.net'
-  const link = `${siteUrl}/?ref=${affiliate.ref_code}`
+  const link = `${siteUrl}/r/${affiliate.ref_code}`
 
   return (
     <ResourceShell

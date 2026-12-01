@@ -53,6 +53,7 @@ const GROUPS: NavGroup[] = [
     label: null,
     items: [
       { id: 'overview',  icon: 'home',      label: 'Overview',  href: '/affiliate/dashboard' },
+      { id: 'leads',     icon: 'briefcase', label: 'Leads',     href: '/affiliate/dashboard/leads' },
       { id: 'referrals', icon: 'handshake', label: 'Referrals', href: '/affiliate/dashboard/referrals' },
       { id: 'payouts',   icon: 'dollar',    label: 'Payouts',   href: '/affiliate/dashboard/payouts' },
     ],
@@ -181,6 +182,8 @@ export default function AffiliateDashboardLayout({ children }: { children: React
     activeId = 'referrals'
   } else if (pathname.startsWith('/affiliate/dashboard/payouts')) {
     activeId = 'payouts'
+  } else if (pathname.startsWith('/affiliate/dashboard/leads')) {
+    activeId = 'leads'
   } else if (pathname.startsWith('/affiliate/dashboard/resources/')) {
     // Extract the segment after /resources/.
     const seg = pathname.split('/affiliate/dashboard/resources/')[1]?.split('/')[0] || ''
@@ -228,7 +231,7 @@ export default function AffiliateDashboardLayout({ children }: { children: React
             ctaLabel: 'Copy',
             onClick: () => {
               const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://yallagrow.net'
-              navigator.clipboard.writeText(`${siteUrl}/?ref=${payload.affiliate.ref_code}`).catch(() => {})
+              navigator.clipboard.writeText(`${siteUrl}/r/${payload.affiliate.ref_code}`).catch(() => {})
             },
           }}
           search={{

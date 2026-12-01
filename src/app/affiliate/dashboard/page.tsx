@@ -19,6 +19,8 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { useAffiliate, statusColor } from '@/components/affiliate/AffiliateContext'
+import ActivityWidget from '@/components/affiliate/ActivityWidget'
+import ClickWidget from '@/components/affiliate/ClickWidget'
 
 const PAYOUT_THRESHOLD = 25
 const PROJECTION_LOW = 75
@@ -38,7 +40,7 @@ export default function AffiliateOverviewPage() {
   const paidCount    = referrals.filter(r => r.status === 'paid').length
 
   const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://yallagrow.net'
-  const referralLink = `${siteUrl}/?ref=${affiliate.ref_code}`
+  const referralLink = `${siteUrl}/r/${affiliate.ref_code}`
   const firstName = affiliate.full_name.split(' ')[0]
 
   const recent = [...referrals]
@@ -312,6 +314,20 @@ export default function AffiliateOverviewPage() {
             glyph={<><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></>}
           />
         </div>
+      </div>
+
+      {/* ───────── REAL-DATA ROW ───────── activity log + click tracker */}
+      {/* These two widgets are the "actually functional" part — both
+          read live from the DB (affiliate_activity + affiliate_clicks)
+          instead of the hardcoded zero-state tiles elsewhere on the page. */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        gap: '14px',
+        marginBottom: '14px',
+      }}>
+        <ActivityWidget />
+        <ClickWidget />
       </div>
 
       {/* ───────── LINK BAR ───────── full width below bento */}

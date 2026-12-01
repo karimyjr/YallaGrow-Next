@@ -8,7 +8,7 @@ import { ResourceShell, LinkBar, TemplateCard, TEMPLATES, SourcesFooter } from '
 export default function ScriptsPage() {
   const { affiliate } = useAffiliate()
   const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://yallagrow.net'
-  const link = `${siteUrl}/?ref=${affiliate.ref_code}`
+  const link = `${siteUrl}/r/${affiliate.ref_code}`
   const firstName = affiliate.full_name.split(' ')[0]
 
   return (
