@@ -5,6 +5,7 @@
 // entry is painted immediately, reverts if the API fails.
 
 import { useCallback, useEffect, useState } from 'react'
+import HowItWorks from './HowItWorks'
 
 interface ActivityResponse {
   byDay: Record<string, number>
@@ -90,6 +91,8 @@ export default function ActivityWidget() {
     })
   }
   const maxDay = Math.max(1, ...days.map(d => d.count))
+
+  const empty = !data || data.totals.d30 === 0
 
   return (
     <div style={{
@@ -221,6 +224,20 @@ export default function ActivityWidget() {
       <div style={{ marginTop: '12px', fontSize: '0.72rem', color: 'var(--text-dim)' }}>
         30-day total: <strong style={{ color: '#fff' }}>{data?.totals.d30 ?? 0}</strong> outreaches
       </div>
+
+      {/* Educational empty state — only when the affiliate has literally
+          logged nothing in 30 days. Teaches the concept instead of staring
+          at an empty bar chart with no idea what to do. */}
+      {empty && (
+        <div style={{
+          marginTop: '14px', padding: '12px 14px',
+          background: 'rgba(16,161,219,0.05)', border: '1px solid rgba(16,161,219,0.15)',
+          borderRadius: '10px',
+          fontSize: '0.76rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.55,
+        }}>
+          <strong style={{ color: '#fff' }}>What is this?</strong> Every time you send DMs, make calls, or walk into shops — come back and hit <strong style={{ color: 'var(--sky)' }}>+ Log it</strong>. One tap. Builds your 7-day chart and your streak. The point: see your own effort visualized so you know when to push harder.
+        </div>
+      )}
     </div>
   )
 }

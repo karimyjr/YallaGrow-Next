@@ -16,6 +16,7 @@
 //   - Filter by stage
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import HowItWorks from '@/components/affiliate/HowItWorks'
 
 const STAGES = [
   { id: 'cold',       label: 'Cold',       color: '#94a3b8' },
@@ -152,6 +153,55 @@ export default function AffiliateLeadsPage() {
             boxShadow: adding ? 'none' : '0 10px 24px -10px rgba(16,161,219,0.5)',
           }}
         >{adding ? 'Cancel' : '+ Add lead'}</button>
+      </div>
+
+      {/* First-visit explainer. Three rules + what each stage means. */}
+      <HowItWorks
+        id="leads-v1"
+        title="How to use the Leads tracker"
+        accent="#10a1db"
+        bullets={[
+          'Add every business you pitch — cousin\'s cafe, salon you walked past, Instagram handle you DM\'d. Keep it ALL here so you don\'t forget any.',
+          'Move each lead through stages as conversations happen. Click the colored pill to change it. Stages below.',
+          'Set a follow-up date on anyone silent — the row turns amber when it\'s due. Zero follow-ups slip.',
+          'Notes are for YOU — what the owner said, what to pitch next time. Click a row to open them.',
+        ]}
+      />
+
+      {/* Stage legend — explains what each pill means */}
+      <div style={{
+        padding: '14px 16px', marginBottom: '20px',
+        background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)',
+        borderRadius: '12px',
+      }}>
+        <div style={{ fontSize: '0.56rem', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '1.8px', marginBottom: '10px' }}>
+          Pipeline stages — what each one means
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '8px' }}>
+          {[
+            { id: 'cold',      meaning: 'Lead just added. Haven\'t touched them yet.',           color: '#94a3b8' },
+            { id: 'warmed',    meaning: 'Liked/commented on their content. Not DM\'d yet.',       color: '#f59e0b' },
+            { id: 'contacted', meaning: 'Sent your first DM/message/call. No reply yet.',        color: '#10a1db' },
+            { id: 'replied',   meaning: 'They answered. Conversation is live.',                   color: '#8d5cff' },
+            { id: 'meeting',   meaning: 'Call or meeting booked. Close is near.',                 color: '#e879f9' },
+            { id: 'signed',    meaning: 'They bought a package. Commission on the way.',          color: '#22c55e' },
+            { id: 'lost',      meaning: 'Not interested or ghosted. Archive, don\'t delete.',    color: '#ef4444' },
+          ].map(s => {
+            const stageName = STAGES.find(x => x.id === s.id)?.label || s.id
+            return (
+              <div key={s.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.74rem', lineHeight: 1.45 }}>
+                <span style={{
+                  flex: 'none', fontSize: '0.56rem', fontWeight: 800,
+                  padding: '3px 8px', borderRadius: '5px',
+                  background: `${s.color}18`, color: s.color,
+                  border: `1px solid ${s.color}55`,
+                  textTransform: 'uppercase', letterSpacing: '1.2px',
+                }}>{stageName}</span>
+                <span style={{ color: 'rgba(255,255,255,0.7)' }}>{s.meaning}</span>
+              </div>
+            )
+          })}
+        </div>
       </div>
 
       {/* Stats row — only once data loaded */}
@@ -295,7 +345,10 @@ function AddLeadForm({ onSave, onCancel }: { onSave: (p: Partial<Lead>) => Promi
       border: '1px solid rgba(16,161,219,0.25)',
       borderRadius: '14px',
     }}>
-      <div style={{ fontSize: '0.58rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.8px', color: 'var(--sky)', marginBottom: '12px' }}>New lead</div>
+      <div style={{ fontSize: '0.58rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.8px', color: 'var(--sky)', marginBottom: '4px' }}>New lead</div>
+      <div style={{ fontSize: '0.74rem', color: 'rgba(255,255,255,0.65)', marginBottom: '12px', lineHeight: 1.5 }}>
+        Only the business name is required. Channel = how you&rsquo;re reaching out (WhatsApp, IG, in person…). Everything else is optional — add what you have, update later.
+      </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
         <FieldInput label="Business name *" value={businessName} onChange={setBusinessName} placeholder="e.g. Café Kahwa Beirut" autoFocus />
         <FieldInput label="Instagram handle" value={handle} onChange={setHandle} placeholder="cafekahwa" />
@@ -564,15 +617,47 @@ function LeadRow({ lead, isLast, onPatch, onDelete }: { lead: Lead; isLast: bool
 function EmptyState() {
   return (
     <div style={{
-      padding: '60px 24px', textAlign: 'center',
-      background: 'linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01))',
-      border: '1px dashed rgba(255,255,255,0.12)', borderRadius: '14px',
+      padding: '36px 28px',
+      background: 'linear-gradient(180deg, rgba(16,161,219,0.05), rgba(141,92,255,0.02))',
+      border: '1px solid rgba(16,161,219,0.2)', borderRadius: '14px',
     }}>
-      <div style={{ fontSize: '0.86rem', color: 'var(--white)', fontWeight: 600, marginBottom: '6px' }}>
-        No leads yet.
+      <div style={{
+        fontFamily: 'Syne, sans-serif', fontSize: '1.15rem', fontWeight: 700, color: '#fff',
+        marginBottom: '6px', letterSpacing: '-0.3px',
+      }}>
+        Start your pipeline.
       </div>
-      <div style={{ fontSize: '0.78rem', color: 'var(--text-dim)', lineHeight: 1.6 }}>
-        Hit <strong style={{ color: 'var(--sky)' }}>+ Add lead</strong> above. Start with 3 — someone from your uni, a cousin&rsquo;s business, a shop on your street.
+      <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, marginBottom: '18px', maxWidth: '620px' }}>
+        No leads logged yet. Easiest way in: add 3 businesses you know personally. Even if they&rsquo;re long shots, it gets you used to the tool before you go cold.
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
+        {[
+          { n: 1, label: 'Someone from your uni', ex: 'who runs a side hustle, a page, a shop' },
+          { n: 2, label: 'A cousin\'s business', ex: 'the family cafe, a parent\'s clinic, anything' },
+          { n: 3, label: 'A shop on your street', ex: 'the bakery you walk past every morning' },
+        ].map(s => (
+          <div key={s.n} style={{
+            padding: '12px 14px',
+            background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(255,255,255,0.06)',
+            borderRadius: '10px', display: 'flex', gap: '10px', alignItems: 'flex-start',
+          }}>
+            <span style={{
+              flex: 'none',
+              width: '26px', height: '26px', borderRadius: '8px',
+              background: 'linear-gradient(135deg, rgba(16,161,219,0.3), rgba(141,92,255,0.2))',
+              border: '1px solid rgba(16,161,219,0.4)',
+              display: 'grid', placeItems: 'center',
+              fontFamily: 'Syne, sans-serif', fontSize: '0.78rem', fontWeight: 800, color: '#fff',
+            }}>{s.n}</span>
+            <div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#fff' }}>{s.label}</div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', marginTop: '2px', lineHeight: 1.4 }}>{s.ex}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: '14px', fontSize: '0.74rem', color: 'var(--text-dim)' }}>
+        Hit <strong style={{ color: 'var(--sky)' }}>+ Add lead</strong> above to start.
       </div>
     </div>
   )

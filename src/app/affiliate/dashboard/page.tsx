@@ -21,6 +21,7 @@ import { useMemo, useState } from 'react'
 import { useAffiliate, statusColor } from '@/components/affiliate/AffiliateContext'
 import ActivityWidget from '@/components/affiliate/ActivityWidget'
 import ClickWidget from '@/components/affiliate/ClickWidget'
+import HowItWorks from '@/components/affiliate/HowItWorks'
 
 const PAYOUT_THRESHOLD = 25
 const PROJECTION_LOW = 75
@@ -60,7 +61,7 @@ export default function AffiliateOverviewPage() {
   return (
     <>
       {/* ───────── Topbar ───────── compact: greeting + status + code + refresh */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '20px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
           <div>
             <div style={{ fontSize: '0.56rem', fontWeight: 700, color: 'var(--sky)', textTransform: 'uppercase', letterSpacing: '2.2px' }}>
@@ -95,6 +96,20 @@ export default function AffiliateOverviewPage() {
           }}
         >Refresh</button>
       </div>
+
+      {/* First-visit onboarding for the whole dashboard */}
+      <HowItWorks
+        id="overview-v1"
+        title="How this dashboard works"
+        accent="#8d5cff"
+        bullets={[
+          'The hero card tells you what to do today. Different play each day of the week — read it, then do it.',
+          'Add every prospect you pitch to the Leads tab. Move them through stages (Cold → Warmed → Contacted → …) as conversations progress. Nothing gets forgotten.',
+          'Hit "+ Log it" on the outreach widget every time you send DMs or make calls. Builds your streak + 7-day chart.',
+          'Share your referral link with businesses. When they buy a YallaGrow package, you earn commission. Pay out at $25+.',
+          'Questions? WhatsApp Karim on +961 76 302 159.',
+        ]}
+      />
 
       {/* ───────── BENTO GRID ───────── */}
       <div className="aff-bento">
