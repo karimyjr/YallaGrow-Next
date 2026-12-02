@@ -824,8 +824,9 @@ export default function GlassSidebar({
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
             width: ${GLASS_SIDEBAR_WIDTH_EXPANDED}px;  /* always expanded in drawer */
           }
-          .gs-mobile-trigger { display: flex; }
+          .gs-mobile-trigger { display: flex; width: 44px; height: 44px; }
           .gs-scrim { display: ${mobileOpen ? 'block' : 'none'}; }
+          .gs-item { min-height: 44px; }
           .gs-brand-text, .gs-item-label, .gs-item-badge, .gs-item-dot,
           .gs-group-label, .gs-promo-text, .gs-promo-cta, .gs-user-text,
           .gs-signout { opacity: 1 !important; transform: none !important; }
