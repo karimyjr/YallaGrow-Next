@@ -61,8 +61,8 @@ export default function AffiliateOverviewPage() {
   return (
     <>
       {/* ───────── Topbar ───────── compact: greeting + status + code + refresh */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+      <div className="aff-overview-topbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
+        <div className="aff-overview-identity" style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
           <div>
             <div style={{ fontSize: '0.56rem', fontWeight: 700, color: 'var(--sky)', textTransform: 'uppercase', letterSpacing: '2.2px' }}>
               Dashboard · {timeOfDayGreeting()}
@@ -71,14 +71,14 @@ export default function AffiliateOverviewPage() {
               {firstName}
             </h1>
           </div>
-          <span style={{
+          <span className="aff-overview-status" style={{
             padding: '5px 10px', borderRadius: '7px',
             background: `${statusColor(affiliate.status)}18`,
             border: `1px solid ${statusColor(affiliate.status)}44`,
             color: statusColor(affiliate.status),
             fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.2px',
           }}>{affiliate.status}</span>
-          <span style={{
+          <span className="aff-overview-refcode" style={{
             padding: '5px 10px', borderRadius: '7px',
             background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
             fontFamily: 'JetBrains Mono, ui-monospace, monospace',
@@ -88,6 +88,7 @@ export default function AffiliateOverviewPage() {
         <button
           type="button"
           onClick={refresh}
+          className="aff-overview-refresh"
           style={{
             padding: '7px 14px', fontSize: '0.72rem',
             color: 'var(--text-muted)',
@@ -204,7 +205,7 @@ export default function AffiliateOverviewPage() {
               Per playbook — Tue/Wed/Thu send, Fri walk, Sat follow up, Sun plan
             </div>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px' }}>
+          <div className="aff-week-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px' }}>
             {week.map(d => (
               <div
                 key={d.dayIndex}
@@ -335,9 +336,9 @@ export default function AffiliateOverviewPage() {
       {/* These two widgets are the "actually functional" part — both
           read live from the DB (affiliate_activity + affiliate_clicks)
           instead of the hardcoded zero-state tiles elsewhere on the page. */}
-      <div style={{
+      <div className="aff-activity-grid" style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
         gap: '14px',
         marginBottom: '14px',
       }}>
@@ -346,7 +347,7 @@ export default function AffiliateOverviewPage() {
       </div>
 
       {/* ───────── LINK BAR ───────── full width below bento */}
-      <div style={{
+      <div className="aff-link-bar" style={{
         padding: '16px 20px',
         background: 'linear-gradient(135deg, rgba(16,161,219,0.14), rgba(141,92,255,0.06) 60%, rgba(16,161,219,0.04))',
         border: '1px solid rgba(16,161,219,0.28)',
@@ -361,6 +362,7 @@ export default function AffiliateOverviewPage() {
             Your referral link
           </div>
           <div
+            className="aff-link-display"
             onClick={copyLink}
             style={{
               fontFamily: 'JetBrains Mono, ui-monospace, monospace',
@@ -372,6 +374,7 @@ export default function AffiliateOverviewPage() {
         <button
           type="button"
           onClick={copyLink}
+          className="aff-copy-button"
           style={{
             padding: '9px 16px', background: copied ? '#22c55e' : 'var(--sky)', color: '#080f1a',
             borderRadius: '10px', fontSize: '0.76rem', fontWeight: 700,
@@ -382,13 +385,13 @@ export default function AffiliateOverviewPage() {
       </div>
 
       {/* ───────── RECENT REFERRALS ───────── */}
-      <div style={{
+      <div className="aff-recent-card" style={{
         padding: '18px 20px',
         background: 'linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01))',
         border: '1px solid rgba(255,255,255,0.08)',
         borderRadius: '14px',
       }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', gap: '12px' }}>
           <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '-0.3px', display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ display: 'inline-block', width: '3px', height: '14px', background: 'var(--sky)', borderRadius: '2px', boxShadow: '0 0 6px rgba(16,161,219,0.5)' }} />
             Recent referrals
@@ -534,9 +537,51 @@ export default function AffiliateOverviewPage() {
           .bento-qa > a { flex: 1 1 200px; }
         }
         @media (max-width: 640px) {
-          .bento-week > div > div:last-child {
-            grid-template-columns: repeat(4, 1fr) !important;
+          .aff-overview-topbar {
+            align-items: flex-start !important;
+            gap: 10px !important;
+            margin-bottom: 18px !important;
           }
+          .aff-overview-identity {
+            gap: 8px !important;
+            width: 100%;
+          }
+          .aff-overview-status, .aff-overview-refcode {
+            font-size: 0.62rem !important;
+            padding: 5px 8px !important;
+          }
+          .aff-overview-refresh {
+            min-height: 42px;
+            padding-inline: 16px !important;
+          }
+          .aff-bento { gap: 10px; }
+          .bento-hero { padding: 20px 18px; }
+          .bento-milestone, .bento-earn { padding: 16px; }
+          .bento-week { padding: 16px 14px; }
+          .bento-week > div:first-child {
+            align-items: flex-start !important;
+            flex-direction: column;
+          }
+          .aff-week-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+          }
+          .aff-day { min-height: 82px; padding: 10px; }
+          .bento-qa {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+          }
+          .bento-qa > a { min-width: 0; flex: initial; }
+          .aff-activity-grid { grid-template-columns: minmax(0, 1fr) !important; }
+          .aff-link-bar { padding: 14px 16px !important; gap: 10px !important; }
+          .aff-link-bar > div { min-width: 0 !important; width: 100%; }
+          .aff-link-display { font-size: 0.72rem !important; }
+          .aff-copy-button { width: 100%; min-height: 44px; }
+          .aff-recent-card { padding: 15px 12px !important; }
+        }
+        @media (max-width: 380px) {
+          .bento-qa { grid-template-columns: 1fr; }
         }
       `}</style>
     </>
