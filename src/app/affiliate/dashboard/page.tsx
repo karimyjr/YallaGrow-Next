@@ -563,16 +563,29 @@ export default function AffiliateOverviewPage() {
             flex-direction: column;
           }
           .aff-week-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 8px !important;
+            display: flex !important;
+            gap: 10px !important;
+            overflow-x: auto;
+            overscroll-behavior-inline: contain;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            margin: 0 -14px;
+            padding: 2px 14px 10px;
+            -webkit-overflow-scrolling: touch;
           }
-          .aff-day { min-height: 82px; padding: 10px; }
+          .aff-week-grid::-webkit-scrollbar { display: none; }
+          .aff-day {
+            flex: 0 0 min(72vw, 220px);
+            min-height: 108px;
+            padding: 12px;
+            scroll-snap-align: start;
+          }
           .bento-qa {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
+            gap: 10px;
           }
-          .bento-qa > a { min-width: 0; flex: initial; }
+          .bento-qa > a { min-width: 0; min-height: 72px; flex: initial; }
           .aff-activity-grid { grid-template-columns: minmax(0, 1fr) !important; }
           .aff-link-bar { padding: 14px 16px !important; gap: 10px !important; }
           .aff-link-bar > div { min-width: 0 !important; width: 100%; }
