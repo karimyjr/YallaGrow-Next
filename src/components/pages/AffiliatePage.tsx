@@ -7,21 +7,48 @@ import { Icon } from '@/components/ui/Icons'
 const COUNTRIES=['Lebanon','United Arab Emirates','Saudi Arabia','Kuwait','Qatar','Bahrain','Oman','Jordan','Egypt','Iraq','United Kingdom','United States','Canada','France','Germany','Australia','Other']
 
 export default function AffiliatePage() {
-  const [form,setForm]=useState({name:'',email:'',country:'',audience:'',instagram:'',website:'',linkedin:'',plan:'',terms:false})
+  const [form,setForm]=useState({name:'',email:'',phone:'',country:'',audience:'',instagram:'',website:'',linkedin:'',plan:'',terms:false})
   const [sent,setSent]=useState(false)
   const [loading,setLoading]=useState(false)
 
   const generateCode=(name:string)=>name.replace(/\s+/g,'').toUpperCase().slice(0,6)+Math.random().toString(36).toUpperCase().slice(2,6)
 
   const submit=async()=>{
-    if(!form.name||!form.email||!form.country||!form.audience||!form.instagram||!form.plan){alert('Please fill in all required fields.');return}
+    if(!form.name||!form.email||!form.phone||!form.country||!form.audience||!form.instagram||!form.plan){alert('Please fill in all required fields including phone.');return}
+    // Loose phone validation — at least 7 digits, international format OK.
+    const digits = form.phone.replace(/\D/g, '')
+    if (digits.length < 7) { alert('Enter a valid phone number.'); return }
     if(!form.terms){alert('Please accept the Terms & Conditions.');return}
     setLoading(true)
     const refCode=generateCode(form.name)
     try{
-      await supabase.from('affiliates').insert({full_name:form.name,email:form.email,country:form.country,audience_size:form.audience,website:form.instagram+(form.website?' | '+form.website:'')+(form.linkedin?' | '+form.linkedin:''),promotion_plan:form.plan,ref_code:refCode,status:'pending'})
+      const r = await fetch('/api/affiliate/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email.trim().toLowerCase(),
+          phone: form.phone.trim(),
+          country: form.country,
+          audience_size: form.audience,
+          website: form.instagram + (form.website ? ' | ' + form.website : '') + (form.linkedin ? ' | ' + form.linkedin : ''),
+          promotion_plan: form.plan,
+          ref_code: refCode,
+        }),
+      })
+      // Success and "already applied" both show the confirmation screen.
+      // Server returns 200 on both — the only path that doesn't is a real
+      // validation/server error.
+      if (!r.ok) {
+        const data = await r.json().catch(() => ({ error: 'Could not submit. Try again or WhatsApp us.' }))
+        alert(data.error || 'Could not submit. Try again or WhatsApp us.')
+        setLoading(false)
+        return
+      }
       setSent(true)
-    }catch{setSent(true)}
+    }catch{
+      alert('Network error. Check your connection and try again, or WhatsApp us.')
+    }
     setLoading(false)
   }
 
@@ -139,6 +166,13 @@ export default function AffiliatePage() {
                 <input placeholder="Full Name *" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} style={inputStyle}/>
                 <input placeholder="Email Address *" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} style={inputStyle}/>
               </div>
+              <input
+                placeholder="WhatsApp / Phone number * (e.g. +961 76 302 159)"
+                type="tel"
+                value={form.phone}
+                onChange={e=>setForm({...form,phone:e.target.value})}
+                style={{...inputStyle,marginBottom:'12px'}}
+              />
               <select value={form.country} onChange={e=>setForm({...form,country:e.target.value})} style={{...inputStyle,color:form.country?'var(--white)':'var(--text-dim)',marginBottom:'12px'}}>
                 <option value="">Select your country... *</option>
                 {COUNTRIES.map(c=><option key={c}>{c}</option>)}

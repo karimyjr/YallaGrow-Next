@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
+import { sendAffiliateApprovedEmail } from '@/lib/email'
 
 export async function GET(req: NextRequest) {
   const err = requireAdmin(req)
@@ -25,11 +26,31 @@ export async function PATCH(req: NextRequest) {
     if (!id || !status) {
       return NextResponse.json({ error: 'id and status required' }, { status: 400 })
     }
+
+    // Read the affiliate's prior state so we know whether we're flipping
+    // them from pending → approved (if so, send the welcome email).
+    const { data: prior } = await supabaseAdmin
+      .from('affiliates')
+      .select('status, email, full_name, ref_code')
+      .eq('id', id)
+      .maybeSingle()
+
     const { error } = await supabaseAdmin
       .from('affiliates')
       .update({ status })
       .eq('id', id)
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+    // Fire welcome email only on the pending → active/approved transition.
+    const priorStatus = String(prior?.status || '').toLowerCase()
+    const newStatus = String(status || '').toLowerCase()
+    const wasPending = priorStatus === 'pending' || priorStatus === ''
+    const isNowApproved = newStatus === 'approved' || newStatus === 'active'
+    if (wasPending && isNowApproved && prior?.email && prior?.ref_code) {
+      sendAffiliateApprovedEmail(prior.email, prior.full_name || '', prior.ref_code)
+        .catch(err => console.error('[admin/affiliates PATCH] approval email failed:', err))
+    }
+
     return NextResponse.json({ success: true })
   } catch {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })

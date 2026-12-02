@@ -9,6 +9,7 @@ import AdminAffiliatesPage from './affiliates/page'
 import AdminMaintenancePage from './maintenance/page'
 import AdminNewsletterPage from './newsletter/page'
 import AdminSubmissionsPage from './submissions/page'
+import AdminProspectsPage from './prospects/page'
 import GlassSidebar, {
   GLASS_SIDEBAR_WIDTH_EXPANDED,
   type NavGroup,
@@ -17,6 +18,7 @@ import type { IconName } from '@/components/ui/Icons'
 
 const TABS: { id: string; icon: IconName; label: string; component: React.ComponentType }[] = [
   { id: 'overview', icon: 'bar-chart', label: 'Overview', component: AdminOverviewPage },
+  { id: 'prospects', icon: 'chat', label: 'Prospects', component: AdminProspectsPage },
   { id: 'submissions', icon: 'clipboard', label: 'Submissions', component: AdminSubmissionsPage },
   { id: 'affiliates', icon: 'handshake', label: 'Affiliates', component: AdminAffiliatesPage },
   { id: 'newsletter', icon: 'mail', label: 'Newsletter', component: AdminNewsletterPage },
@@ -34,6 +36,7 @@ const GROUPS: NavGroup[] = [
     label: null,
     items: [
       { id: 'overview',    icon: 'bar-chart', label: 'Overview' },
+      { id: 'prospects',   icon: 'chat',      label: 'Prospects' },
       { id: 'submissions', icon: 'clipboard', label: 'Submissions' },
       { id: 'affiliates',  icon: 'handshake', label: 'Affiliates' },
       { id: 'newsletter',  icon: 'mail',      label: 'Newsletter' },

@@ -74,8 +74,16 @@ export async function POST(req: NextRequest) {
   if (!affiliate) {
     return NextResponse.json({ error: 'No affiliate account found for this email.' }, { status: 404 })
   }
-  if (affiliate.status === 'rejected') {
-    return NextResponse.json({ error: 'This account is not approved.' }, { status: 403 })
+  // Same gating as send-otp. If someone got here anyway (race condition,
+  // code in flight when status flipped), block them.
+  const normalizedStatus = String(affiliate.status || '').toLowerCase()
+  if (normalizedStatus === 'pending') {
+    return NextResponse.json({
+      error: 'Your application is still under review. We\'ll email you within 48 hours of your signup.',
+    }, { status: 403 })
+  }
+  if (normalizedStatus !== 'approved' && normalizedStatus !== 'active') {
+    return NextResponse.json({ error: 'This account is not active.' }, { status: 403 })
   }
 
   // Create session

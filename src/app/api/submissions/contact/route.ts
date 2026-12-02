@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { rateLimit, getClientIp, makeKey } from '@/lib/rate-limit'
 import { esc, normalizeEmail, isValidEmail } from '@/lib/sanitize'
+import { sendContactConfirmation } from '@/lib/email'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -36,10 +37,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 })
     }
 
+    // Attribute to the referring affiliate if the visitor clicked a
+    // /r/<CODE> link or landed via ?ref=<CODE> in the last 60 days.
+    const refCode = (req.cookies.get('yg_ref')?.value || '').trim().toUpperCase() || null
+    const safeRefCode = refCode && /^[A-Z0-9]{2,40}$/.test(refCode) ? refCode : null
+
     const { data: saved, error } = await supabase.from('contact_submissions').insert({
       name, email,
       subject,
       message,
+      ref_code: safeRefCode,
     }).select().single()
 
     if (error) {
@@ -67,6 +74,11 @@ export async function POST(req: NextRequest) {
         console.error('Email failed:', err)
       }
     }
+
+    // Customer-facing welcome — fire and forget.
+    sendContactConfirmation(email, name).catch(err =>
+      console.error('[contact] customer confirmation email failed:', err)
+    )
 
     return NextResponse.json({ success: true, id: saved.id })
   } catch (err) {

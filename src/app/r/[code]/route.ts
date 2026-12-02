@@ -47,5 +47,20 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ code
   // existing landing-page attribution logic keeps working.
   const dest = new URL('/', req.url)
   dest.searchParams.set('ref', code)
-  return NextResponse.redirect(dest, { status: 302 })
+  const res = NextResponse.redirect(dest, { status: 302 })
+
+  // Drop the yg_ref attribution cookie — this is what contact/package/
+  // meeting form submissions read to credit the right affiliate. Only
+  // set for real, non-rejected codes (checked above via `aff`). 60-day
+  // TTL = plenty for most SMB sales cycles.
+  if (aff && aff.status !== 'rejected') {
+    res.cookies.set('yg_ref', code, {
+      maxAge: 60 * 60 * 24 * 60,     // 60 days
+      httpOnly: false,                // JS on the landing page may want to read it for analytics
+      sameSite: 'lax',
+      path: '/',
+      secure: new URL(req.url).protocol === 'https:',
+    })
+  }
+  return res
 }

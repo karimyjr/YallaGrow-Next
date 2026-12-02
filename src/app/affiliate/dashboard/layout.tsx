@@ -54,6 +54,7 @@ const GROUPS: NavGroup[] = [
     items: [
       { id: 'overview',  icon: 'home',      label: 'Overview',  href: '/affiliate/dashboard' },
       { id: 'leads',     icon: 'briefcase', label: 'Leads',     href: '/affiliate/dashboard/leads' },
+      { id: 'prospects', icon: 'chat',      label: 'Prospects', href: '/affiliate/dashboard/prospects' },
       { id: 'referrals', icon: 'handshake', label: 'Referrals', href: '/affiliate/dashboard/referrals' },
       { id: 'payouts',   icon: 'dollar',    label: 'Payouts',   href: '/affiliate/dashboard/payouts' },
     ],
@@ -169,6 +170,14 @@ export default function AffiliateDashboardLayout({ children }: { children: React
     return null  // redirect is in flight
   }
 
+  // Status gate — an affiliate with status='pending' has signed up but
+  // Karim hasn't approved them yet. 'rejected' / 'cancelled' are
+  // permanent denials. Only 'approved' / 'active' can enter the dashboard.
+  const status = (payload.affiliate.status || '').toLowerCase()
+  if (status !== 'approved' && status !== 'active') {
+    return <StatusGate status={status} email={payload.affiliate.email} onSignOut={signOut} />
+  }
+
   // Logged in — provide context, render sidebar + content frame.
   // activeId resolution:
   //   /referrals*                    → 'referrals'
@@ -184,6 +193,8 @@ export default function AffiliateDashboardLayout({ children }: { children: React
     activeId = 'payouts'
   } else if (pathname.startsWith('/affiliate/dashboard/leads')) {
     activeId = 'leads'
+  } else if (pathname.startsWith('/affiliate/dashboard/prospects')) {
+    activeId = 'prospects'
   } else if (pathname.startsWith('/affiliate/dashboard/resources/')) {
     // Extract the segment after /resources/.
     const seg = pathname.split('/affiliate/dashboard/resources/')[1]?.split('/')[0] || ''
@@ -276,5 +287,135 @@ export default function AffiliateDashboardLayout({ children }: { children: React
         `}</style>
       </div>
     </AffiliateProvider>
+  )
+}
+
+/* ──────── Status gate ──────── */
+
+/** Shown when an affiliate's account exists but isn't 'approved' /'active' yet.
+ *  Replaces the dashboard entirely — no sidebar, no sub-routes. Covers:
+ *    - pending       → "under review" state
+ *    - rejected      → "not approved" state
+ *    - cancelled     → "account closed" state
+ *    - anything else → the generic unknown-status state  */
+function StatusGate({ status, email, onSignOut }: { status: string; email: string; onSignOut: () => void }) {
+  const copy = (() => {
+    if (status === 'pending') return {
+      eyebrow: 'Under review',
+      title: 'Your application is in.',
+      body: 'Karim reviews every affiliate personally — usually within 48 hours. You\'ll hear back by email at the address you applied with. You can\'t access the dashboard until then.',
+      color: '#f59e0b',
+      actions: 'wait',
+    }
+    if (status === 'rejected') return {
+      eyebrow: 'Not approved',
+      title: 'Your application wasn\'t approved this time.',
+      body: 'Common reasons: unclear promotion plan, no audience and no business network, or outside Lebanon. If this is a mistake or your situation changed, message Karim on WhatsApp.',
+      color: '#ef4444',
+      actions: 'contact',
+    }
+    if (status === 'cancelled') return {
+      eyebrow: 'Account closed',
+      title: 'This affiliate account is closed.',
+      body: 'If you believe this is a mistake, WhatsApp Karim on +961 76 302 159.',
+      color: '#ef4444',
+      actions: 'contact',
+    }
+    return {
+      eyebrow: 'Account issue',
+      title: `Account status: ${status || 'unknown'}.`,
+      body: 'Something\'s off with your account status. WhatsApp Karim so he can take a look.',
+      color: '#94a3b8',
+      actions: 'contact',
+    }
+  })()
+
+  return (
+    <div style={{
+      minHeight: '100vh',
+      background: 'var(--dark2)',
+      display: 'grid', placeItems: 'center',
+      padding: '40px 20px',
+      position: 'relative', overflow: 'hidden',
+    }}>
+      {/* Ambient orbs — same treatment as the dashboard so the transition
+          doesn't feel jarring if they log in and bounce here. */}
+      <div aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0 }}>
+        <div style={{ position: 'absolute', top: '-15%', left: '-10%', width: '55vw', height: '55vw', background: `radial-gradient(circle, ${copy.color}22, transparent 60%)`, filter: 'blur(60px)' }} />
+      </div>
+
+      <div style={{
+        position: 'relative', zIndex: 1,
+        width: '100%', maxWidth: '480px',
+        padding: '38px 32px',
+        background: 'linear-gradient(180deg, rgba(14,20,38,0.9), rgba(10,15,26,0.82))',
+        border: `1px solid ${copy.color}33`,
+        borderRadius: '20px',
+        boxShadow: `0 30px 60px -20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 0 1px ${copy.color}11`,
+        textAlign: 'center',
+      }}>
+        <div style={{
+          display: 'inline-flex', alignItems: 'center', gap: '8px',
+          fontSize: '0.6rem', fontWeight: 700, letterSpacing: '2.2px', textTransform: 'uppercase',
+          color: copy.color, marginBottom: '16px',
+        }}>
+          <span style={{
+            width: '8px', height: '8px', borderRadius: '50%',
+            background: copy.color, boxShadow: `0 0 10px ${copy.color}cc`,
+            animation: 'yg-status-dot-pulse 2.2s ease-in-out infinite',
+          }} />
+          {copy.eyebrow}
+        </div>
+        <h1 style={{
+          fontFamily: 'Syne, sans-serif', fontWeight: 800,
+          fontSize: 'clamp(1.4rem, 3vw, 1.8rem)', letterSpacing: '-0.6px', lineHeight: 1.15,
+          color: '#fff', margin: '0 0 14px',
+        }}>{copy.title}</h1>
+        <p style={{
+          fontSize: '0.88rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.7,
+          margin: '0 0 22px',
+        }}>{copy.body}</p>
+
+        <div style={{
+          padding: '10px 14px', marginBottom: '22px',
+          background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
+          borderRadius: '10px',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+          fontSize: '0.76rem', color: 'var(--text-muted)', fontFamily: 'JetBrains Mono, ui-monospace, monospace',
+        }}>
+          {email}
+        </div>
+
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
+          {copy.actions === 'contact' && (
+            <a
+              href="https://wa.me/96176302159"
+              target="_blank"
+              rel="noopener"
+              style={{
+                padding: '11px 20px', borderRadius: '11px',
+                background: 'linear-gradient(135deg, #10a1db, #8d5cff)',
+                color: '#fff', textDecoration: 'none',
+                fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: '0.84rem',
+              }}
+            >WhatsApp Karim</a>
+          )}
+          <button
+            type="button"
+            onClick={onSignOut}
+            style={{
+              padding: '11px 20px', borderRadius: '11px',
+              background: 'rgba(255,255,255,0.05)',
+              border: '1px solid rgba(255,255,255,0.1)',
+              color: 'rgba(255,255,255,0.75)',
+              fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: '0.84rem',
+              cursor: 'pointer',
+            }}
+          >Sign out</button>
+        </div>
+
+        <style>{`@keyframes yg-status-dot-pulse { 50% { opacity: 0.4; transform: scale(0.85); } }`}</style>
+      </div>
+    </div>
   )
 }

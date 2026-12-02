@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { rateLimit, getClientIp, makeKey } from '@/lib/rate-limit'
 import { esc, normalizeEmail, isValidEmail } from '@/lib/sanitize'
+import { sendPackageRequestConfirmation } from '@/lib/email'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -47,6 +48,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 })
     }
 
+    // Attribute to the referring affiliate (see contact route for details).
+    const refCode = (req.cookies.get('yg_ref')?.value || '').trim().toUpperCase() || null
+    const safeRefCode = refCode && /^[A-Z0-9]{2,40}$/.test(refCode) ? refCode : null
+
     // Save to Supabase
     const { data: saved, error } = await supabase.from('package_submissions').insert({
       name, email, whatsapp,
@@ -61,6 +66,7 @@ export async function POST(req: NextRequest) {
       consultancy_url: consultancyUrl,
       addons,
       estimated_monthly: estimatedMonthly,
+      ref_code: safeRefCode,
     }).select().single()
 
     if (error) {
@@ -100,6 +106,12 @@ export async function POST(req: NextRequest) {
         console.error('Email failed:', err)
       }
     }
+
+    // Customer-facing welcome — sends via the shared email lib so the
+    // layout matches every other YallaGrow transactional email.
+    sendPackageRequestConfirmation(email, name, estimatedMonthly).catch(err =>
+      console.error('[package] customer confirmation email failed:', err)
+    )
 
     return NextResponse.json({ success: true, id: saved.id })
   } catch (err) {

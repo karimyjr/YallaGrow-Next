@@ -35,8 +35,20 @@ export async function POST(req: NextRequest) {
     // Same 200 shape as success so we don't reveal which emails are affiliates.
     return NextResponse.json({ ok: true })
   }
-  if (aff.status === 'rejected') {
-    return NextResponse.json({ error: 'This account is not approved.' }, { status: 403 })
+  // Defense-in-depth with StatusGate. Only approved/active affiliates
+  // should be able to even get a login code. Pending users now get a
+  // clear "under review" message instead of a code → session → gate.
+  const normalizedStatus = String(aff.status || '').toLowerCase()
+  if (normalizedStatus === 'pending') {
+    return NextResponse.json({
+      error: 'Your application is still under review. We\'ll email you within 48 hours of your signup.',
+    }, { status: 403 })
+  }
+  if (normalizedStatus === 'rejected' || normalizedStatus === 'cancelled') {
+    return NextResponse.json({ error: 'This account is not active. WhatsApp +961 76 302 159 if this is a mistake.' }, { status: 403 })
+  }
+  if (normalizedStatus !== 'approved' && normalizedStatus !== 'active') {
+    return NextResponse.json({ error: 'Account status is not valid for login.' }, { status: 403 })
   }
 
   // Rate limit — count recent sends for this email
