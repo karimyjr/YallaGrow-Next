@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import LogoutButton from '@/components/ui/LogoutButton'
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
@@ -38,7 +39,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Link href="/" target="_blank" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textDecoration: 'none', padding: '6px 12px', borderRadius: '7px', border: '1px solid var(--glass-border)' }}>View Site →</Link>
-          <button onClick={logout} style={{ fontSize: '0.72rem', color: '#ff5555', background: 'transparent', border: '1px solid rgba(255,85,85,0.2)', borderRadius: '7px', padding: '6px 12px', cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Sign Out</button>
+          <LogoutButton onSignOut={logout} style={{ fontSize: '0.72rem', color: '#ff5555', background: 'transparent', border: '1px solid rgba(255,85,85,0.2)', borderRadius: '7px', padding: '6px 12px', fontFamily: 'Inter, sans-serif' }} />
         </div>
       </div>
 

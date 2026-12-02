@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { Icon, type IconName } from '@/components/ui/Icons'
+import LogoutButton from '@/components/ui/LogoutButton'
 
 export const GLASS_SIDEBAR_WIDTH_COLLAPSED = 72
 export const GLASS_SIDEBAR_WIDTH_EXPANDED = 248
@@ -323,14 +324,7 @@ export default function GlassSidebar({
                 {user.email && <div className="gs-user-email">{user.email}</div>}
               </div>
               {onSignOut && (
-                <button
-                  type="button"
-                  onClick={onSignOut}
-                  className="gs-signout"
-                  aria-label="Sign out"
-                >
-                  <Icon name="lock" size={13} />
-                </button>
+                <LogoutButton onSignOut={onSignOut} variant="icon" className="gs-signout" />
               )}
             </div>
           )}
