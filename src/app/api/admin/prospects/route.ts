@@ -6,6 +6,9 @@
 // Auth: same shared-secret header as other /api/admin/* routes.
 
 import { NextRequest, NextResponse } from 'next/server'
+
+// Opt out of all caching — admin pages must always see fresh data.
+export const dynamic = 'force-dynamic'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
 

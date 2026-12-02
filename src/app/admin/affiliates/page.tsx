@@ -55,8 +55,15 @@ interface ResourceItem {
 }
 
 async function jsonFetch<T = unknown>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  // cache:'no-store' + the ?_t cache-buster query param = defense in depth
+  // against the browser serving a stale response after PATCH/POST/DELETE.
+  // Without this the "approve affiliate" PATCH would succeed server-side
+  // but the follow-up reload would show the old list.
+  const sep = url.includes('?') ? '&' : '?'
+  const bustedUrl = init && init.method && init.method !== 'GET' ? url : `${url}${sep}_t=${Date.now()}`
+  const res = await fetch(bustedUrl, {
     ...init,
+    cache: 'no-store',
     headers: {
       'Content-Type': 'application/json',
       ...(init?.headers || {}),

@@ -107,7 +107,7 @@ export default function AdminSubmissionsPage() {
       supabase.from('package_submissions').select('*').order('created_at', { ascending: false }),
       supabase.from('job_applications').select('*').order('created_at', { ascending: false }),
       supabase.from('contact_submissions').select('*').order('created_at', { ascending: false }),
-      fetch('/api/admin/quiz-submissions').then(r => r.ok ? r.json() : { submissions: [] }).catch(() => ({ submissions: [] })),
+      fetch(`/api/admin/quiz-submissions?_t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : { submissions: [] }).catch(() => ({ submissions: [] })),
     ])
     if (p.data) setPackages(p.data)
     if (j.data) setJobs(j.data)

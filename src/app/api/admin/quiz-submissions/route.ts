@@ -1,5 +1,8 @@
 // Admin API — quiz_submissions table via service role (bypasses RLS)
 import { NextRequest, NextResponse } from 'next/server'
+
+// Opt out of all caching — admin pages must always see fresh data.
+export const dynamic = 'force-dynamic'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
 

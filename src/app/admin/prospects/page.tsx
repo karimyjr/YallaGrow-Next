@@ -42,7 +42,8 @@ export default function AdminProspectsPage() {
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch('/api/admin/prospects', { credentials: 'include' })
+      // cache-bust so the list stays fresh after PATCH mutations.
+      const r = await fetch(`/api/admin/prospects?_t=${Date.now()}`, { credentials: 'include', cache: 'no-store' })
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Load failed')
       const d = await r.json()
       setProspects(d.prospects)
@@ -57,6 +58,7 @@ export default function AdminProspectsPage() {
     const prev = prospects
     setProspects(cur => cur ? cur.map(x => x.id === p.id && x.source === p.source ? { ...x, ...change } : x) : cur)
     const r = await fetch(`/api/admin/prospects/${p.id}`, {
+      cache: 'no-store',
       method: 'PATCH',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
