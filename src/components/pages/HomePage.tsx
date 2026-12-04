@@ -61,7 +61,7 @@ const PROCESS = [
 // who have signed and agreed to be listed publicly.
 const CURRENT_CLIENTS = [
   {
-    name: 'Honey Abo Taha',
+    name: 'Abo Taha Honey',
     nameAr: 'عسل أبو طه',
     handle: '@honeyabotaha',
     url: 'https://www.instagram.com/honeyabotaha/',
