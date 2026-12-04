@@ -63,8 +63,8 @@ const CURRENT_CLIENTS = [
   {
     name: 'Abo Taha Honey',
     nameAr: 'عسل أبو طه',
-    handle: '@honeyabotaha',
-    url: 'https://www.instagram.com/honeyabotaha/',
+    handle: '@abotahahoney',
+    url: 'https://www.instagram.com/abotahahoney/',
     industry: 'Lebanese honey · Saida',
     tag: 'Launched Dec 2026',
   },
