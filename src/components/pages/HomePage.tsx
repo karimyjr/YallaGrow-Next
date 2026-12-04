@@ -56,6 +56,20 @@ const PROCESS = [
 // Real client case studies. Numbers verified with Karim 2026-10-22.
 // If any detail is off, correct in-place — these are referenced on the
 // home page and need to stay accurate.
+// New or recently-onboarded clients. Shown as a minimal roster strip
+// below the case studies — no metrics, no fabricated quotes. Only clients
+// who have signed and agreed to be listed publicly.
+const CURRENT_CLIENTS = [
+  {
+    name: 'Honey Abo Taha',
+    nameAr: 'عسل أبو طه',
+    handle: '@honeyabotaha',
+    url: 'https://www.instagram.com/honeyabotaha/',
+    industry: 'Lebanese honey · Saida',
+    tag: 'Launched Dec 2026',
+  },
+]
+
 const CASE_STUDIES = [
   {
     name: 'Rare Media',
@@ -494,6 +508,125 @@ export default function HomePage() {
         <div style={{ position: 'relative', zIndex: 1 }}>
           <CaseStudyCarousel />
         </div>
+
+        {/* Current clients strip — honest "who's on the roster right now",
+            separate from case studies so new signups don't need invented metrics. */}
+        {CURRENT_CLIENTS.length > 0 && (
+          <div style={{ position: 'relative', zIndex: 1, maxWidth: '920px', margin: '64px auto 0', padding: '0 16px' }}>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '14px',
+              marginBottom: '20px',
+              flexWrap: 'wrap',
+            }}>
+              <div style={{ height: '1px', flex: 1, maxWidth: '80px', background: 'linear-gradient(90deg, transparent, rgba(16,161,219,0.4))' }} />
+              <span style={{
+                fontSize: '0.64rem',
+                fontWeight: 700,
+                letterSpacing: '2.5px',
+                textTransform: 'uppercase',
+                color: 'var(--sky)',
+              }}>
+                Now Serving
+              </span>
+              <div style={{ height: '1px', flex: 1, maxWidth: '80px', background: 'linear-gradient(90deg, rgba(16,161,219,0.4), transparent)' }} />
+            </div>
+
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '12px',
+            }}>
+              {CURRENT_CLIENTS.map(c => (
+                <a
+                  key={c.handle}
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '14px',
+                    padding: '14px 20px',
+                    background: 'linear-gradient(140deg, rgba(249,253,254,0.05), rgba(249,253,254,0.01))',
+                    backdropFilter: 'blur(16px)',
+                    WebkitBackdropFilter: 'blur(16px)',
+                    border: '1px solid rgba(16,161,219,0.18)',
+                    borderRadius: '14px',
+                    textDecoration: 'none',
+                    transition: 'border-color 180ms ease, transform 180ms ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(16,161,219,0.45)'
+                    e.currentTarget.style.transform = 'translateY(-2px)'
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(16,161,219,0.18)'
+                    e.currentTarget.style.transform = 'translateY(0)'
+                  }}
+                >
+                  <div style={{
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: '50%',
+                    background: 'linear-gradient(135deg, rgba(16,161,219,0.25), rgba(106,70,217,0.2))',
+                    border: '1px solid rgba(16,161,219,0.3)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: 'Syne, sans-serif',
+                    fontWeight: 800,
+                    fontSize: '1rem',
+                    color: 'var(--white)',
+                    flexShrink: 0,
+                  }}>
+                    {c.name.split(' ').map(w => w[0]).slice(0, 2).join('')}
+                  </div>
+                  <div style={{ textAlign: 'left', minWidth: 0 }}>
+                    <div style={{
+                      fontFamily: 'Syne, sans-serif',
+                      fontWeight: 700,
+                      fontSize: '0.92rem',
+                      color: 'var(--white)',
+                      letterSpacing: '-0.3px',
+                      lineHeight: 1.2,
+                      marginBottom: '3px',
+                    }}>
+                      {c.name}
+                      {c.nameAr && (
+                        <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginLeft: '8px', fontSize: '0.78rem' }}>
+                          {c.nameAr}
+                        </span>
+                      )}
+                    </div>
+                    <div style={{
+                      fontSize: '0.66rem',
+                      color: 'var(--text-dim)',
+                      letterSpacing: '0.4px',
+                      lineHeight: 1.4,
+                    }}>
+                      {c.industry} · <span style={{ color: 'var(--sky)' }}>{c.tag}</span>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <p style={{
+              fontSize: '0.7rem',
+              color: 'var(--text-dim)',
+              textAlign: 'center',
+              marginTop: '18px',
+              fontWeight: 300,
+              lineHeight: 1.5,
+            }}>
+              New clients on the roster. Results published in the case studies above once there&apos;s data worth showing.
+            </p>
+          </div>
+        )}
 
         <div style={{ textAlign: 'center', marginTop: '48px', position: 'relative', zIndex: 1 }}>
           <a href={process.env.NEXT_PUBLIC_BOOKING_URL} target="_blank" rel="noopener" className="btn-primary" style={{ fontSize: '0.9rem' }}>
