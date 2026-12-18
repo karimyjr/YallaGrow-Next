@@ -31,19 +31,19 @@ function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
 }
 
 const PHILOSOPHY = [
-  { num: '01 — PHILOSOPHY', title: 'Marketing Is an Investment', desc: 'Not an expense. Every dollar should have a purpose. Every campaign should solve a problem.' },
-  { num: '02 — APPROACH', title: 'We Think Like Owners', desc: "Not just marketers. We're interested in revenue, retention, and sustainable growth." },
-  { num: '03 — DIFFERENCE', title: 'No Copy-Paste Strategies', desc: "We don't copy what works for others. We build what works specifically for you." },
-  { num: '04 — MISSION', title: 'Data, Psychology, Results', desc: 'Built on real business objectives — not trends, guesswork, or vanity metrics.' },
+  { title: 'Marketing Is an Investment', desc: 'Not an expense. Every dollar should have a purpose. Every campaign should solve a problem.' },
+  { title: 'We Think Like Owners', desc: "Not just marketers. We're interested in revenue, retention, and sustainable growth." },
+  { title: 'No Copy-Paste Strategies', desc: "We don't copy what works for others. We build what works specifically for you." },
+  { title: 'Data, Psychology, Results', desc: 'Built on measurable outcomes — not trends, guesswork, or vanity metrics.' },
 ]
 
 const SERVICES_PREVIEW = [
-  { icon: 'target', title: 'Marketing Strategy', desc: 'Deep-dive analysis of your market, competitors, and customers — before a single post is created.', arrow: 'Enter the war room →', color: 'rgba(16,161,219,0.08)' },
-  { icon: 'phone', title: 'Social Media Management', desc: 'Full account management, content scheduling, and community engagement across all major platforms.', arrow: 'Step into the studio →', color: 'rgba(106,70,217,0.08)' },
-  { icon: 'dollar', title: 'Paid Advertising', desc: 'Meta and Google campaigns targeted with precision, optimized for real ROI — not just reach.', arrow: 'Enter the control room →', color: 'rgba(37,135,197,0.08)' },
-  { icon: 'palette', title: 'Branding', desc: 'Logo, identity, visual guidelines — a consistent brand that makes you instantly recognizable.', arrow: 'Visit the design studio →', color: 'rgba(16,161,219,0.06)' },
-  { icon: 'film', title: 'Content Creation', desc: 'Reels, carousels, stories, and visuals designed to stop the scroll and drive real engagement.', arrow: 'Enter the studio →', color: 'rgba(106,70,217,0.07)' },
-  { icon: 'globe', title: 'Website Development', desc: 'Fast, conversion-optimized websites that turn visitors into leads and leads into customers.', arrow: 'See the tech floor →', color: 'rgba(24,96,146,0.08)' },
+  { icon: 'target', title: 'Marketing Strategy', desc: 'Deep-dive analysis of your market, competitors, and customers — before a single post is created.', arrow: 'Enter the war room', color: 'rgba(16,161,219,0.08)' },
+  { icon: 'phone', title: 'Social Media Management', desc: 'Full account management, content scheduling, and community engagement across all major platforms.', arrow: 'Step into the studio', color: 'rgba(106,70,217,0.08)' },
+  { icon: 'dollar', title: 'Paid Advertising', desc: 'Meta and Google campaigns targeted with precision, optimized for return, not reach.', arrow: 'Enter the control room', color: 'rgba(37,135,197,0.08)' },
+  { icon: 'palette', title: 'Branding', desc: 'Logo, identity, visual guidelines — a consistent brand that makes you instantly recognizable.', arrow: 'Visit the design studio', color: 'rgba(16,161,219,0.06)' },
+  { icon: 'film', title: 'Content Creation', desc: 'Reels, carousels, stories, and visuals designed to stop the scroll and drive engagement that converts.', arrow: 'Enter the studio', color: 'rgba(106,70,217,0.07)' },
+  { icon: 'globe', title: 'Website Development', desc: 'Fast, conversion-optimized websites that turn visitors into leads and leads into customers.', arrow: 'See the tech floor', color: 'rgba(24,96,146,0.08)' },
 ]
 
 const PROCESS = [
@@ -327,15 +327,28 @@ export default function HomePage() {
             <Link href="/services" className="btn-secondary" style={{ fontSize: '0.95rem', padding: '14px 32px' }}>Explore Services</Link>
           </div>
 
+          {/* Hero facts — specific, verifiable things buyers care about.
+              Dropped the 4-counter vanity row (100% Custom, 9+ Services, etc.)
+              — those read as AI-slop filler stats. */}
           <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap' }}>
-            {[[22, '+', 'Campaigns Delivered'], [3, '+', 'Years Experience'], [9, '+', 'Services Offered'], [100, '%', 'Custom Strategies']].map(([n, s, l]) => (
-              <div key={l}>
-                <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: '1.8rem', color: 'var(--white)', letterSpacing: '-1px' }}>
-                  <Counter target={n as number} suffix={s as string} />
-                </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginTop: '2px' }}>{l}</div>
+            <div>
+              <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: '1.8rem', color: 'var(--white)', letterSpacing: '-1px' }}>
+                <Counter target={22} suffix="+" />
               </div>
-            ))}
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginTop: '2px' }}>Campaigns Delivered</div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: '1.8rem', color: 'var(--white)', letterSpacing: '-1px' }}>
+                Jun 2024
+              </div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginTop: '2px' }}>Agency Founded</div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: '1.8rem', color: 'var(--white)', letterSpacing: '-1px' }}>
+                Lebanon
+              </div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginTop: '2px' }}>Where We Build</div>
+            </div>
           </div>
 
           {/* LEBANON TRUST BAR — the three questions every LB SMB asks before paying */}
@@ -361,7 +374,7 @@ export default function HomePage() {
                 Month-to-month
               </div>
             </div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontStyle: 'italic', lineHeight: 1.5 }}>
+            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
               Fresh dollars only — no lollars, no long-term contracts, no bank transfer games.
             </div>
           </div>
@@ -418,7 +431,7 @@ export default function HomePage() {
               <span className="grad">I run YallaGrow.</span>
             </h2>
             <p style={{ fontSize: '1rem', color: 'rgba(249,253,254,0.72)', lineHeight: 1.75, fontWeight: 300, marginBottom: '20px' }}>
-              I started YallaGrow in June 2024 while studying at Sagesse University — so I know exactly what it feels like to build a business on limited time and real money. Every strategy call, every pitch, every important decision on your account goes through me. Not an account manager, not a sales rep.
+              I started YallaGrow in June 2024 while studying at Sagesse University — so I know exactly what it feels like to build a business on limited time and a tight budget. Every strategy call, every pitch, every important decision on your account goes through me. Not an account manager, not a sales rep.
             </p>
             <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.7, fontWeight: 300, marginBottom: '28px' }}>
               If we work together, you get my direct WhatsApp. If something isn&apos;t working, I&apos;m the one who fixes it. That&apos;s the whole promise.
@@ -436,16 +449,14 @@ export default function HomePage() {
       {/* PHILOSOPHY */}
       <section style={{ padding: '100px 6%', background: 'rgba(0,0,0,0.15)' }}>
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <span className="eyebrow" style={{ marginBottom: '12px' }}>Our Philosophy</span>
-          <h2 className="section-title" style={{ margin: '12px auto 12px' }}>How We Think About Growth</h2>
+          <h2 className="section-title" style={{ margin: '0 auto 12px' }}>How We Think About Growth</h2>
           <p className="section-sub" style={{ margin: '0 auto' }}>Four truths that guide every decision we make.</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px', maxWidth: '1200px', margin: '0 auto' }} className="phil-grid">
           {PHILOSOPHY.map(p => (
-            <div key={p.num} style={{ background: 'rgba(249,253,254,0.02)', border: '1px solid var(--glass-border)', borderRadius: '18px', padding: '32px 24px', transition: 'all 0.3s' }}
+            <div key={p.title} style={{ background: 'rgba(249,253,254,0.02)', border: '1px solid var(--glass-border)', borderRadius: '18px', padding: '32px 24px', transition: 'all 0.3s' }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(16,161,219,0.2)'; e.currentTarget.style.transform = 'translateY(-4px)' }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--glass-border)'; e.currentTarget.style.transform = 'none' }}>
-              <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '1.5px', color: 'var(--sky)', marginBottom: '16px' }}>{p.num}</div>
               <h3 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: '1.15rem', color: 'var(--white)', marginBottom: '12px', letterSpacing: '-0.5px' }}>{p.title}</h3>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.7, fontWeight: 300 }}>{p.desc}</p>
             </div>
@@ -456,8 +467,7 @@ export default function HomePage() {
       {/* SERVICES */}
       <section style={{ padding: '100px 6%' }}>
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <span className="eyebrow" style={{ marginBottom: '12px' }}>What We Do</span>
-          <h2 className="section-title" style={{ margin: '12px auto 12px' }}>Services That Move Businesses</h2>
+          <h2 className="section-title" style={{ margin: '0 auto 12px' }}>Services That Move Businesses</h2>
           <p className="section-sub" style={{ margin: '0 auto' }}>Full-spectrum marketing — from strategy to execution.</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '18px', maxWidth: '1200px', margin: '0 auto' }} className="svc-grid">
@@ -501,7 +511,7 @@ export default function HomePage() {
             <span className="grad">Grown from zero.</span>
           </h2>
           <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.7, fontWeight: 300, maxWidth: '560px', margin: '0 auto' }}>
-            Not fake &ldquo;10x growth&rdquo; promises. Real clients, real timelines, real numbers you can verify on Instagram right now.
+            No &ldquo;10x growth&rdquo; promises. Named clients, actual timelines, numbers you can verify on Instagram right now.
           </p>
         </div>
 
@@ -638,8 +648,7 @@ export default function HomePage() {
       {/* PROCESS */}
       <section style={{ padding: '100px 6%', background: 'rgba(0,0,0,0.15)' }}>
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <span className="eyebrow" style={{ marginBottom: '12px' }}>How We Work</span>
-          <h2 className="section-title" style={{ margin: '12px auto 12px' }}>Your Growth, Step by Step</h2>
+          <h2 className="section-title" style={{ margin: '0 auto 12px' }}>Your Growth, Step by Step</h2>
           <p className="section-sub" style={{ margin: '0 auto' }}>A repeatable system — not a one-time event.</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0', maxWidth: '1100px', margin: '0 auto', position: 'relative' }} className="proc-grid">
