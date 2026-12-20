@@ -6,9 +6,10 @@
 // applicant and a notification to info@yallagrow.net.
 
 import { NextRequest, NextResponse } from 'next/server'
+import { randomInt } from 'crypto'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { sendAffiliateApplicationReceived } from '@/lib/email'
-import { esc, normalizeEmail, isValidEmail } from '@/lib/sanitize'
+import { esc, normalizeEmail, isValidEmail, isSafeAsciiEmail } from '@/lib/sanitize'
 import { rateLimit, getClientIp, makeKey } from '@/lib/rate-limit'
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY
@@ -52,7 +53,14 @@ export async function POST(req: NextRequest) {
   // Required fields. Match the frontend validation 1:1 so error messages
   // line up if someone bypasses the form.
   if (!name) return NextResponse.json({ error: 'Name is required.' }, { status: 400 })
-  if (!email || !isValidEmail(email)) return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 })
+  if (!email || !isValidEmail(email) || !isSafeAsciiEmail(email)) {
+    // Non-ASCII in the email means it's either genuinely international
+    // (which Resend/most mail paths struggle with anyway) or a Unicode
+    // homoglyph attack (ⲱallagrow.net vs wallagrow.net). Reject here;
+    // we lose nothing real and gain protection against confusable
+    // duplicate accounts.
+    return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 })
+  }
   const phoneDigits = phone.replace(/\D/g, '')
   if (phoneDigits.length < 7) return NextResponse.json({ error: 'Phone number is required (7+ digits).' }, { status: 400 })
   if (!country) return NextResponse.json({ error: 'Country is required.' }, { status: 400 })
@@ -94,9 +102,12 @@ export async function POST(req: NextRequest) {
     })
     if (!error) { insertErr = null; break }
     insertErr = error
-    // Collision on unique(ref_code) — append a random suffix and retry.
+    // Collision on unique(ref_code) — append a CSPRNG-generated suffix.
+    // Math.random was predictable (V8's xorshift, seeded from time);
+    // randomInt() goes through the OS CSPRNG. 46,656 combos for 3
+    // base36 chars means collision after collision is still very rare.
     if (String(error.code) === '23505' || /duplicate|unique/i.test(String(error.message || ''))) {
-      const suffix = Math.random().toString(36).slice(2, 5).toUpperCase()
+      const suffix = randomInt(0, 46656).toString(36).padStart(3, '0').toUpperCase()
       insertRefCode = (ref_code + suffix).slice(0, 40)
       continue
     }

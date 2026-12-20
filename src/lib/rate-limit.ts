@@ -51,10 +51,24 @@ export function rateLimit(key: string, limit: number, windowMs: number): RateLim
  * Vercel adds x-forwarded-for; fall back to a default if nothing is available.
  */
 export function getClientIp(req: Request): string {
+  // Order matters — trust the edge-signed header first, then fall back.
+  //
+  // On Vercel, x-vercel-forwarded-for and x-real-ip are set BY THE EDGE
+  // and cannot be forged by a caller: Vercel strips any incoming copy
+  // and writes the true client IP. x-forwarded-for CAN be forged
+  // pre-edge, so we prefer the vercel-specific headers first.
+  //
+  // Off Vercel (self-hosted, local dev, tests, future migration) the
+  // vercel headers are absent and x-forwarded-for becomes the fallback.
+  // That's where this function's trust assumption used to break: a
+  // request with a spoofed X-Forwarded-For would bypass per-IP rate
+  // limiting. Mitigated here by preferring the edge-signed value.
+  const vercelFwd = req.headers.get('x-vercel-forwarded-for')
+  if (vercelFwd) return vercelFwd.split(',')[0].trim()
+  const real = req.headers.get('x-real-ip')
+  if (real) return real.split(',')[0].trim()
   const forwarded = req.headers.get('x-forwarded-for')
   if (forwarded) return forwarded.split(',')[0].trim()
-  const real = req.headers.get('x-real-ip')
-  if (real) return real
   return 'unknown'
 }
 

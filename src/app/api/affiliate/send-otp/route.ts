@@ -10,6 +10,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createHash, randomInt } from 'crypto'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { sendOtpEmail } from '@/lib/email'
+import { isSafeAsciiEmail, normalizeEmail } from '@/lib/sanitize'
 
 const SEND_WINDOW_MS = 60 * 60 * 1000  // 1 hour
 const MAX_SENDS_PER_WINDOW = 3
@@ -19,8 +20,8 @@ export async function POST(req: NextRequest) {
   let body: { email?: string }
   try { body = await req.json() } catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }) }
 
-  const email = String(body.email || '').trim().toLowerCase()
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  const email = normalizeEmail(body.email)
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !isSafeAsciiEmail(email)) {
     return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 })
   }
 

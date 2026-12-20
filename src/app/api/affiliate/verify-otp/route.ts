@@ -9,61 +9,71 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createHash, randomBytes } from 'crypto'
 import { supabaseAdmin } from '@/lib/supabase-admin'
+import { isSafeAsciiEmail, normalizeEmail } from '@/lib/sanitize'
 
 const MAX_ATTEMPTS = 5
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000 // 7 days
 export const SESSION_COOKIE = 'yg_aff_session'
 
+type VerifyResult =
+  | { status: 'ok' }
+  | { status: 'wrong'; remaining: number }
+  | { status: 'no_code' | 'expired' | 'locked_out' }
+
 export async function POST(req: NextRequest) {
   let body: { email?: string; code?: string }
   try { body = await req.json() } catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }) }
 
-  const email = String(body.email || '').trim().toLowerCase()
+  const email = normalizeEmail(body.email)
   const code = String(body.code || '').trim()
 
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !isSafeAsciiEmail(email)) {
     return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 })
   }
   if (!/^\d{4}$/.test(code)) {
     return NextResponse.json({ error: 'Enter the 4-digit code.' }, { status: 400 })
   }
 
-  // Grab the most recent unused code for this email
-  const { data: otp } = await supabaseAdmin
-    .from('affiliate_otp_codes')
-    .select('id, code_hash, attempts, used, expires_at')
-    .eq('email', email)
-    .eq('used', false)
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle()
+  // Atomic verify + consume. Runs inside a single Postgres transaction with
+  // FOR UPDATE row lock so parallel calls can't both pass the attempts-ceiling
+  // check before either writes. See supabase/affiliate-otp-atomic-verify.sql.
+  const codeHash = sha256(code)
+  const { data: rpcData, error: rpcErr } = await supabaseAdmin.rpc('verify_and_consume_otp', {
+    p_email: email,
+    p_code_hash: codeHash,
+    p_max_attempts: MAX_ATTEMPTS,
+  })
 
-  if (!otp) {
-    return NextResponse.json({ error: 'No active code. Request a new one.' }, { status: 400 })
-  }
-  if (new Date(otp.expires_at).getTime() < Date.now()) {
-    return NextResponse.json({ error: 'Code expired. Request a new one.' }, { status: 400 })
-  }
-  if (otp.attempts >= MAX_ATTEMPTS) {
-    // Belt + suspenders — should already be marked used below once hit.
-    return NextResponse.json({ error: 'Too many wrong attempts. Request a new code.' }, { status: 429 })
+  if (rpcErr) {
+    console.error('[verify-otp] rpc failed:', rpcErr)
+    return NextResponse.json({ error: 'Could not verify code.' }, { status: 500 })
   }
 
-  const hash = sha256(code)
-  if (hash !== otp.code_hash) {
-    const newAttempts = otp.attempts + 1
-    const update: Record<string, unknown> = { attempts: newAttempts }
-    if (newAttempts >= MAX_ATTEMPTS) update.used = true
-    await supabaseAdmin.from('affiliate_otp_codes').update(update).eq('id', otp.id)
-    const remaining = MAX_ATTEMPTS - newAttempts
-    if (remaining <= 0) {
+  const result = rpcData as VerifyResult | null
+  if (!result) {
+    return NextResponse.json({ error: 'Could not verify code.' }, { status: 500 })
+  }
+
+  switch (result.status) {
+    case 'no_code':
+      return NextResponse.json({ error: 'No active code. Request a new one.' }, { status: 400 })
+    case 'expired':
+      return NextResponse.json({ error: 'Code expired. Request a new one.' }, { status: 400 })
+    case 'locked_out':
       return NextResponse.json({ error: 'Too many wrong attempts. Request a new code.' }, { status: 429 })
+    case 'wrong': {
+      const remaining = Math.max(0, result.remaining)
+      if (remaining <= 0) {
+        return NextResponse.json({ error: 'Too many wrong attempts. Request a new code.' }, { status: 429 })
+      }
+      return NextResponse.json({ error: `Wrong code. ${remaining} attempt${remaining === 1 ? '' : 's'} left.` }, { status: 400 })
     }
-    return NextResponse.json({ error: `Wrong code. ${remaining} attempt${remaining === 1 ? '' : 's'} left.` }, { status: 400 })
+    case 'ok':
+      // fall through to session creation
+      break
+    default:
+      return NextResponse.json({ error: 'Could not verify code.' }, { status: 500 })
   }
-
-  // Burn the code so it can't be reused
-  await supabaseAdmin.from('affiliate_otp_codes').update({ used: true }).eq('id', otp.id)
 
   // Find the affiliate
   const { data: affiliate } = await supabaseAdmin

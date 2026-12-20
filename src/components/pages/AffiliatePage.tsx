@@ -10,7 +10,21 @@ export default function AffiliatePage() {
   const [sent,setSent]=useState(false)
   const [loading,setLoading]=useState(false)
 
-  const generateCode=(name:string)=>name.replace(/\s+/g,'').toUpperCase().slice(0,6)+Math.random().toString(36).toUpperCase().slice(2,6)
+  // CSPRNG-backed suffix. Math.random is fine for a UX suggestion but was
+  // flagged in the security audit — browsers expose crypto.getRandomValues,
+  // same API shape, and it closes the door on predictable-code attribution
+  // games. 4 base36 chars = 1.6M combos, good enough as a suggestion.
+  const generateCode = (name: string) => {
+    const base = name.replace(/\s+/g, '').toUpperCase().slice(0, 6)
+    const buf = new Uint32Array(1)
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+      crypto.getRandomValues(buf)
+    } else {
+      buf[0] = Math.floor(Math.random() * 0xffffffff)
+    }
+    const suffix = buf[0].toString(36).toUpperCase().padStart(4, '0').slice(0, 4)
+    return base + suffix
+  }
 
   const submit=async()=>{
     if(!form.name||!form.email||!form.phone||!form.country||!form.audience||!form.instagram||!form.plan){alert('Please fill in all required fields including phone.');return}

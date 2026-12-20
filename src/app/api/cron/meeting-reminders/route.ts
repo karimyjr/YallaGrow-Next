@@ -13,17 +13,31 @@
 // Vercel Cron includes this automatically when SECRET is set.
 
 import { NextRequest, NextResponse } from 'next/server'
+import { timingSafeEqual } from 'crypto'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { sendMeetingReminderEmail, type ReminderTiming } from '@/lib/email'
 
 const CRON_SECRET = process.env.CRON_SECRET
+
+/**
+ * Constant-time compare of two strings to prevent timing-side-channel attacks
+ * when checking the Bearer token. A plain `!==` leaks byte-position progress
+ * (first-differing-byte takes less CPU), so a determined attacker on the same
+ * network path can grind out the secret one byte at a time. timingSafeEqual
+ * runs in O(n) regardless of where the mismatch is.
+ */
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false
+  return timingSafeEqual(Buffer.from(a), Buffer.from(b))
+}
 
 export async function GET(req: NextRequest) {
   // Vercel cron pings pass this header; manual pings need it set too.
   // If CRON_SECRET isn't set at all, we accept any call (dev convenience).
   if (CRON_SECRET) {
     const auth = req.headers.get('authorization') || ''
-    if (auth !== `Bearer ${CRON_SECRET}`) {
+    const expected = `Bearer ${CRON_SECRET}`
+    if (!safeEqual(auth, expected)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
   }

@@ -18,22 +18,52 @@ interface Post {
   published_at: string
 }
 
-// Markdown to HTML converter
+// Markdown to HTML converter.
+//
+// SECURITY: post.content is admin-authored, but we still treat it as
+// untrusted because (a) a future second admin could XSS visitors and
+// (b) if the Supabase service role ever leaks, DB writes become an
+// attack vector. Three defences layered here:
+//   1. HTML-escape the entire input BEFORE any regex substitution, so raw
+//      <script> in markdown becomes &lt;script&gt; and never executes.
+//      Our own regex-inserted tags are static HTML, built after the
+//      escape, so they survive intact.
+//   2. Link/image URLs validated against an allow-list of schemes
+//      (http, https, mailto, protocol-relative, site-relative). Anything
+//      else (javascript:, data:, vbscript:) is replaced with "#".
+//   3. Code blocks are stashed BEFORE the escape pass and never
+//      re-processed — they only get a single HTML escape when restored,
+//      which matches how marked/rehype-sanitize handle it.
+const HTML_ESC_MAP: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+function escHtml(s: string): string { return String(s).replace(/[&<>"']/g, c => HTML_ESC_MAP[c]) }
+
+function safeUrl(url: string): string {
+  const trimmed = String(url).trim()
+  // Allow absolute http(s), mailto, protocol-relative, and site-relative.
+  // Rejects javascript:, data:, vbscript:, file:, and anything else.
+  if (/^(https?:|mailto:|\/\/|\/)/i.test(trimmed)) return trimmed
+  return '#'
+}
+
 function markdownToHtml(md: string): string {
   if (!md) return ''
-  let html = md
 
+  // 1. Stash code so it survives the escape pass without being re-encoded.
   const codeBlocks: string[] = []
-  html = html.replace(/```([\s\S]*?)```/g, (_, code) => {
+  let src = md.replace(/```([\s\S]*?)```/g, (_, code) => {
     codeBlocks.push(code)
     return `\x00CODEBLOCK${codeBlocks.length - 1}\x00`
   })
 
   const inlineCode: string[] = []
-  html = html.replace(/`([^`]+)`/g, (_, code) => {
+  src = src.replace(/`([^`]+)`/g, (_, code) => {
     inlineCode.push(code)
     return `\x00INLINECODE${inlineCode.length - 1}\x00`
   })
+
+  // 2. Escape the remaining body so any raw HTML the author wrote becomes
+  //    inert text. Everything built below is OUR markup, so it stays live.
+  let html = escHtml(src)
 
   html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>')
   html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>')
@@ -43,10 +73,19 @@ function markdownToHtml(md: string): string {
   html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>')
   html = html.replace(/~~([^~]+)~~/g, '<del>$1</del>')
 
-  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" />')
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+  // 3. Links/images — escape text + validate URL scheme.
+  //    URL was already escaped above, so we re-decode just the URL part
+  //    to validate the scheme (then re-escape as attribute).
+  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+    const decodedUrl = String(url).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    return `<img src="${escHtml(safeUrl(decodedUrl))}" alt="${alt}" />`
+  })
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, url) => {
+    const decodedUrl = String(url).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    return `<a href="${escHtml(safeUrl(decodedUrl))}" target="_blank" rel="noopener noreferrer">${text}</a>`
+  })
 
-  html = html.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>')
+  html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>')
   html = html.replace(/^---$/gm, '<hr />')
 
   const lines = html.split('\n')
