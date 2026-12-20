@@ -153,18 +153,25 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom bar — business identification + legal pages per
+          CAN-SPAM, consumer-protection, and ad-platform requirements. */}
       <div style={{
         borderTop: '1px solid var(--glass-border)', paddingTop: '24px',
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        flexWrap: 'wrap', gap: '8px',
+        display: 'flex', flexDirection: 'column', gap: '10px',
       }}>
-        <p style={{ fontSize: '0.72rem', color: 'var(--text-dim)' }}>
-          © 2025 YallaGrow Marketing Agency · All rights reserved.
-        </p>
-        <Link href="/privacy" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textDecoration: 'none' }}>
-          Privacy Policy
-        </Link>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <p style={{ fontSize: '0.72rem', color: 'var(--text-dim)', margin: 0 }}>
+            © {new Date().getFullYear()} YallaGrow Marketing Agency &middot; Lebanon &middot;{' '}
+            <a href="mailto:info@yallagrow.net" style={{ color: 'var(--text-dim)', textDecoration: 'none' }}>info@yallagrow.net</a>{' '}
+            &middot; <a href="https://wa.me/96176302159" target="_blank" rel="noopener" style={{ color: 'var(--text-dim)', textDecoration: 'none' }}>WhatsApp +961 76 302 159</a>
+          </p>
+          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+            <Link href="/privacy" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textDecoration: 'none' }}>Privacy</Link>
+            <Link href="/terms" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textDecoration: 'none' }}>Terms</Link>
+            <Link href="/refund" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textDecoration: 'none' }}>Refund</Link>
+            <Link href="/cookies" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textDecoration: 'none' }}>Cookies</Link>
+          </div>
+        </div>
       </div>
 
       <style>{`

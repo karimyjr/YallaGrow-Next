@@ -39,17 +39,22 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(`${SITE_URL}/newsletter/confirmed?status=already`)
   }
 
-  // Confirm the subscription
+  // Confirm the subscription. Ensure unsubscribe_token is set — it has a
+  // default at the column level but older rows may lack one if the
+  // newsletter-unsubscribe.sql migration hadn't run yet when they subscribed.
+  const unsubToken = subscriber.unsubscribe_token || crypto.randomUUID()
   await supabase
     .from('newsletter_subscribers')
     .update({
       confirmed: true,
       confirmed_at: new Date().toISOString(),
       confirmation_token: null, // Invalidate token
+      unsubscribe_token: unsubToken,
     })
     .eq('id', subscriber.id)
 
-  // Send welcome email
+  // Send welcome email. The unsubscribe link in the footer is REQUIRED by
+  // CAN-SPAM / GDPR / CASL in every marketing email, even the welcome.
   if (RESEND_API_KEY) {
     try {
       await fetch('https://api.resend.com/emails', {
@@ -62,7 +67,7 @@ export async function GET(req: NextRequest) {
           from: FROM_EMAIL,
           to: subscriber.email,
           subject: 'Welcome to YallaGrow',
-          html: getWelcomeEmailHtml(),
+          html: getWelcomeEmailHtml(unsubToken),
         }),
       })
     } catch (err) {
@@ -73,7 +78,8 @@ export async function GET(req: NextRequest) {
   return NextResponse.redirect(`${SITE_URL}/newsletter/confirmed?status=success`)
 }
 
-function getWelcomeEmailHtml(): string {
+function getWelcomeEmailHtml(unsubscribeToken: string): string {
+  const unsubUrl = `${SITE_URL}/api/newsletter/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`
   return `
 <!DOCTYPE html>
 <html>
@@ -133,8 +139,11 @@ function getWelcomeEmailHtml(): string {
     </div>
 
     <div style="text-align:center;margin-top:32px;color:rgba(249,253,254,0.35);font-size:0.75rem;line-height:1.6;">
-      <p style="margin:0;">
+      <p style="margin:0 0 8px;">
         © 2025 YallaGrow · <a href="${SITE_URL}" style="color:rgba(249,253,254,0.5);text-decoration:none;">yallagrow.net</a>
+      </p>
+      <p style="margin:0;">
+        Don't want these anymore? <a href="${unsubUrl}" style="color:rgba(249,253,254,0.6);text-decoration:underline;">Unsubscribe</a> &middot; <a href="${SITE_URL}/privacy" style="color:rgba(249,253,254,0.5);text-decoration:none;">Privacy</a>
       </p>
     </div>
   </div>

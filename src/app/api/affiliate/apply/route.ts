@@ -25,6 +25,7 @@ interface ApplyBody {
   website?: unknown
   promotion_plan?: unknown
   ref_code?: unknown
+  age_confirm?: unknown
 }
 
 export async function POST(req: NextRequest) {
@@ -68,6 +69,12 @@ export async function POST(req: NextRequest) {
   if (!promotion_plan) return NextResponse.json({ error: 'Promotion plan is required.' }, { status: 400 })
   if (!ref_code || !/^[A-Z0-9]{2,40}$/.test(ref_code)) {
     return NextResponse.json({ error: 'A valid referral code is required.' }, { status: 400 })
+  }
+  // Age gate — affiliate payouts and tax reporting require the recipient
+  // to be a legal adult. Server-side enforcement in case someone bypasses
+  // the frontend checkbox.
+  if (body.age_confirm !== true) {
+    return NextResponse.json({ error: 'You must confirm you are 18 or older.' }, { status: 400 })
   }
 
   // If this email already applied, send them a friendly 200 instead of

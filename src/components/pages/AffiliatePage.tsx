@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/Icons'
 const COUNTRIES=['Lebanon','United Arab Emirates','Saudi Arabia','Kuwait','Qatar','Bahrain','Oman','Jordan','Egypt','Iraq','United Kingdom','United States','Canada','France','Germany','Australia','Other']
 
 export default function AffiliatePage() {
-  const [form,setForm]=useState({name:'',email:'',phone:'',country:'',audience:'',instagram:'',website:'',linkedin:'',plan:'',terms:false})
+  const [form,setForm]=useState({name:'',email:'',phone:'',country:'',audience:'',instagram:'',website:'',linkedin:'',plan:'',terms:false,ageConfirm:false})
   const [sent,setSent]=useState(false)
   const [loading,setLoading]=useState(false)
 
@@ -32,6 +32,7 @@ export default function AffiliatePage() {
     const digits = form.phone.replace(/\D/g, '')
     if (digits.length < 7) { alert('Enter a valid phone number.'); return }
     if(!form.terms){alert('Please accept the Terms & Conditions.');return}
+    if(!form.ageConfirm){alert('You must confirm you are 18 or older to join the affiliate program.');return}
     setLoading(true)
     const refCode=generateCode(form.name)
     try{
@@ -47,6 +48,7 @@ export default function AffiliatePage() {
           website: form.instagram + (form.website ? ' | ' + form.website : '') + (form.linkedin ? ' | ' + form.linkedin : ''),
           promotion_plan: form.plan,
           ref_code: refCode,
+          age_confirm: form.ageConfirm,
         }),
       })
       // Success and "already applied" both show the confirmation screen.
@@ -202,10 +204,20 @@ export default function AffiliatePage() {
                 <input placeholder="LinkedIn (optional)" type="url" value={form.linkedin} onChange={e=>setForm({...form,linkedin:e.target.value})} style={inputStyle}/>
               </div>
               <textarea placeholder="How do you plan to promote YallaGrow? *" rows={4} value={form.plan} onChange={e=>setForm({...form,plan:e.target.value})} style={{...inputStyle,marginBottom:'16px',resize:'vertical'}}/>
-              <div style={{display:'flex',alignItems:'flex-start',gap:'12px',marginBottom:'16px',padding:'14px',background:'rgba(249,253,254,0.02)',border:'1px solid var(--glass-border)',borderRadius:'10px'}}>
+              <div style={{display:'flex',alignItems:'flex-start',gap:'12px',marginBottom:'10px',padding:'14px',background:'rgba(249,253,254,0.02)',border:'1px solid var(--glass-border)',borderRadius:'10px'}}>
                 <input type="checkbox" checked={form.terms} onChange={e=>setForm({...form,terms:e.target.checked})} style={{width:'18px',height:'18px',marginTop:'2px',accentColor:'var(--sky)',flexShrink:0,cursor:'pointer'}}/>
                 <label style={{fontSize:'0.78rem',color:'rgba(249,253,254,0.6)',lineHeight:1.6,cursor:'pointer'}}>
                   I have read and agree to the <a href="#terms" style={{color:'var(--sky)'}}>Affiliate Terms & Conditions</a> and <Link href="/privacy" style={{color:'var(--sky)'}}>Privacy Policy</Link>. *
+                </label>
+              </div>
+              {/* Age gate — affiliate payouts and tax reporting require the
+                  recipient to be a legal adult. Also keeps us outside the
+                  US COPPA / UK AADC rules for under-13s / under-18s even
+                  though those don't apply directly in Lebanon. */}
+              <div style={{display:'flex',alignItems:'flex-start',gap:'12px',marginBottom:'16px',padding:'14px',background:'rgba(249,253,254,0.02)',border:'1px solid var(--glass-border)',borderRadius:'10px'}}>
+                <input type="checkbox" checked={form.ageConfirm} onChange={e=>setForm({...form,ageConfirm:e.target.checked})} style={{width:'18px',height:'18px',marginTop:'2px',accentColor:'var(--sky)',flexShrink:0,cursor:'pointer'}}/>
+                <label style={{fontSize:'0.78rem',color:'rgba(249,253,254,0.6)',lineHeight:1.6,cursor:'pointer'}}>
+                  I confirm I am 18 or older. *
                 </label>
               </div>
               <button onClick={submit} disabled={loading} className="btn-primary" style={{width:'100%',justifyContent:'center'}}>
