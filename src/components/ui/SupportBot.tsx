@@ -84,7 +84,7 @@ const MENUS: Record<string, Menu> = {
   affiliate: {
     message: "Our affiliate program pays you to refer businesses to YallaGrow.\n\nWhat would you like to know?",
     options: [
-      { label: 'How much can I earn?', icon: 'dollar', action: 'response', response: "You earn:\n\n• 20% commission on invoices $179-$999\n• 35% commission on invoices $1,000+\n• No cap on how many referrals you can bring\n\nCommissions paid via WhatsApp coordination once your balance reaches $50." },
+      { label: 'How much can I earn?', icon: 'dollar', action: 'response', response: "You earn a one-time commission on the client's first package payment:\n\n• 20% on invoices $149-$999 (Launch, Grow, Dominate)\n• 35% on invoices $1,000+\n• The $49 7-day Sprint earns nothing on its own, but you get the full commission if the client upgrades to a package\n• No cap on how many referrals you can bring\n\nPayouts are monthly via Whish Money, OMT or cash USD once your balance reaches $50." },
       { label: 'How does tracking work?', icon: 'link', action: 'response', response: "Each affiliate gets a unique referral code. When someone signs up mentioning your code (during signup or their consultation call), it's credited to your account. Simple." },
       { label: 'How do I apply?', icon: 'edit', action: 'response', response: "Apply here to become an affiliate:\n\nyallagrow.net/affiliate\n\nApplications are reviewed within 24-48 hours. Once approved, you'll get your unique code and access to the dashboard." },
       { label: 'Existing affiliate login', icon: 'lock', action: 'response', response: "Sign in to your affiliate dashboard here:\n\nyallagrow.net/affiliate/dashboard\n\nUse your email + referral code to access earnings, referrals, and marketing resources." },
