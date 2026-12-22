@@ -25,7 +25,7 @@ const DEFAULT_PKGS: Pkg[] = [
   },
   {
     tier: 'Dominate', subtitle: 'Accelerate your growth.', for: 'For serious brands ready to scale.', price: 499,
-    feats: ['Everything in Grow, plus:','16 static posts/month','8 short-form videos','Advanced growth strategy','Complete Meta Ads management','Conversion optimization','Performance dashboard','Priority support'],
+    feats: ['Everything in Grow, plus:','16 static posts/month','8 short-form videos','Advanced growth strategy','Complete Meta Ads management (ad spend excluded)','Conversion optimization','Performance dashboard','Priority support'],
   },
 ]
 

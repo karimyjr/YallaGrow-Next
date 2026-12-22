@@ -10,6 +10,22 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Service links like /services/web land on that section of /services
+  // (campaign posts and older links use these paths; there are no separate pages).
+  async redirects() {
+    return [
+      {
+        source: '/services/:slug(strategy|social|ads|branding|content|copy|web|analytics|consulting)',
+        destination: '/services#:slug',
+        permanent: false,
+      },
+      {
+        source: '/services/:slug',
+        destination: '/services',
+        permanent: false,
+      },
+    ]
+  },
   async headers() {
     return [
       {

@@ -5,8 +5,8 @@ import { Icon } from '@/components/ui/Icons'
 
 const DEFAULT_PKGS = [
   { tier:'Launch', subtitle:'Build your foundation.', for:'For businesses that need a professional online presence.', price:149, feats:['Marketing strategy & brand direction','8 static posts/month','2 short-form videos','Caption writing & hashtag research','Content scheduling','Monthly performance report'] },
-  { tier:'Grow', subtitle:'Build momentum.', for:'For businesses ready for real engagement and growth.', price:299, featured:true, feats:['Everything in Launch, plus:','12 static posts/month','4 short-form videos','Story content','Basic community management','Competitor analysis','Monthly strategy call','Meta Ads management'] },
-  { tier:'Dominate', subtitle:'Accelerate your growth.', for:'For serious brands ready to scale.', price:499, feats:['Everything in Grow, plus:','16 static posts/month','8 short-form videos','Advanced growth strategy','Complete Meta Ads management','Conversion optimization','Performance dashboard','Priority support'] },
+  { tier:'Grow', subtitle:'Build momentum.', for:'For businesses ready for real engagement and growth.', price:299, featured:true, feats:['Everything in Launch, plus:','12 static posts/month','4 short-form videos','Story content','Basic community management','Competitor analysis','Monthly strategy call','Meta Ads management (ad spend excluded)'] },
+  { tier:'Dominate', subtitle:'Accelerate your growth.', for:'For serious brands ready to scale.', price:499, feats:['Everything in Grow, plus:','16 static posts/month','8 short-form videos','Advanced growth strategy','Complete Meta Ads management (ad spend excluded)','Conversion optimization','Performance dashboard','Priority support'] },
 ]
 
 export default function AdminPackages() {

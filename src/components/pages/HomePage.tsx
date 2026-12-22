@@ -10,7 +10,11 @@ function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    // The real number is in the HTML, so slow phones, crawlers and no-JS visitors
+    // see it. Only animate from 0 once JS runs and the visitor allows motion.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let current = 0
+    el.textContent = '0'
     const step = Math.max(1, Math.ceil(target / 40))
     const interval = setInterval(() => {
       current += step
@@ -24,7 +28,7 @@ function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
   }, [target])
   return (
     <>
-      <span ref={ref}>0</span>
+      <span ref={ref}>{target}</span>
       {suffix && <em style={{ fontStyle: 'normal', color: 'var(--sky)' }}>{suffix}</em>}
     </>
   )
