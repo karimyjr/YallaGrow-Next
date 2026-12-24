@@ -25,8 +25,13 @@ const MANIFESTO = "At YallaGrow we believe growth is built in the real world, no
 const CLOSER = 'We want to stay small enough to care and sharp enough to deliver.'
 const SIGNOFF = 'Grow with us.'
 
+// Unlit words stay faintly visible so the paragraph reads as a shape
+// before the scrub reaches it, rather than an empty block.
+const DIM = 0.14
+
 export default function ManifestoSection() {
   const sectionRef = useRef<HTMLElement | null>(null)
+  const textRef = useRef<HTMLQuoteElement | null>(null)
   const wordsRef = useRef<HTMLSpanElement[]>([])
   const reduced = useRef(false)
 
@@ -40,36 +45,34 @@ export default function ManifestoSection() {
       return
     }
 
-    const section = sectionRef.current
-    if (!section) return
+    const target = textRef.current ?? sectionRef.current
+    if (!target) return
 
     let rafPending = false
 
     const update = () => {
       rafPending = false
-      const rect = section.getBoundingClientRect()
+      const rect = target.getBoundingClientRect()
       const vh = window.innerHeight
-      // Progress maps "section-top entering viewport-bottom" (0)
-      // to "section-bottom leaving viewport-top" (1).
-      const totalTravel = rect.height + vh
-      const traveled   = vh - rect.top
-      const progress   = Math.max(0, Math.min(1, traveled / totalTravel))
+      // Scrub runs while the paragraph is on screen: starts when its top
+      // reaches 85% of the viewport, completes when its bottom reaches 45%.
+      // Finishing mid-screen means the reader sees the fully lit text.
+      const start = vh * 0.85
+      const end = vh * 0.45
+      const totalTravel = rect.height + (start - end)
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / totalTravel))
 
       const words = wordsRef.current
       const n = words.length
       if (!n) return
 
-      // Chars-scrub: each word's threshold is (i / n). Once progress
-      // crosses the threshold, the word fades in over a short window.
-      const windowSize = 0.08 // 8% of total scroll per word's fade window
+      const windowSize = 0.06
       for (let i = 0; i < n; i++) {
         const w = words[i]
         if (!w) continue
         const threshold = (i / n) * (1 - windowSize)
-        const local = (progress - threshold) / windowSize
-        const op = Math.max(0, Math.min(1, local))
-        w.style.opacity = String(op)
-        w.style.transform = `translateY(${(1 - op) * 10}px)`
+        const local = Math.max(0, Math.min(1, (progress - threshold) / windowSize))
+        w.style.opacity = String(DIM + (1 - DIM) * local)
       }
     }
 
@@ -103,9 +106,7 @@ export default function ManifestoSection() {
           ref={el => { if (el) wordsRef.current[idx] = el }}
           style={{
             display: 'inline-block',
-            opacity: 0,
-            transform: 'translateY(10px)',
-            transition: 'opacity 0.15s linear, transform 0.15s linear',
+            opacity: DIM,
             marginRight: i < text.split(' ').length - 1 ? '0.28em' : 0,
           }}
         >
@@ -159,7 +160,7 @@ export default function ManifestoSection() {
         </div>
 
         <blockquote
-          aria-label={MANIFESTO + ' ' + CLOSER}
+          ref={textRef}
           style={{
             margin: 0,
             fontFamily: 'Syne, sans-serif',
