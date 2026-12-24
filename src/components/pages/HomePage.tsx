@@ -1,51 +1,25 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@/components/ui/Icons'
 import Marquee from '@/components/ui/Marquee'
 import ManifestoSection from '@/components/ui/ManifestoSection'
+import HeroDashboard from '@/components/sections/HeroDashboard'
 
-// Small counter component
-function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    let current = 0
-    const step = Math.max(1, Math.ceil(target / 40))
-    const interval = setInterval(() => {
-      current += step
-      if (current >= target) {
-        current = target
-        clearInterval(interval)
-      }
-      el.textContent = String(current)
-    }, 40)
-    return () => clearInterval(interval)
-  }, [target])
-  return (
-    <>
-      <span ref={ref}>0</span>
-      {suffix && <em style={{ fontStyle: 'normal', color: 'var(--sky)' }}>{suffix}</em>}
-    </>
-  )
+// Months since the June 2024 founding, so the stats band never goes stale.
+function monthsRunning() {
+  const now = new Date()
+  return (now.getFullYear() - 2024) * 12 + (now.getMonth() - 5)
 }
-
-const PHILOSOPHY = [
-  { title: 'Marketing Is an Investment', desc: 'Not an expense. Every dollar should have a purpose. Every campaign should solve a problem.' },
-  { title: 'We Think Like Owners', desc: "Not just marketers. We're interested in revenue, retention, and sustainable growth." },
-  { title: 'No Copy-Paste Strategies', desc: "We don't copy what works for others. We build what works specifically for you." },
-  { title: 'Data, Psychology, Results', desc: 'Built on measurable outcomes — not trends, guesswork, or vanity metrics.' },
-]
 
 const SERVICES_PREVIEW = [
   { icon: 'target', title: 'Marketing Strategy', desc: 'Deep-dive analysis of your market, competitors, and customers — before a single post is created.', arrow: 'Enter the war room', color: 'rgba(16,161,219,0.08)' },
-  { icon: 'phone', title: 'Social Media Management', desc: 'Full account management, content scheduling, and community engagement across all major platforms.', arrow: 'Step into the studio', color: 'rgba(106,70,217,0.08)' },
+  { icon: 'phone', title: 'Social Media Management', desc: 'Full account management, content scheduling, and community engagement across all major platforms.', arrow: 'Enter the studio', color: 'rgba(106,70,217,0.08)' },
   { icon: 'dollar', title: 'Paid Advertising', desc: 'Meta and Google campaigns targeted with precision, optimized for return, not reach.', arrow: 'Enter the control room', color: 'rgba(37,135,197,0.08)' },
-  { icon: 'palette', title: 'Branding', desc: 'Logo, identity, visual guidelines — a consistent brand that makes you instantly recognizable.', arrow: 'Visit the design studio', color: 'rgba(16,161,219,0.06)' },
+  { icon: 'palette', title: 'Branding', desc: 'Logo, identity, visual guidelines — a consistent brand that makes you instantly recognizable.', arrow: 'Enter the design studio', color: 'rgba(16,161,219,0.06)' },
   { icon: 'film', title: 'Content Creation', desc: 'Reels, carousels, stories, and visuals designed to stop the scroll and drive engagement that converts.', arrow: 'Enter the studio', color: 'rgba(106,70,217,0.07)' },
-  { icon: 'globe', title: 'Website Development', desc: 'Fast, conversion-optimized websites that turn visitors into leads and leads into customers.', arrow: 'See the tech floor', color: 'rgba(24,96,146,0.08)' },
+  { icon: 'globe', title: 'Website Development', desc: 'Fast, conversion-optimized websites that turn visitors into leads and leads into customers.', arrow: 'Enter the tech floor', color: 'rgba(24,96,146,0.08)' },
 ]
 
 // Expanded from 4 to 5 steps (BlueDge-style: Assessment / Strategy /
@@ -86,28 +60,27 @@ const FAQ = [
   },
   {
     q: 'How fast do I see results?',
-    a: "Depends on the channel. Organic content needs 60–90 days to build traction. Paid ads can generate inquiries in week one but take 2–3 weeks to optimize. We set realistic benchmarks in the kickoff call so you know what 'working' looks like at day 30, day 60, and day 90.",
+    a: "Paid ads usually bring the first inquiries within 1–2 weeks, then need 2–3 weeks of spend data before we can optimize properly. Organic content takes 60–90 days to build traction. At kickoff we write down what 'working' means at day 30, 60, and 90 — and review against it on every monthly call.",
   },
 ]
 
-// Real client case studies. Numbers verified with Karim 2026-10-22.
-// If any detail is off, correct in-place — these are referenced on the
-// home page and need to stay accurate.
-// New or recently-onboarded clients. Shown as a minimal roster strip
-// below the case studies — no metrics, no fabricated quotes. Only clients
-// who have signed and agreed to be listed publicly.
-const CURRENT_CLIENTS = [
-  {
-    name: 'Abo Taha Honey',
-    nameAr: 'عسل أبو طه',
-    handle: '@abotahahoney',
-    url: 'https://www.instagram.com/abotahahoney/',
-    industry: 'Lebanese honey · Saida',
-    tag: 'Launched Dec 2026',
-  },
-]
+type CaseStudy = {
+  name: string
+  handle: string
+  url: string
+  industry: string
+  region: string
+  duration: string
+  tier: string
+  metrics?: { value: string; label: string }[]
+  summary: string
+  quote?: { text: string; author: string }
+}
 
-const CASE_STUDIES = [
+// Client case studies. Numbers verified with Karim 2026-10-22.
+// If any detail is off, correct in-place — these need to stay accurate.
+// Abo Taha is roster-only: no metrics or quote until there's data.
+const CASE_STUDIES: CaseStudy[] = [
   {
     name: 'Rare Media',
     handle: '@rare_.media',
@@ -145,6 +118,16 @@ const CASE_STUDIES = [
       text: 'We needed a brand that speaks to builders and project owners, not people scrolling for entertainment. YallaGrow got that from the first call and built content that actually brings real inquiries — not just likes.',
       author: 'Founder, TAAMIR Engineering',
     },
+  },
+  {
+    name: 'Abo Taha Honey',
+    handle: '@abotahahoney',
+    url: 'https://www.instagram.com/abotahahoney/',
+    industry: 'Lebanese Honey',
+    region: 'Saida',
+    duration: 'Launched Dec 2026',
+    tier: 'Brand launch + social content',
+    summary: 'A family honey producer from Saida, newly on the roster. We are building the brand presence and content system now. Results get published here once there is data worth showing — not before.',
   },
 ]
 
@@ -217,7 +200,7 @@ function CaseStudyCarousel() {
               </a>
             </div>
 
-            {/* Quote */}
+            {cs.quote && (
             <blockquote style={{ margin: 0, marginBottom: '26px' }}>
               <p style={{
                 fontFamily: 'Syne, sans-serif',
@@ -235,9 +218,10 @@ function CaseStudyCarousel() {
                 — {cs.quote.author}
               </footer>
             </blockquote>
+            )}
 
-            {/* Metrics */}
-            <div style={{
+            {cs.metrics ? (
+            <div className="case-metrics" style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(3, 1fr)',
               gap: '14px',
@@ -266,6 +250,15 @@ function CaseStudyCarousel() {
                 </div>
               ))}
             </div>
+            ) : (
+              <div style={{ padding: '14px 16px', border: '1px dashed rgba(16,161,219,0.3)', borderRadius: '12px', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                New on the roster — no metrics published yet.
+              </div>
+            )}
+
+            <p style={{ fontSize: '0.86rem', color: 'rgba(249,253,254,0.68)', lineHeight: 1.7, fontWeight: 300, marginTop: '18px' }}>
+              {cs.summary}
+            </p>
 
             {/* Delivered */}
             <div style={{ fontSize: '0.64rem', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '1.5px', fontWeight: 600, marginTop: '16px', paddingTop: '14px', borderTop: '1px solid rgba(249,253,254,0.05)' }}>
@@ -348,7 +341,8 @@ export default function HomePage() {
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 60% at 30% 50%, rgba(16,161,219,0.08) 0%, transparent 60%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', top: 0, right: 0, width: '45%', height: '100%', opacity: 0.4, pointerEvents: 'none', background: 'linear-gradient(135deg, transparent 0%, rgba(1,32,76,0.2) 100%)' }} />
 
-        <div style={{ maxWidth: '700px', position: 'relative', zIndex: 1 }}>
+        <div className="hero-grid" style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: '1280px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '700px' }}>
 
           <h1 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 'clamp(2.8rem, 6vw, 5rem)', letterSpacing: '-3px', lineHeight: 1.05, marginBottom: '24px', color: 'var(--white)' }}>
             We Don&apos;t Sell<br />Marketing.<br />
@@ -370,7 +364,7 @@ export default function HomePage() {
           <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap' }}>
             <div>
               <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: '1.8rem', color: 'var(--white)', letterSpacing: '-1px' }}>
-                <Counter target={22} suffix="+" />
+                22<span style={{ color: 'var(--sky)' }}>+</span>
               </div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginTop: '2px' }}>Campaigns Delivered</div>
             </div>
@@ -415,6 +409,8 @@ export default function HomePage() {
               Fresh dollars only — no lollars, no long-term contracts, no bank transfer games.
             </div>
           </div>
+        </div>
+        <HeroDashboard />
         </div>
       </section>
 
@@ -463,7 +459,7 @@ export default function HomePage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px', maxWidth: '1100px', margin: '0 auto' }} className="stats-grid">
           {[
             { num: '22+',  label: 'Campaigns Delivered', sub: 'Across 9 services' },
-            { num: '18',   label: 'Months Running',       sub: 'Founded June 2024' },
+            { num: String(monthsRunning()), label: 'Months Running', sub: 'Founded June 2024' },
             { num: '100%', label: 'Lebanon-Focused',      sub: 'Built here, for here' },
             { num: '0',    label: 'Lollar Clauses',       sub: 'Fresh USD only' },
           ].map(s => (
@@ -556,29 +552,11 @@ export default function HomePage() {
             </p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <a href="https://wa.me/96176302159" target="_blank" rel="noopener" className="btn-primary" style={{ fontSize: '0.88rem' }}>
-                WhatsApp me directly →
+                WhatsApp me directly
               </a>
               <Link href="/about" className="btn-secondary" style={{ fontSize: '0.88rem' }}>More about the team</Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* PHILOSOPHY */}
-      <section style={{ padding: '100px 6%', background: 'rgba(0,0,0,0.15)' }}>
-        <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <h2 className="section-title" style={{ margin: '0 auto 12px' }}>How We Think About Growth</h2>
-          <p className="section-sub" style={{ margin: '0 auto' }}>Four truths that guide every decision we make.</p>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px', maxWidth: '1200px', margin: '0 auto' }} className="phil-grid">
-          {PHILOSOPHY.map(p => (
-            <div key={p.title} style={{ background: 'rgba(249,253,254,0.02)', border: '1px solid var(--glass-border)', borderRadius: '18px', padding: '32px 24px', transition: 'all 0.3s' }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(16,161,219,0.2)'; e.currentTarget.style.transform = 'translateY(-4px)' }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--glass-border)'; e.currentTarget.style.transform = 'none' }}>
-              <h3 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: '1.15rem', color: 'var(--white)', marginBottom: '12px', letterSpacing: '-0.5px' }}>{p.title}</h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.7, fontWeight: 300 }}>{p.desc}</p>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -590,7 +568,7 @@ export default function HomePage() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '18px', maxWidth: '1200px', margin: '0 auto' }} className="svc-grid">
           {SERVICES_PREVIEW.map(s => (
-            <div key={s.title} style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '18px', padding: '32px 28px', transition: 'all 0.3s', cursor: 'var(--cursor-link)', position: 'relative', overflow: 'hidden' }}
+            <Link href="/services" key={s.title} style={{ display: 'block', textDecoration: 'none', background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '18px', padding: '32px 28px', transition: 'all 0.3s', cursor: 'var(--cursor-link)', position: 'relative', overflow: 'hidden' }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(16,161,219,0.25)'; e.currentTarget.style.transform = 'translateY(-4px)' }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--glass-border)'; e.currentTarget.style.transform = 'none' }}>
               <div style={{ position: 'absolute', top: 0, right: 0, width: '60%', height: '60%', background: `radial-gradient(circle at top right, ${s.color}, transparent 70%)`, pointerEvents: 'none' }} />
@@ -600,11 +578,11 @@ export default function HomePage() {
               <h3 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: '1.1rem', color: 'var(--white)', marginBottom: '10px', position: 'relative' }}>{s.title}</h3>
               <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.65, fontWeight: 300, marginBottom: '16px', position: 'relative' }}>{s.desc}</p>
               <span style={{ fontSize: '0.75rem', color: 'var(--sky)', fontWeight: 600, position: 'relative' }}>{s.arrow}</span>
-            </div>
+            </Link>
           ))}
         </div>
         <div style={{ textAlign: 'center', marginTop: '44px' }}>
-          <Link href="/services" className="btn-secondary">View All 9 Services →</Link>
+          <Link href="/services" className="btn-secondary">View all services →</Link>
         </div>
       </section>
 
@@ -699,128 +677,9 @@ export default function HomePage() {
           <CaseStudyCarousel />
         </div>
 
-        {/* Current clients strip — honest "who's on the roster right now",
-            separate from case studies so new signups don't need invented metrics. */}
-        {CURRENT_CLIENTS.length > 0 && (
-          <div style={{ position: 'relative', zIndex: 1, maxWidth: '920px', margin: '64px auto 0', padding: '0 16px' }}>
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '14px',
-              marginBottom: '20px',
-              flexWrap: 'wrap',
-            }}>
-              <div style={{ height: '1px', flex: 1, maxWidth: '80px', background: 'linear-gradient(90deg, transparent, rgba(16,161,219,0.4))' }} />
-              <span style={{
-                fontSize: '0.64rem',
-                fontWeight: 700,
-                letterSpacing: '2.5px',
-                textTransform: 'uppercase',
-                color: 'var(--sky)',
-              }}>
-                Now Serving
-              </span>
-              <div style={{ height: '1px', flex: 1, maxWidth: '80px', background: 'linear-gradient(90deg, rgba(16,161,219,0.4), transparent)' }} />
-            </div>
-
-            <div style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: '12px',
-            }}>
-              {CURRENT_CLIENTS.map(c => (
-                <a
-                  key={c.handle}
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '14px',
-                    padding: '14px 20px',
-                    background: 'linear-gradient(140deg, rgba(249,253,254,0.05), rgba(249,253,254,0.01))',
-                    backdropFilter: 'blur(16px)',
-                    WebkitBackdropFilter: 'blur(16px)',
-                    border: '1px solid rgba(16,161,219,0.18)',
-                    borderRadius: '14px',
-                    textDecoration: 'none',
-                    transition: 'border-color 180ms ease, transform 180ms ease',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(16,161,219,0.45)'
-                    e.currentTarget.style.transform = 'translateY(-2px)'
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(16,161,219,0.18)'
-                    e.currentTarget.style.transform = 'translateY(0)'
-                  }}
-                >
-                  <div style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '50%',
-                    background: 'linear-gradient(135deg, rgba(16,161,219,0.25), rgba(106,70,217,0.2))',
-                    border: '1px solid rgba(16,161,219,0.3)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontFamily: 'Syne, sans-serif',
-                    fontWeight: 800,
-                    fontSize: '1rem',
-                    color: 'var(--white)',
-                    flexShrink: 0,
-                  }}>
-                    {c.name.split(' ').map(w => w[0]).slice(0, 2).join('')}
-                  </div>
-                  <div style={{ textAlign: 'left', minWidth: 0 }}>
-                    <div style={{
-                      fontFamily: 'Syne, sans-serif',
-                      fontWeight: 700,
-                      fontSize: '0.92rem',
-                      color: 'var(--white)',
-                      letterSpacing: '-0.3px',
-                      lineHeight: 1.2,
-                      marginBottom: '3px',
-                    }}>
-                      {c.name}
-                      {c.nameAr && (
-                        <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginLeft: '8px', fontSize: '0.78rem' }}>
-                          {c.nameAr}
-                        </span>
-                      )}
-                    </div>
-                    <div style={{
-                      fontSize: '0.66rem',
-                      color: 'var(--text-dim)',
-                      letterSpacing: '0.4px',
-                      lineHeight: 1.4,
-                    }}>
-                      {c.industry} · <span style={{ color: 'var(--sky)' }}>{c.tag}</span>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            <p style={{
-              fontSize: '0.7rem',
-              color: 'var(--text-dim)',
-              textAlign: 'center',
-              marginTop: '18px',
-              fontWeight: 300,
-              lineHeight: 1.5,
-            }}>
-              New clients on the roster. Results published in the case studies above once there&apos;s data worth showing.
-            </p>
-          </div>
-        )}
-
         <div style={{ textAlign: 'center', marginTop: '48px', position: 'relative', zIndex: 1 }}>
           <a href={process.env.NEXT_PUBLIC_BOOKING_URL} target="_blank" rel="noopener" className="btn-primary" style={{ fontSize: '0.9rem' }}>
-            Could your brand be next? Book a strategy call →
+            Could your brand be next? Book a strategy call
           </a>
         </div>
       </section>
@@ -949,7 +808,9 @@ export default function HomePage() {
 
       <style>{`
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+        .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:48px;align-items:center}
         @media(max-width:1000px){
+          .hero-grid{grid-template-columns:1fr}
           /* Process steps: 5 → 3 per row on mid screens. Hide the connecting
              line since it no longer traces a single row. */
           .proc-grid{grid-template-columns:repeat(3,1fr)!important;row-gap:48px!important}
