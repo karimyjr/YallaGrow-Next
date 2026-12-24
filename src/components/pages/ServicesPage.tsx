@@ -205,7 +205,7 @@ export default function ServicesPage() {
                   borderRadius: '18px',
                   padding: '28px',
                   transition: 'all 0.3s',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-link)',
                   position: 'relative',
                   overflow: 'hidden',
                   gridColumn: isExpanded ? 'span 3' : 'span 1',

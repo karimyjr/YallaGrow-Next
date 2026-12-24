@@ -527,7 +527,7 @@ function FilterChip({ active, onClick, color, children }: { active: boolean; onC
       border: `1px solid ${active ? color : color + '40'}`,
       padding: '4px 8px',
       borderRadius: '6px',
-      cursor: 'pointer',
+      cursor: 'var(--cursor-link)',
       fontFamily: 'Inter, sans-serif',
       transition: 'all 0.15s',
     }}>{children}</button>

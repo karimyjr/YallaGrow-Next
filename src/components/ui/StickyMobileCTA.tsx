@@ -112,7 +112,7 @@ export default function StickyMobileCTA() {
           width: '28px',
           height: '28px',
           borderRadius: '8px',
-          cursor: 'pointer',
+          cursor: 'var(--cursor-link)',
           fontSize: '0.9rem',
           flexShrink: 0,
           display: 'flex',

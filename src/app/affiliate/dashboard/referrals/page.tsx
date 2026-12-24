@@ -65,7 +65,7 @@ export default function AffiliateReferralsPage() {
                   : 'transparent',
                 border: status === s ? '1px solid rgba(16,161,219,0.3)' : '1px solid transparent',
                 color: status === s ? 'var(--white)' : 'var(--text-muted)',
-                cursor: 'pointer',
+                cursor: 'var(--cursor-link)',
                 textTransform: 'capitalize',
               }}
             >{s}</button>

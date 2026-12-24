@@ -201,7 +201,7 @@ export default function AdminSubmissionsPage() {
             background: tab === t.id ? 'rgba(16,161,219,0.08)' : 'transparent',
             border: 'none',
             borderBottom: tab === t.id ? '2px solid var(--sky)' : '2px solid transparent',
-            padding: '12px 18px', cursor: 'pointer',
+            padding: '12px 18px', cursor: 'var(--cursor-link)',
             color: tab === t.id ? 'var(--sky)' : 'var(--text-muted)',
             fontSize: '0.85rem', fontWeight: 600,
             marginBottom: '-1px', position: 'relative',
@@ -235,7 +235,7 @@ export default function AdminSubmissionsPage() {
             <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-dim)' }}>No package requests yet.</div>
           ) : packages.filter(filterFn).map(p => (
             <div key={p.id} style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '12px', overflow: 'hidden' }}>
-              <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', cursor: 'pointer' }} onClick={() => setExpanded(expanded === p.id ? null : p.id)}>
+              <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', cursor: 'var(--cursor-link)' }} onClick={() => setExpanded(expanded === p.id ? null : p.id)}>
                 <div style={{ flex: 1, minWidth: '200px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px', flexWrap: 'wrap' }}>
                     <strong style={{ color: 'var(--white)', fontSize: '0.92rem' }}>{p.name}</strong>
@@ -287,11 +287,11 @@ export default function AdminSubmissionsPage() {
                         color: p.status === s ? statusColor[s] : 'var(--text-muted)',
                         border: `1px solid ${p.status === s ? statusColor[s] : 'var(--glass-border)'}`,
                         padding: '5px 12px', borderRadius: '6px',
-                        fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer',
+                        fontSize: '0.72rem', fontWeight: 600, cursor: 'var(--cursor-link)',
                         textTransform: 'capitalize',
                       }}>{s}</button>
                     ))}
-                    <button onClick={() => del('package_submissions', p.id, p.name)} style={{ marginLeft: 'auto', background: 'transparent', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.25)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <button onClick={() => del('package_submissions', p.id, p.name)} style={{ marginLeft: 'auto', background: 'transparent', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.25)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'var(--cursor-link)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                       <Icon name="trash" size={13} />
                       Delete
                     </button>
@@ -310,7 +310,7 @@ export default function AdminSubmissionsPage() {
             <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-dim)' }}>No job applications yet.</div>
           ) : jobs.filter(filterFn).map(j => (
             <div key={j.id} style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '12px', overflow: 'hidden' }}>
-              <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', cursor: 'pointer' }} onClick={() => setExpanded(expanded === j.id ? null : j.id)}>
+              <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', cursor: 'var(--cursor-link)' }} onClick={() => setExpanded(expanded === j.id ? null : j.id)}>
                 <div style={{ flex: 1, minWidth: '200px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px', flexWrap: 'wrap' }}>
                     <strong style={{ color: 'var(--white)', fontSize: '0.92rem' }}>{j.name}</strong>
@@ -349,11 +349,11 @@ export default function AdminSubmissionsPage() {
                         color: j.status === s ? statusColor[s] : 'var(--text-muted)',
                         border: `1px solid ${j.status === s ? statusColor[s] : 'var(--glass-border)'}`,
                         padding: '5px 12px', borderRadius: '6px',
-                        fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer',
+                        fontSize: '0.72rem', fontWeight: 600, cursor: 'var(--cursor-link)',
                         textTransform: 'capitalize',
                       }}>{s}</button>
                     ))}
-                    <button onClick={() => del('job_applications', j.id, j.name)} style={{ marginLeft: 'auto', background: 'transparent', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.25)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <button onClick={() => del('job_applications', j.id, j.name)} style={{ marginLeft: 'auto', background: 'transparent', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.25)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'var(--cursor-link)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                       <Icon name="trash" size={13} />
                       Delete
                     </button>
@@ -372,7 +372,7 @@ export default function AdminSubmissionsPage() {
             <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-dim)' }}>No contact messages yet.</div>
           ) : contacts.filter(filterFn).map(c => (
             <div key={c.id} style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '12px', overflow: 'hidden' }}>
-              <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', cursor: 'pointer' }} onClick={() => setExpanded(expanded === c.id ? null : c.id)}>
+              <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', cursor: 'var(--cursor-link)' }} onClick={() => setExpanded(expanded === c.id ? null : c.id)}>
                 <div style={{ flex: 1, minWidth: '200px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px', flexWrap: 'wrap' }}>
                     <strong style={{ color: 'var(--white)', fontSize: '0.92rem' }}>{c.name}</strong>
@@ -405,11 +405,11 @@ export default function AdminSubmissionsPage() {
                         color: c.status === s ? statusColor[s] : 'var(--text-muted)',
                         border: `1px solid ${c.status === s ? statusColor[s] : 'var(--glass-border)'}`,
                         padding: '5px 12px', borderRadius: '6px',
-                        fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer',
+                        fontSize: '0.72rem', fontWeight: 600, cursor: 'var(--cursor-link)',
                         textTransform: 'capitalize',
                       }}>{s}</button>
                     ))}
-                    <button onClick={() => del('contact_submissions', c.id, c.name)} style={{ marginLeft: 'auto', background: 'transparent', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.25)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <button onClick={() => del('contact_submissions', c.id, c.name)} style={{ marginLeft: 'auto', background: 'transparent', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.25)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'var(--cursor-link)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                       <Icon name="trash" size={13} />
                       Delete
                     </button>
@@ -430,7 +430,7 @@ export default function AdminSubmissionsPage() {
             </div>
           ) : quizzes.filter(filterFn).map(q => (
             <div key={q.id} style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '12px', overflow: 'hidden' }}>
-              <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', cursor: 'pointer' }} onClick={() => setExpanded(expanded === q.id ? null : q.id)}>
+              <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', cursor: 'var(--cursor-link)' }} onClick={() => setExpanded(expanded === q.id ? null : q.id)}>
                 <div style={{ flex: 1, minWidth: '200px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px', flexWrap: 'wrap' }}>
                     <strong style={{ color: 'var(--white)', fontSize: '0.92rem' }}>{q.name}</strong>
@@ -507,11 +507,11 @@ export default function AdminSubmissionsPage() {
                         color: q.status === s ? statusColor[s] : 'var(--text-muted)',
                         border: `1px solid ${q.status === s ? statusColor[s] : 'var(--glass-border)'}`,
                         padding: '5px 12px', borderRadius: '6px',
-                        fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer',
+                        fontSize: '0.72rem', fontWeight: 600, cursor: 'var(--cursor-link)',
                         textTransform: 'capitalize',
                       }}>{s}</button>
                     ))}
-                    <button onClick={() => del('quiz_submissions', q.id, q.name)} style={{ marginLeft: 'auto', background: 'transparent', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.25)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <button onClick={() => del('quiz_submissions', q.id, q.name)} style={{ marginLeft: 'auto', background: 'transparent', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.25)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'var(--cursor-link)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                       <Icon name="trash" size={13} />
                       Delete
                     </button>

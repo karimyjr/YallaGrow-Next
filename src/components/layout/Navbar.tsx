@@ -154,7 +154,7 @@ export default function Navbar() {
           </Link>
           {/* Hamburger */}
           <button onClick={() => setMobileOpen(!mobileOpen)}
-            style={{ display: 'none', flexDirection: 'column', gap: '5px', background: 'none', border: 'none', cursor: 'pointer', padding: '6px' }}
+            style={{ display: 'none', flexDirection: 'column', gap: '5px', background: 'none', border: 'none', cursor: 'var(--cursor-link)', padding: '6px' }}
             className="hamburger-btn">
             <span style={{ width: '22px', height: '1.5px', background: 'var(--white)', display: 'block' }} />
             <span style={{ width: '22px', height: '1.5px', background: 'var(--white)', display: 'block' }} />

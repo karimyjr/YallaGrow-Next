@@ -111,7 +111,7 @@ export default function AdminNewsletterPage() {
                     <td style={{ padding: '14px 20px', fontSize: '0.78rem', color: 'var(--sky)', textTransform: 'capitalize' }}>{s.source}</td>
                     <td style={{ padding: '14px 20px', fontSize: '0.78rem', color: 'rgba(249,253,254,0.6)' }}>{new Date(s.subscribed_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' })}</td>
                     <td style={{ padding: '14px 20px' }}>
-                      <button onClick={() => del(s.id)} style={{ background: 'transparent', color: 'var(--text-dim)', border: '1px solid var(--glass-border)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }} aria-label="Delete">
+                      <button onClick={() => del(s.id)} style={{ background: 'transparent', color: 'var(--text-dim)', border: '1px solid var(--glass-border)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'var(--cursor-link)', display: 'inline-flex', alignItems: 'center' }} aria-label="Delete">
                         <Icon name="trash" size={13} />
                       </button>
                     </td>

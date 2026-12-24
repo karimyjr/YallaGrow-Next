@@ -52,7 +52,7 @@ export default function AdminMaintenance() {
           </div>
         </div>
         <button onClick={toggle} disabled={saving}
-          style={{ position:'relative', width:'52px', height:'28px', borderRadius:'28px', border:`1px solid ${active?'rgba(255,77,77,0.4)':'var(--glass-border)'}`, background:active?'rgba(255,77,77,0.2)':'rgba(249,253,254,0.1)', cursor:'pointer', transition:'all 0.3s', flexShrink:0 }}>
+          style={{ position:'relative', width:'52px', height:'28px', borderRadius:'28px', border:`1px solid ${active?'rgba(255,77,77,0.4)':'var(--glass-border)'}`, background:active?'rgba(255,77,77,0.2)':'rgba(249,253,254,0.1)', cursor: 'var(--cursor-link)', transition:'all 0.3s', flexShrink:0 }}>
           <div style={{ position:'absolute', width:'20px', height:'20px', borderRadius:'50%', background:active?'#ff4d4d':'rgba(249,253,254,0.4)', top:'3px', left:active?'27px':'3px', transition:'all 0.3s' }}/>
         </button>
       </div>

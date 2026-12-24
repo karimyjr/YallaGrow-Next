@@ -282,7 +282,7 @@ function CaseStudyCarousel() {
           position: 'absolute', left: '6px', top: '50%', transform: 'translateY(-50%)',
           width: '44px', height: '44px', borderRadius: '50%',
           background: 'rgba(6,12,20,0.7)', border: '1px solid rgba(16,161,219,0.3)',
-          color: 'var(--white)', cursor: 'pointer',
+          color: 'var(--white)', cursor: 'var(--cursor-link)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           zIndex: 10,
           backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
@@ -302,7 +302,7 @@ function CaseStudyCarousel() {
           position: 'absolute', right: '6px', top: '50%', transform: 'translateY(-50%)',
           width: '44px', height: '44px', borderRadius: '50%',
           background: 'rgba(6,12,20,0.7)', border: '1px solid rgba(16,161,219,0.3)',
-          color: 'var(--white)', cursor: 'pointer',
+          color: 'var(--white)', cursor: 'var(--cursor-link)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           zIndex: 10,
           backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
@@ -329,7 +329,7 @@ function CaseStudyCarousel() {
               background: i === idx ? 'var(--sky)' : 'rgba(249,253,254,0.2)',
               border: 'none',
               padding: 0,
-              cursor: 'pointer',
+              cursor: 'var(--cursor-link)',
               transition: 'all 0.3s cubic-bezier(0.16,1,0.3,1)',
             }}
           />
@@ -589,7 +589,7 @@ export default function HomePage() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '18px', maxWidth: '1200px', margin: '0 auto' }} className="svc-grid">
           {SERVICES_PREVIEW.map(s => (
-            <div key={s.title} style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '18px', padding: '32px 28px', transition: 'all 0.3s', cursor: 'pointer', position: 'relative', overflow: 'hidden' }}
+            <div key={s.title} style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '18px', padding: '32px 28px', transition: 'all 0.3s', cursor: 'var(--cursor-link)', position: 'relative', overflow: 'hidden' }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(16,161,219,0.25)'; e.currentTarget.style.transform = 'translateY(-4px)' }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--glass-border)'; e.currentTarget.style.transform = 'none' }}>
               <div style={{ position: 'absolute', top: 0, right: 0, width: '60%', height: '60%', background: `radial-gradient(circle at top right, ${s.color}, transparent 70%)`, pointerEvents: 'none' }} />
@@ -868,7 +868,7 @@ export default function HomePage() {
                   fontSize: 'clamp(1rem, 2vw, 1.15rem)',
                   color: 'var(--white)',
                   letterSpacing: '-0.3px',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-link)',
                   listStyle: 'none',
                   display: 'flex',
                   justifyContent: 'space-between',

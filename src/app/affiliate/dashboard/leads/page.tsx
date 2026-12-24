@@ -148,7 +148,7 @@ export default function AffiliateLeadsPage() {
           style={{
             padding: '10px 18px', borderRadius: '10px',
             background: adding ? 'rgba(255,255,255,0.1)' : 'linear-gradient(135deg, #10a1db, #8d5cff)',
-            color: '#fff', border: 'none', cursor: 'pointer',
+            color: '#fff', border: 'none', cursor: 'var(--cursor-link)',
             fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: '0.84rem',
             boxShadow: adding ? 'none' : '0 10px 24px -10px rgba(16,161,219,0.5)',
           }}
@@ -306,7 +306,7 @@ function FilterChip({ active, label, color, onClick }: { active: boolean; label:
         border: `1px solid ${active ? `${c}66` : 'rgba(255,255,255,0.08)'}`,
         color: active ? '#fff' : 'rgba(255,255,255,0.7)',
         fontSize: '0.72rem', fontWeight: 600,
-        cursor: 'pointer', fontFamily: 'Inter, sans-serif',
+        cursor: 'var(--cursor-link)', fontFamily: 'Inter, sans-serif',
       }}
     >{label}</button>
   )
@@ -378,7 +378,7 @@ function AddLeadForm({ onSave, onCancel }: { onSave: (p: Partial<Lead>) => Promi
           style={{
             padding: '8px 14px', background: 'rgba(255,255,255,0.05)',
             border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px',
-            color: 'rgba(255,255,255,0.7)', cursor: 'pointer', fontFamily: 'Inter, sans-serif', fontSize: '0.78rem',
+            color: 'rgba(255,255,255,0.7)', cursor: 'var(--cursor-link)', fontFamily: 'Inter, sans-serif', fontSize: '0.78rem',
           }}
         >Cancel</button>
         <button
@@ -504,7 +504,7 @@ function LeadRow({ lead, isLast, onPatch, onDelete }: { lead: Lead; isLast: bool
             onClick={() => setExpanded(v => !v)}
             style={{
               display: 'flex', flexDirection: 'column', gap: '2px', textAlign: 'left',
-              background: 'transparent', border: 0, cursor: 'pointer', color: 'inherit',
+              background: 'transparent', border: 0, cursor: 'var(--cursor-link)', color: 'inherit',
               padding: 0, fontFamily: 'Inter, sans-serif',
             }}
           >
@@ -524,7 +524,7 @@ function LeadRow({ lead, isLast, onPatch, onDelete }: { lead: Lead; isLast: bool
               background: channel ? `${channel.color}18` : 'rgba(255,255,255,0.05)',
               color: channel ? channel.color : 'rgba(255,255,255,0.6)',
               border: `1px solid ${channel ? `${channel.color}44` : 'rgba(255,255,255,0.1)'}`,
-              cursor: 'pointer', outline: 'none',
+              cursor: 'var(--cursor-link)', outline: 'none',
               fontFamily: 'Inter, sans-serif',
               appearance: 'none',
             }}
@@ -543,7 +543,7 @@ function LeadRow({ lead, isLast, onPatch, onDelete }: { lead: Lead; isLast: bool
               background: stage ? `${stage.color}18` : 'rgba(255,255,255,0.05)',
               color: stage ? stage.color : 'rgba(255,255,255,0.6)',
               border: `1px solid ${stage ? `${stage.color}66` : 'rgba(255,255,255,0.1)'}`,
-              cursor: 'pointer', outline: 'none', textTransform: 'uppercase',
+              cursor: 'var(--cursor-link)', outline: 'none', textTransform: 'uppercase',
               letterSpacing: '1.2px', fontFamily: 'Inter, sans-serif',
               appearance: 'none',
             }}
@@ -565,7 +565,7 @@ function LeadRow({ lead, isLast, onPatch, onDelete }: { lead: Lead; isLast: bool
               fontSize: '0.68rem', fontWeight: 600,
               padding: '5px 9px', borderRadius: '6px',
               background: 'rgba(239,68,68,0.08)', color: '#ff8585',
-              border: '1px solid rgba(239,68,68,0.2)', cursor: 'pointer',
+              border: '1px solid rgba(239,68,68,0.2)', cursor: 'var(--cursor-link)',
               fontFamily: 'Inter, sans-serif',
             }}
           >Delete</button>
