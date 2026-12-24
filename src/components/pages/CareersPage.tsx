@@ -1,7 +1,7 @@
 'use client'
-import { useState } from 'react'
-import Link from 'next/link'
-import { useToast } from '@/components/ui/Toast'
+// Hiring is paused — application form was removed, so `useState`,
+// `Link`, and `useToast` imports are no longer referenced on this page.
+// Restore them (and the form markup from git history) when reopening.
 import { Icon } from '@/components/ui/Icons'
 
 const CULTURE = [
@@ -128,47 +128,25 @@ const APPLY_ITEMS = [
 ]
 
 export default function CareersPage() {
-  const { showToast } = useToast()
-  const [form, setForm] = useState({ name: '', email: '', phone: '', role: '', portfolio: '', linkedin: '', message: '' })
-  const [sent, setSent] = useState(false)
-  const [loading, setLoading] = useState(false)
-
+  // "Apply →" buttons on each job card scroll to the applySection; that
+  // section now shows a "closed for now" message instead of a form, so the
+  // scroll still behaves correctly — user sees why they can't submit.
   const scrollToApply = () => document.getElementById('applySection')?.scrollIntoView({ behavior: 'smooth' })
-
-  const submit = async () => {
-    if (!form.name || !form.email || !form.role) { showToast('Please fill in name, email, and role.', 'error'); return }
-    setLoading(true)
-    try {
-      const res = await fetch('/api/submissions/career', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      if (res.ok) {
-        setSent(true)
-      } else {
-        showToast('Failed to submit. Please try again.', 'error')
-      }
-    } catch { showToast('Network error. Please try again.', 'error') }
-    setLoading(false)
-  }
-
-  const inputStyle = { width: '100%', background: 'rgba(249,253,254,0.03)', border: '1px solid var(--glass-border)', borderRadius: '10px', padding: '12px 14px', color: 'var(--white)', fontFamily: 'Inter,sans-serif', fontSize: '0.88rem', outline: 'none' } as React.CSSProperties
 
   return (
     <div style={{ paddingTop: '80px' }}>
       <div style={{ padding: '80px 6% 60px', textAlign: 'center' }}>
-        <span className="eyebrow" style={{ marginBottom: '12px' }}>Join the Team</span>
+        <span className="eyebrow" style={{ marginBottom: '12px' }}>Careers · Paused</span>
         <h1 style={{ fontFamily: 'Syne,sans-serif', fontWeight: 800, fontSize: 'clamp(2.4rem,5vw,4rem)', letterSpacing: '-2px', lineHeight: 1.05, marginTop: '12px', color: 'var(--white)' }}>
-          Open Positions<br />at YallaGrow
+          Roles We Hire For<br />at YallaGrow
         </h1>
         <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', maxWidth: '520px', margin: '20px auto 0', lineHeight: 1.7, fontWeight: 300 }}>
-          We&apos;re a small, execution-focused marketing agency based in Lebanon. We don&apos;t hire for titles — we hire for results. If you&apos;re good at what you do and want to work on real client projects, we want to hear from you.
+          Hiring is paused while we work through existing applications. The roles below stay listed so you know what we hire for — WhatsApp us if you want a heads-up when we reopen.
         </p>
 
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0', marginTop: '32px', background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '16px', padding: '18px 28px' }} className="careers-stats-bar">
           {[
-            { n: '3', l: 'Open roles' },
+            { n: 'Paused', l: 'Applications' },
             { n: 'Lebanon', l: 'Based / Remote' },
             { n: 'Small', l: 'Tight-knit team' },
           ].map((s, i, arr) => (
@@ -299,44 +277,43 @@ export default function CareersPage() {
             </div>
           </div>
 
-          <div style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '20px', padding: '32px' }}>
-            {sent ? (
-              <div style={{ textAlign: 'center', padding: '40px 20px' }}>
-                <div style={{ color: '#16db64', marginBottom: '16px', display: 'flex', justifyContent: 'center' }}>
-                  <Icon name="check" size={48} strokeWidth={2.5} />
-                </div>
-                <h3 style={{ fontFamily: 'Syne,sans-serif', fontWeight: 800, fontSize: '1.3rem', color: 'var(--white)', marginBottom: '10px' }}>Application received.</h3>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                  We&apos;ll review your work and get back to you within a few days. No ghosting — we respond to every application.
-                </p>
-              </div>
-            ) : (
-              <>
-                <h3 style={{ fontFamily: 'Syne,sans-serif', fontWeight: 700, fontSize: '1.05rem', color: 'var(--white)', marginBottom: '20px' }}>Send Your Application</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
-                  <input placeholder="Full Name *" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} style={inputStyle} />
-                  <input placeholder="Email *" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} style={inputStyle} />
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
-                  <input placeholder="WhatsApp Number" type="tel" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} style={inputStyle} />
-                  <select value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} style={{ ...inputStyle, color: form.role ? 'var(--white)' : 'var(--text-dim)' }}>
-                    <option value="">Applying for... *</option>
-                    <option>Designer / Content Creator</option>
-                    <option>Copywriter / Content Specialist</option>
-                    <option>Freelance Media Buyer</option>
-                  </select>
-                </div>
-                <input placeholder="Portfolio / Instagram / Behance link" type="url" value={form.portfolio} onChange={e => setForm({ ...form, portfolio: e.target.value })} style={{ ...inputStyle, marginBottom: '12px' }} />
-                <input placeholder="LinkedIn (optional)" type="url" value={form.linkedin} onChange={e => setForm({ ...form, linkedin: e.target.value })} style={{ ...inputStyle, marginBottom: '12px' }} />
-                <textarea placeholder="Why you? Keep it short and real." rows={4} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} style={{ ...inputStyle, resize: 'vertical', marginBottom: '14px' }} />
-                <p style={{ fontSize: '0.72rem', color: 'var(--text-dim)', marginBottom: '14px' }}>
-                  By submitting, you agree to our <Link href="/privacy" style={{ color: 'var(--sky)' }}>Privacy Policy</Link>.
-                </p>
-                <button onClick={submit} disabled={loading} className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                  {loading ? 'Sending...' : 'Send Application →'}
-                </button>
-              </>
-            )}
+          {/* Applications closed. Form intentionally removed — the right-column
+              card now shows a closed-state message instead. When Karim wants to
+              reopen hiring, restore the <form> block from git (commit before
+              this one) and revert the API route's 403 early-return. */}
+          <div style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '20px', padding: '48px 32px', textAlign: 'center' }}>
+            <div style={{
+              width: '56px',
+              height: '56px',
+              borderRadius: '50%',
+              background: 'rgba(249,253,254,0.04)',
+              border: '1px solid var(--glass-border)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: '0 auto 20px',
+              color: 'var(--text-muted)',
+            }}>
+              <Icon name="lock" size={22} />
+            </div>
+            <h3 style={{ fontFamily: 'Syne,sans-serif', fontWeight: 800, fontSize: '1.4rem', color: 'var(--white)', marginBottom: '14px', letterSpacing: '-0.5px' }}>
+              Applications are closed for now.
+            </h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.75, fontWeight: 300, marginBottom: '24px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
+              We&apos;ve paused hiring while we work through the applications we already have. Roles stay listed here so you can see what we hire for — we&apos;ll reopen when there&apos;s a real seat to fill.
+            </p>
+            <p style={{ fontSize: '0.78rem', color: 'var(--text-dim)', lineHeight: 1.7 }}>
+              Want to know when we reopen?{' '}
+              <a
+                href="https://wa.me/96176302159"
+                target="_blank"
+                rel="noopener"
+                style={{ color: 'var(--sky)', textDecoration: 'none' }}
+              >
+                WhatsApp Karim
+              </a>{' '}
+              and we&apos;ll give you a heads-up.
+            </p>
           </div>
         </div>
       </section>

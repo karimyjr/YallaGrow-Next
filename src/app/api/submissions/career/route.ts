@@ -13,7 +13,21 @@ const RESEND_API_KEY = process.env.RESEND_API_KEY
 const FROM_EMAIL = 'YallaGrow <info@yallagrow.net>'
 const TO_EMAIL = 'info@yallagrow.net'
 
+// Applications are closed. Short-circuit every POST with a 403 before
+// touching rate-limiter, JSON parse, or Supabase — protects against bots,
+// cached form pages, stale tabs, and anyone with the API path saved. When
+// hiring reopens, delete the `HIRING_OPEN` block below and revert the
+// CareersPage.tsx form removal from git.
+const HIRING_OPEN = false
+
 export async function POST(req: NextRequest) {
+  if (!HIRING_OPEN) {
+    return NextResponse.json(
+      { error: 'Applications are currently closed. Follow @yallagrow_ on Instagram or WhatsApp +961 76 302 159 to be notified when hiring reopens.' },
+      { status: 403 }
+    )
+  }
+
     const ip = getClientIp(req)
   const limit = rateLimit(makeKey(ip, 'submissions-career'), 5, 10 * 60 * 1000)
   if (!limit.success) {
