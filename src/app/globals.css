@@ -17,6 +17,9 @@
   --glass-hover: rgba(249,253,254,0.07);
   --glass-border: rgba(249,253,254,0.08);
   --glass-border-hover: rgba(16,161,219,0.3);
+  /* Branded cursors — swap the SVG once to change site-wide. */
+  --cursor-default: url('/cursors/default.svg') 10 10, auto;
+  --cursor-link: url('/cursors/pointer.svg') 14 14, pointer;
   --text-muted: rgba(249,253,254,0.45);
   --text-dim: rgba(249,253,254,0.25);
   --transition: cubic-bezier(0.16,1,0.3,1);
@@ -39,13 +42,17 @@ body {
      numbers (10 10) point to the centre of the 20x20 SVG dot so clicks
      land on the right pixel. Falls back to `auto` where SVG cursors
      aren't supported (none of the current evergreen browsers, but safe). */
-  cursor: url('/cursors/default.svg') 10 10, auto;
+  cursor: var(--cursor-default);
 }
 
 /* Pointer cursor on anything interactive — matches moondev.solutions'
-   `var(--cursor-link)` pattern. 14 14 centres the larger 28x28 ring. */
+   `var(--cursor-link)` pattern. 14 14 centres the larger 28x28 ring.
+   Explicit per-class entries for .btn-primary / .btn-secondary because
+   their inline `cursor:` rules below (specificity 0,1,0) beat the
+   element-type selector here (0,0,1) without them. */
 a, a *,
 button, button *,
+.btn-primary, .btn-secondary,
 [role="button"]:not([aria-disabled="true"]),
 [role="link"],
 input[type="button"], input[type="submit"], input[type="reset"],
@@ -53,7 +60,7 @@ input[type="checkbox"], input[type="radio"], input[type="file"],
 label[for],
 select,
 summary {
-  cursor: url('/cursors/pointer.svg') 14 14, pointer;
+  cursor: var(--cursor-link);
 }
 
 /* Keep the text cursor on actual text inputs — a pointer there feels wrong. */
@@ -124,7 +131,7 @@ h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
   font-size: 0.88rem;
   font-weight: 700;
   border: 1px solid var(--sky);
-  cursor: pointer;
+  cursor: var(--cursor-link);
   font-family: 'Inter', sans-serif;
   transition: all 0.25s var(--transition);
   display: inline-flex;
@@ -143,7 +150,7 @@ h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
   font-size: 0.88rem;
   font-weight: 500;
   border: 1px solid var(--glass-border);
-  cursor: pointer;
+  cursor: var(--cursor-link);
   font-family: 'Inter', sans-serif;
   transition: all 0.25s var(--transition);
   display: inline-flex;
