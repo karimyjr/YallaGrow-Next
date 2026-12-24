@@ -58,23 +58,26 @@ void main() {
   vec2 d = (uv - mouse) * vec2(aspect, 1.0);
   float dist = length(d);
 
-  // Soft radial falloff — large outer halo + tighter inner core.
-  float outer = smoothstep(0.45, 0.0, dist);
-  float inner = smoothstep(0.12, 0.0, dist);
-  float glow  = outer * 0.55 + inner * 0.55;
+  // Tight radial falloff — much smaller and softer than first pass.
+  // Previous values (0.45 outer, 0.12 inner, 0.55 strength) painted
+  // a giant bright blob on the hero that looked broken, not subtle.
+  // These numbers match the near-invisible aura MoonDev ships.
+  float outer = smoothstep(0.18, 0.0, dist);
+  float inner = smoothstep(0.05, 0.0, dist);
+  float glow  = outer * 0.25 + inner * 0.35;
 
   // Organic shimmer — low-freq fbm scaled by distance so the edges
   // feel like smoke lifting rather than a flat disc.
   float warp = fbm(uv * 3.5 + uTime * 0.08);
   glow *= (0.75 + warp * 0.5);
 
-  // Sky core → purple halo
-  vec3 sky    = vec3(0.063, 0.631, 0.859);  // #10a1db
-  vec3 purple = vec3(0.416, 0.275, 0.851);  // #6a46d9
-  vec3 col = mix(purple, sky, smoothstep(0.0, 0.25, 1.0 - dist));
+  // Muted near-white glow like MoonDev, with a cool blue tint rather
+  // than a saturated brand colour. A bright brand aura washes out the
+  // whole hero; a cool off-white reads as atmosphere.
+  vec3 col = vec3(0.75, 0.88, 1.0);
 
   // Premultiplied alpha — keeps edges soft against dark background.
-  float a = clamp(glow * 0.65, 0.0, 1.0);
+  float a = clamp(glow * 0.45, 0.0, 1.0);
   gl_FragColor = vec4(col * a, a);
 }
 `
@@ -156,13 +159,25 @@ export default function CursorAura() {
     window.addEventListener('resize', resize)
 
     // ─── mouse tracking with lerp ───────────────────────────────────
-    let targetX = window.innerWidth / 2
-    let targetY = window.innerHeight / 2
+    // Start off-screen so a first-load screenshot (or a user who hasn't
+    // moved the mouse yet) doesn't show a bright blob parked in the
+    // middle of the hero. The first mousemove jumps into place.
+    let targetX = -9999
+    let targetY = -9999
     let currentX = targetX
     let currentY = targetY
+    let seen = false
     const onMove = (e: MouseEvent) => {
-      targetX = e.clientX
-      targetY = e.clientY
+      if (!seen) {
+        // First time we see the cursor, snap rather than lerp from
+        // -9999 (which would trail across the whole viewport).
+        currentX = targetX = e.clientX
+        currentY = targetY = e.clientY
+        seen = true
+      } else {
+        targetX = e.clientX
+        targetY = e.clientY
+      }
     }
     window.addEventListener('mousemove', onMove, { passive: true })
 
