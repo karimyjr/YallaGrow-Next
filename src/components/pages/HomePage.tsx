@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@/components/ui/Icons'
+import Marquee from '@/components/ui/Marquee'
 
 // Small counter component
 function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
@@ -379,6 +380,27 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* HERO MARQUEE — BlueDge-style scrolling service strip. Infinite
+          horizontal loop in CSS (see .marquee-track in globals.css), pauses
+          on hover, respects prefers-reduced-motion. Sits between hero and
+          founder bio as a visual palate-cleanser. */}
+      <section style={{ padding: '28px 0 32px', borderTop: '1px solid var(--glass-border)', borderBottom: '1px solid var(--glass-border)', background: 'rgba(0,0,0,0.25)' }}>
+        <Marquee
+          direction="left"
+          items={[
+            'Meta Ads',
+            'Google Ads',
+            'Content',
+            'Strategy',
+            'Branding',
+            'Websites',
+            'WhatsApp',
+            'Automation',
+            'SEO',
+          ]}
+        />
       </section>
 
       {/* MEET THE FOUNDER — the person you'll actually work with */}
