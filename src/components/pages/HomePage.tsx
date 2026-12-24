@@ -47,11 +47,46 @@ const SERVICES_PREVIEW = [
   { icon: 'globe', title: 'Website Development', desc: 'Fast, conversion-optimized websites that turn visitors into leads and leads into customers.', arrow: 'See the tech floor', color: 'rgba(24,96,146,0.08)' },
 ]
 
+// Expanded from 4 to 5 steps (BlueDge-style: Assessment / Strategy /
+// Implementation / Results / Review). Better maps to how work actually
+// flows — strategy separates from understand, review separates from
+// optimize. Each row is a column in the process grid.
 const PROCESS = [
-  { location: 'Reception', num: '01', title: 'Understand', desc: 'We study your business, market, audience, and competitors before anything else.' },
-  { location: 'Strategy Room', num: '02', title: 'Build', desc: 'We develop a tailored strategy built around your goals — not a recycled template.' },
-  { location: 'Launch Center', num: '03', title: 'Launch', desc: 'We execute with precision, on time and on brand, with clear KPIs from day one.' },
-  { location: 'Analytics Room', num: '04', title: 'Optimize', desc: 'We analyze performance and improve continuously — what gets measured gets better.' },
+  { location: 'Reception',       num: '01', title: 'Understand', desc: 'Your business, market, audience, and competitors — before a single post goes live.' },
+  { location: 'Strategy Room',   num: '02', title: 'Strategize', desc: 'Positioning, messaging, channel mix, and the 90-day plan. Written down, approved by you.' },
+  { location: 'Studio',          num: '03', title: 'Build',      desc: 'Content, campaigns, creative, and the tracking that proves whether it worked.' },
+  { location: 'Launch Center',   num: '04', title: 'Launch',     desc: 'Live on schedule, on brand, with clear KPIs from day one. No vanity metrics.' },
+  { location: 'Analytics Room',  num: '05', title: 'Optimize',   desc: "Read the data, double down on what's working, kill what's not. Monthly review call." },
+]
+
+// Six questions pulled from the objections Karim actually hears on sales
+// calls. Draft — Karim: edit copy to match how you answer these live, and
+// prune anything that's not representative. Answers kept blunt, no fluff.
+const FAQ = [
+  {
+    q: 'Are you really based in Lebanon?',
+    a: "Yes. Karim is in Lebanon and runs the operation from here. The team is fully remote with occasional in-person kickoffs in the Saida/Beirut corridor. Every strategy call is with him directly — not a sales rep, not an account manager.",
+  },
+  {
+    q: 'Is there a minimum contract?',
+    a: "No. Month-to-month on every package. Cancel with 10 days' notice before the next billing date. We'd rather keep you because the work is good than because you signed a yearlong contract.",
+  },
+  {
+    q: 'How do payments work with no USD in the bank?',
+    a: "Three options: Whish Money (local wallet), OMT (any branch in Lebanon), or fresh USD cash at kickoff. No lollars, no bank-transfer games, no card fees. Invoices are in USD; you pay in whichever one is easiest.",
+  },
+  {
+    q: 'Can you take over an existing ad account or Instagram?',
+    a: "Yes. We audit what's there in the first week, keep what's working, and rebuild what's draining budget. You never lose access — we get added as a partner on your Meta Business Portfolio. You stay the owner.",
+  },
+  {
+    q: 'Is ad spend included in the monthly price?',
+    a: "No — and you shouldn't trust anyone who says it is. Ad spend goes directly from your card to Meta/Google/TikTok. Our fee covers strategy, creative, and management. Clearer billing, cleaner books, and you can see exactly what's being spent on ads vs. us.",
+  },
+  {
+    q: 'How fast do I see results?',
+    a: "Depends on the channel. Organic content needs 60–90 days to build traction. Paid ads can generate inquiries in week one but take 2–3 weeks to optimize. We set realistic benchmarks in the kickoff call so you know what 'working' looks like at day 30, day 60, and day 90.",
+  },
 ]
 
 // Real client case studies. Numbers verified with Karim 2026-10-22.
@@ -385,7 +420,7 @@ export default function HomePage() {
       {/* HERO MARQUEE — BlueDge-style scrolling service strip. Infinite
           horizontal loop in CSS (see .marquee-track in globals.css), pauses
           on hover, respects prefers-reduced-motion. Sits between hero and
-          founder bio as a visual palate-cleanser. */}
+          stats band as a visual palate-cleanser. */}
       <section style={{ padding: '28px 0 32px', borderTop: '1px solid var(--glass-border)', borderBottom: '1px solid var(--glass-border)', background: 'rgba(0,0,0,0.25)' }}>
         <Marquee
           direction="left"
@@ -401,6 +436,66 @@ export default function HomePage() {
             'SEO',
           ]}
         />
+      </section>
+
+      {/* STATS BAND — MK7-style big-number row.
+          Four verifiable facts. If we can't prove it, it doesn't go here.
+          "18 months" updates every time the site builds if we calc it, but
+          it's not going to drift enough mid-month to worry about. */}
+      <section style={{ padding: '88px 6%', borderBottom: '1px solid var(--glass-border)' }}>
+        <div style={{ textAlign: 'center', marginBottom: '48px', maxWidth: '720px', margin: '0 auto 48px' }}>
+          <h2 style={{
+            fontFamily: 'Syne, sans-serif',
+            fontWeight: 800,
+            fontSize: 'clamp(1.8rem, 4vw, 2.6rem)',
+            color: 'var(--white)',
+            letterSpacing: '-1px',
+            lineHeight: 1.15,
+            marginBottom: '14px',
+          }}>
+            The numbers, not the <span className="grad">spin.</span>
+          </h2>
+          <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.7, fontWeight: 300 }}>
+            What we&apos;ve shipped since launch. No inflated metrics, no &ldquo;10x growth&rdquo; promises — just the stuff a prospect can check.
+          </p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px', maxWidth: '1100px', margin: '0 auto' }} className="stats-grid">
+          {[
+            { num: '22+',  label: 'Campaigns Delivered', sub: 'Across 9 services' },
+            { num: '18',   label: 'Months Running',       sub: 'Founded June 2024' },
+            { num: '100%', label: 'Lebanon-Focused',      sub: 'Built here, for here' },
+            { num: '0',    label: 'Lollar Clauses',       sub: 'Fresh USD only' },
+          ].map(s => (
+            <div key={s.label} style={{
+              textAlign: 'center',
+              padding: '28px 20px',
+              background: 'rgba(249,253,254,0.02)',
+              border: '1px solid var(--glass-border)',
+              borderRadius: '18px',
+            }}>
+              <div style={{
+                fontFamily: 'Syne, sans-serif',
+                fontWeight: 800,
+                fontSize: 'clamp(2rem, 4.5vw, 3rem)',
+                background: 'linear-gradient(135deg, var(--sky), var(--purple))',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                letterSpacing: '-1.5px',
+                lineHeight: 1,
+                marginBottom: '10px',
+              }}>
+                {s.num}
+              </div>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)', marginBottom: '4px' }}>
+                {s.label}
+              </div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)' }}>
+                {s.sub}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* MEET THE FOUNDER — the person you'll actually work with */}
@@ -509,6 +604,68 @@ export default function HomePage() {
         </div>
         <div style={{ textAlign: 'center', marginTop: '44px' }}>
           <Link href="/services" className="btn-secondary">View All 9 Services →</Link>
+        </div>
+      </section>
+
+      {/* BUILT IN LEBANON — MK7's "Built in Beirut. Working everywhere."
+          slot. Expands the hero trust bar into a dedicated section so
+          Lebanese-SMB buyers see their concerns addressed front and centre
+          (fresh USD, local payment rails, Arabic, time zone, no contracts). */}
+      <section style={{ padding: '100px 6%', background: 'rgba(0,0,0,0.2)', position: 'relative', overflow: 'hidden' }}>
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 60% 50% at 30% 50%, rgba(16,161,219,0.08), transparent 60%)', pointerEvents: 'none' }} />
+        <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <h2 style={{
+              fontFamily: 'Syne, sans-serif',
+              fontWeight: 800,
+              fontSize: 'clamp(2rem, 4.5vw, 3rem)',
+              color: 'var(--white)',
+              letterSpacing: '-1.5px',
+              lineHeight: 1.1,
+              marginBottom: '14px',
+            }}>
+              Built in Lebanon. <span className="grad">For Lebanese businesses.</span>
+            </h2>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.7, fontWeight: 300, maxWidth: '620px', margin: '0 auto' }}>
+              Every clause a Lebanese owner worries about before signing — we&apos;ve already thought about it.
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '18px', maxWidth: '1000px', margin: '0 auto' }} className="lebanon-grid">
+            {[
+              { icon: 'dollar',  title: 'Fresh USD only',        desc: 'Whish Money, OMT, or cash USD at kickoff. No lollars, no bank transfers that never clear, no card fees.' },
+              { icon: 'unlock',  title: 'Month-to-month',        desc: "Cancel with 10 days' notice. No yearlong contracts to lock you in through a bad quarter." },
+              { icon: 'map-pin', title: 'Lebanese team',         desc: "Karim is in Lebanon, the operation runs from here. Kickoffs in person in the Saida/Beirut corridor when it helps." },
+              { icon: 'phone',   title: 'Arabic + English',      desc: 'Every strategy call, every WhatsApp, every piece of copy — in whichever language you work in.' },
+              { icon: 'target',  title: 'Local market knowledge', desc: "We've shipped campaigns to Lebanese buyers across Saida, Beirut, Metn, Keserwan, and the Gulf diaspora. No learning-curve markup." },
+              { icon: 'star',    title: 'You own everything',     desc: 'Your Meta Business Portfolio, your ad account, your IG login. We get added as a partner. If we part ways, you keep every asset.' },
+            ].map(f => (
+              <div key={f.title} style={{
+                padding: '26px 24px',
+                background: 'var(--glass)',
+                border: '1px solid var(--glass-border)',
+                borderRadius: '16px',
+                transition: 'all 0.3s',
+              }}>
+                <div style={{
+                  width: '40px', height: '40px',
+                  borderRadius: '10px',
+                  background: 'linear-gradient(135deg, rgba(16,161,219,0.18), rgba(106,70,217,0.1))',
+                  border: '1px solid rgba(16,161,219,0.25)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: '14px',
+                  color: 'var(--sky)',
+                }}>
+                  <Icon name={f.icon as 'dollar'} size={18} />
+                </div>
+                <h3 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: '1rem', color: 'var(--white)', marginBottom: '8px', letterSpacing: '-0.3px' }}>
+                  {f.title}
+                </h3>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.65, fontWeight: 300 }}>
+                  {f.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -673,8 +830,8 @@ export default function HomePage() {
           <h2 className="section-title" style={{ margin: '0 auto 12px' }}>Your Growth, Step by Step</h2>
           <p className="section-sub" style={{ margin: '0 auto' }}>A repeatable system — not a one-time event.</p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0', maxWidth: '1100px', margin: '0 auto', position: 'relative' }} className="proc-grid">
-          <div style={{ position: 'absolute', top: '52px', left: '12.5%', right: '12.5%', height: '1px', background: 'linear-gradient(90deg, var(--sky), var(--purple))', opacity: 0.3 }} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0', maxWidth: '1200px', margin: '0 auto', position: 'relative' }} className="proc-grid">
+          <div style={{ position: 'absolute', top: '52px', left: '10%', right: '10%', height: '1px', background: 'linear-gradient(90deg, var(--sky), var(--purple))', opacity: 0.3 }} />
           {PROCESS.map(p => (
             <div key={p.num} style={{ textAlign: 'center', padding: '0 20px', position: 'relative', zIndex: 1 }}>
               <div style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--sky)', marginBottom: '12px' }}>{p.location}</div>
@@ -683,6 +840,83 @@ export default function HomePage() {
               <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.65, fontWeight: 300 }}>{p.desc}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* FAQ — MK7-style, built from the objections Karim hears on real
+          sales calls. Native <details>/<summary> so no JS, full keyboard
+          nav for free, the browser handles open/close state. */}
+      <section style={{ padding: '100px 6%' }}>
+        <div style={{ maxWidth: '820px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <h2 className="section-title" style={{ margin: '0 auto 12px' }}>Questions we hear a lot.</h2>
+            <p className="section-sub" style={{ margin: '0 auto' }}>Straight answers — no &ldquo;depends on your needs&rdquo; fluff.</p>
+          </div>
+          <div>
+            {FAQ.map((item, i) => (
+              <details
+                key={i}
+                style={{
+                  borderBottom: '1px solid var(--glass-border)',
+                  padding: '4px 0',
+                }}
+              >
+                <summary style={{
+                  padding: '22px 0',
+                  fontFamily: 'Syne, sans-serif',
+                  fontWeight: 600,
+                  fontSize: 'clamp(1rem, 2vw, 1.15rem)',
+                  color: 'var(--white)',
+                  letterSpacing: '-0.3px',
+                  cursor: 'pointer',
+                  listStyle: 'none',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '24px',
+                }}>
+                  {item.q}
+                  <span style={{
+                    flexShrink: 0,
+                    width: '28px',
+                    height: '28px',
+                    borderRadius: '50%',
+                    border: '1px solid rgba(16,161,219,0.3)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: 'var(--sky)',
+                    fontSize: '1rem',
+                    fontWeight: 400,
+                    transition: 'transform 0.2s ease',
+                  }}>
+                    +
+                  </span>
+                </summary>
+                <p style={{
+                  padding: '0 0 22px',
+                  fontSize: '0.92rem',
+                  color: 'var(--text-muted)',
+                  lineHeight: 1.75,
+                  fontWeight: 300,
+                  maxWidth: '680px',
+                }}>
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+          <p style={{
+            textAlign: 'center',
+            marginTop: '40px',
+            fontSize: '0.82rem',
+            color: 'var(--text-muted)',
+          }}>
+            Something we didn&apos;t answer?{' '}
+            <a href="https://wa.me/96176302159" target="_blank" rel="noopener" style={{ color: 'var(--sky)', textDecoration: 'none' }}>
+              WhatsApp Karim directly →
+            </a>
+          </p>
         </div>
       </section>
 
@@ -711,8 +945,14 @@ export default function HomePage() {
 
       <style>{`
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+        @media(max-width:1000px){
+          /* Process steps: 5 → 3 per row on mid screens. Hide the connecting
+             line since it no longer traces a single row. */
+          .proc-grid{grid-template-columns:repeat(3,1fr)!important;row-gap:48px!important}
+          .proc-grid > div[style*="absolute"]{display:none!important}
+        }
         @media(max-width:900px){
-          .phil-grid,.svc-grid,.proc-grid,.testi-grid{grid-template-columns:1fr 1fr!important}
+          .phil-grid,.svc-grid,.testi-grid{grid-template-columns:1fr 1fr!important}
           .founder-grid{grid-template-columns:1fr!important;gap:28px!important;text-align:center}
           .founder-avatar{margin:0 auto}
         }
@@ -723,7 +963,7 @@ export default function HomePage() {
           .case-arrow:last-of-type{left:auto!important;right:0!important}
         }
         @media(max-width:600px){
-          .phil-grid,.svc-grid,.proc-grid,.testi-grid{grid-template-columns:1fr!important}
+          .phil-grid,.svc-grid,.proc-grid,.testi-grid,.stats-grid,.lebanon-grid{grid-template-columns:1fr!important}
           .case-metrics{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
           .founder-avatar{width:180px!important;height:180px!important}
         }

@@ -86,6 +86,14 @@ html.lenis, html.lenis body { height: auto; }
   .marquee-track, .marquee-track-reverse { animation: none; }
 }
 
+/* FAQ: hide the default triangle on <summary> across browsers so our
+   custom + icon is the only disclosure indicator. Chrome/Firefox honour
+   list-style:none; Safari needs the webkit pseudo-element hidden. */
+summary::-webkit-details-marker { display: none; }
+summary { list-style: none; }
+details[open] summary span[aria-hidden="true"],
+details[open] > summary > span:last-child { transform: rotate(45deg); }
+
 h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--dark2); }
