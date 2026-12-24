@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@/components/ui/Icons'
 import Marquee from '@/components/ui/Marquee'
+import ManifestoSection from '@/components/ui/ManifestoSection'
 
 // Small counter component
 function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
@@ -823,6 +824,9 @@ export default function HomePage() {
           </a>
         </div>
       </section>
+
+      {/* MANIFESTO — scroll-scrubbed reveal, BlueDge pattern */}
+      <ManifestoSection />
 
       {/* PROCESS */}
       <section style={{ padding: '100px 6%', background: 'rgba(0,0,0,0.15)' }}>

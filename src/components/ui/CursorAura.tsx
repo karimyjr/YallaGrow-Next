@@ -1,98 +1,211 @@
 'use client'
-// Soft glowing orb that drifts with the cursor — the "smoke effect"
-// ported from moondev.solutions. MoonDev does it with a full-page
-// WebGL2 fragment shader; this uses a single blurred radial-gradient
-// div tracking mousemove. Visually the same at this scale, ~150 lines
-// of shader code saved.
+// Full-page WebGL fragment shader rendering a soft glowing aura that
+// tracks the cursor — ports moondev.solutions' effect without the heavy
+// JS framework. Hand-rolled vanilla WebGL:
+//   - Fullscreen quad (2 triangles).
+//   - Fragment shader samples distance from the mouse, applies a
+//     smoothstep falloff, modulates with low-res value noise for an
+//     organic "breathing" look, mixes sky (#10a1db) → purple (#6a46d9).
+//   - RAF loop updates uTime/uMouse uniforms each frame.
 //
-// Lives at z-index: 0 — above the page background, below content.
-// pointer-events: none so clicks pass through. Smoothly interpolates
-// (not instant) so it reads as "aura following you" not "snap to cursor".
-// Hides on touch devices (no cursor, no point). Respects reduced-motion.
+// Skips on touch devices, hidden-tab, and prefers-reduced-motion.
+// Resizes on window resize + devicePixelRatio changes.
 
 import { useEffect, useRef } from 'react'
 
+// ─── shaders ──────────────────────────────────────────────────────────
+const VERT = `
+attribute vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+`
+
+const FRAG = `
+precision highp float;
+uniform vec2  uResolution;
+uniform vec2  uMouse;
+uniform float uTime;
+
+// 2D value noise
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash(i);
+  float b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0));
+  float d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+// Fractal brownian motion for softer, layered noise
+float fbm(vec2 p) {
+  float v = 0.0;
+  float amp = 0.5;
+  for (int i = 0; i < 4; i++) {
+    v += amp * noise(p);
+    p *= 2.0;
+    amp *= 0.5;
+  }
+  return v;
+}
+
+void main() {
+  // Normalise to [0,1] with aspect correction so a circle looks round.
+  vec2 uv = gl_FragCoord.xy / uResolution.xy;
+  vec2 mouse = uMouse / uResolution.xy;
+  mouse.y = 1.0 - mouse.y; // webgl y is bottom-up
+  float aspect = uResolution.x / uResolution.y;
+  vec2 d = (uv - mouse) * vec2(aspect, 1.0);
+  float dist = length(d);
+
+  // Soft radial falloff — large outer halo + tighter inner core.
+  float outer = smoothstep(0.45, 0.0, dist);
+  float inner = smoothstep(0.12, 0.0, dist);
+  float glow  = outer * 0.55 + inner * 0.55;
+
+  // Organic shimmer — low-freq fbm scaled by distance so the edges
+  // feel like smoke lifting rather than a flat disc.
+  float warp = fbm(uv * 3.5 + uTime * 0.08);
+  glow *= (0.75 + warp * 0.5);
+
+  // Sky core → purple halo
+  vec3 sky    = vec3(0.063, 0.631, 0.859);  // #10a1db
+  vec3 purple = vec3(0.416, 0.275, 0.851);  // #6a46d9
+  vec3 col = mix(purple, sky, smoothstep(0.0, 0.25, 1.0 - dist));
+
+  // Premultiplied alpha — keeps edges soft against dark background.
+  float a = clamp(glow * 0.65, 0.0, 1.0);
+  gl_FragColor = vec4(col * a, a);
+}
+`
+
 export default function CursorAura() {
-  const auraRef = useRef<HTMLDivElement | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
   useEffect(() => {
-    // Skip on touch-only devices: there's no visible cursor to follow.
     if (typeof window === 'undefined') return
     if (window.matchMedia('(hover: none)').matches) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const aura = auraRef.current
-    if (!aura) return
+    const canvas = canvasRef.current
+    if (!canvas) return
 
-    // Target position (where the mouse actually is) vs. displayed position
-    // (where the aura is rendered). Each frame we ease the displayed
-    // position toward the target — produces the soft "trailing" feel
-    // instead of a 1:1 jump.
+    const gl = canvas.getContext('webgl', {
+      premultipliedAlpha: true,
+      alpha: true,
+      antialias: false,
+    }) as WebGLRenderingContext | null
+    if (!gl) return  // graceful no-op on ancient browsers
+
+    // ─── compile + link shader program ──────────────────────────────
+    const compile = (type: number, src: string): WebGLShader | null => {
+      const sh = gl.createShader(type)
+      if (!sh) return null
+      gl.shaderSource(sh, src)
+      gl.compileShader(sh)
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        console.error('[CursorAura] shader compile failed:', gl.getShaderInfoLog(sh))
+        gl.deleteShader(sh)
+        return null
+      }
+      return sh
+    }
+    const vs = compile(gl.VERTEX_SHADER, VERT)
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG)
+    if (!vs || !fs) return
+    const prog = gl.createProgram()!
+    gl.attachShader(prog, vs)
+    gl.attachShader(prog, fs)
+    gl.linkProgram(prog)
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.error('[CursorAura] link failed:', gl.getProgramInfoLog(prog))
+      return
+    }
+    gl.useProgram(prog)
+
+    // Fullscreen quad — two triangles covering clip space [-1,1].
+    const quad = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1])
+    const buf = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+    gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW)
+    const posLoc = gl.getAttribLocation(prog, 'aPos')
+    gl.enableVertexAttribArray(posLoc)
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0)
+
+    const uRes   = gl.getUniformLocation(prog, 'uResolution')
+    const uMouse = gl.getUniformLocation(prog, 'uMouse')
+    const uTime  = gl.getUniformLocation(prog, 'uTime')
+
+    // Additive blending — layers brighten dark backgrounds nicely.
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+
+    // ─── size & dpr ─────────────────────────────────────────────────
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2) // cap at 2 for perf
+      const w = window.innerWidth
+      const h = window.innerHeight
+      canvas.width = Math.floor(w * dpr)
+      canvas.height = Math.floor(h * dpr)
+      canvas.style.width = w + 'px'
+      canvas.style.height = h + 'px'
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.uniform2f(uRes, canvas.width, canvas.height)
+    }
+    resize()
+    window.addEventListener('resize', resize)
+
+    // ─── mouse tracking with lerp ───────────────────────────────────
     let targetX = window.innerWidth / 2
     let targetY = window.innerHeight / 2
     let currentX = targetX
     let currentY = targetY
-    let rafId = 0
-
-    const handleMove = (e: MouseEvent) => {
+    const onMove = (e: MouseEvent) => {
       targetX = e.clientX
       targetY = e.clientY
     }
+    window.addEventListener('mousemove', onMove, { passive: true })
 
+    // ─── RAF loop ───────────────────────────────────────────────────
+    const start = performance.now()
+    let rafId = 0
     const tick = () => {
-      // Lerp factor 0.12 — tuned to feel like MoonDev's glow. Lower = more
-      // laggy trail; higher = snappier. 1.0 would be instant.
-      currentX += (targetX - currentX) * 0.12
-      currentY += (targetY - currentY) * 0.12
-      aura.style.transform = `translate3d(${currentX - 300}px, ${currentY - 300}px, 0)`
+      // Lerp eases the movement — matches MoonDev's trailing feel.
+      currentX += (targetX - currentX) * 0.1
+      currentY += (targetY - currentY) * 0.1
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      gl.uniform2f(uMouse, currentX * dpr, currentY * dpr)
+      gl.uniform1f(uTime, (performance.now() - start) / 1000)
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.drawArrays(gl.TRIANGLES, 0, 6)
       rafId = requestAnimationFrame(tick)
     }
-
-    window.addEventListener('mousemove', handleMove, { passive: true })
     rafId = requestAnimationFrame(tick)
 
     return () => {
-      window.removeEventListener('mousemove', handleMove)
+      window.removeEventListener('resize', resize)
+      window.removeEventListener('mousemove', onMove)
       cancelAnimationFrame(rafId)
+      gl.deleteBuffer(buf)
+      gl.deleteProgram(prog)
+      gl.deleteShader(vs)
+      gl.deleteShader(fs)
     }
   }, [])
 
   return (
-    <div
+    <canvas
+      ref={canvasRef}
       aria-hidden="true"
       style={{
         position: 'fixed',
         inset: 0,
+        width: '100%',
+        height: '100%',
         pointerEvents: 'none',
-        // Behind content (which starts at z-index: 1 or higher in sections)
-        // but above the body background. If a section explicitly uses
-        // z-index: -1 for its own background, we're above that too, which
-        // is fine — the aura should sit on top of ambient gradients.
         zIndex: 0,
-        overflow: 'hidden',
       }}
-    >
-      <div
-        ref={auraRef}
-        style={{
-          width: '600px',
-          height: '600px',
-          borderRadius: '50%',
-          // Two layered gradients: a tight inner sky core + a wider purple
-          // halo. Blurred together, they read as a single luminous orb
-          // rather than a flat disc. Opacities kept low so page content
-          // still reads comfortably — this is ambience, not spotlight.
-          background:
-            'radial-gradient(circle at center, rgba(16,161,219,0.18) 0%, rgba(16,161,219,0.08) 25%, transparent 55%),' +
-            'radial-gradient(circle at center, rgba(106,70,217,0.10) 0%, transparent 70%)',
-          filter: 'blur(40px)',
-          willChange: 'transform',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          transform: 'translate3d(-9999px, -9999px, 0)',
-        }}
-      />
-    </div>
+    />
   )
 }
