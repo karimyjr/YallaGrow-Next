@@ -205,8 +205,8 @@ export default function AffiliatePage() {
               </div>
               <textarea placeholder="How do you plan to promote YallaGrow? *" rows={4} value={form.plan} onChange={e=>setForm({...form,plan:e.target.value})} style={{...inputStyle,marginBottom:'16px',resize:'vertical'}}/>
               <div style={{display:'flex',alignItems:'flex-start',gap:'12px',marginBottom:'10px',padding:'14px',background:'rgba(249,253,254,0.02)',border:'1px solid var(--glass-border)',borderRadius:'10px'}}>
-                <input type="checkbox" checked={form.terms} onChange={e=>setForm({...form,terms:e.target.checked})} style={{width:'18px',height:'18px',marginTop:'2px',accentColor:'var(--sky)',flexShrink:0,cursor: 'var(--cursor-link)'}}/>
-                <label style={{fontSize:'0.78rem',color:'rgba(249,253,254,0.6)',lineHeight:1.6,cursor: 'var(--cursor-link)'}}>
+                <input type="checkbox" checked={form.terms} onChange={e=>setForm({...form,terms:e.target.checked})} style={{width:'18px',height:'18px',marginTop:'2px',accentColor:'var(--sky)',flexShrink:0,cursor:'pointer'}}/>
+                <label style={{fontSize:'0.78rem',color:'rgba(249,253,254,0.6)',lineHeight:1.6,cursor:'pointer'}}>
                   I have read and agree to the <a href="#terms" style={{color:'var(--sky)'}}>Affiliate Terms & Conditions</a> and <Link href="/privacy" style={{color:'var(--sky)'}}>Privacy Policy</Link>. *
                 </label>
               </div>
@@ -215,8 +215,8 @@ export default function AffiliatePage() {
                   US COPPA / UK AADC rules for under-13s / under-18s even
                   though those don't apply directly in Lebanon. */}
               <div style={{display:'flex',alignItems:'flex-start',gap:'12px',marginBottom:'16px',padding:'14px',background:'rgba(249,253,254,0.02)',border:'1px solid var(--glass-border)',borderRadius:'10px'}}>
-                <input type="checkbox" checked={form.ageConfirm} onChange={e=>setForm({...form,ageConfirm:e.target.checked})} style={{width:'18px',height:'18px',marginTop:'2px',accentColor:'var(--sky)',flexShrink:0,cursor: 'var(--cursor-link)'}}/>
-                <label style={{fontSize:'0.78rem',color:'rgba(249,253,254,0.6)',lineHeight:1.6,cursor: 'var(--cursor-link)'}}>
+                <input type="checkbox" checked={form.ageConfirm} onChange={e=>setForm({...form,ageConfirm:e.target.checked})} style={{width:'18px',height:'18px',marginTop:'2px',accentColor:'var(--sky)',flexShrink:0,cursor:'pointer'}}/>
+                <label style={{fontSize:'0.78rem',color:'rgba(249,253,254,0.6)',lineHeight:1.6,cursor:'pointer'}}>
                   I confirm I am 18 or older. *
                 </label>
               </div>

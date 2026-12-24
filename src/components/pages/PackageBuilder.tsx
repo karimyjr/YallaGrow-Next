@@ -299,7 +299,7 @@ export default function PackageBuilder() {
                       <div key={o.v} onClick={() => setS({ ...s, marketing: o.v as 'organic' | 'paid' | 'both' })} style={{
                         background: s.marketing === o.v ? 'rgba(16,161,219,0.08)' : 'rgba(249,253,254,0.02)',
                         border: s.marketing === o.v ? '1.5px solid var(--sky)' : '1.5px solid var(--glass-border)',
-                        borderRadius: '12px', padding: '16px', textAlign: 'center', cursor: 'var(--cursor-link)', transition: 'all 0.2s',
+                        borderRadius: '12px', padding: '16px', textAlign: 'center', cursor: 'pointer', transition: 'all 0.2s',
                       }}>
                         <div style={{ color: 'var(--sky)', marginBottom: '8px', display: 'flex', justifyContent: 'center' }}>
                           <Icon name={o.icon as any} size={24} />
@@ -317,7 +317,7 @@ export default function PackageBuilder() {
                         { k: 'tiktok', label: 'TikTok Ads', icon: 'music', cpm: 2.5, ctr: 0.015, conv: 0.035 },
                       ].map(p => (
                         <div key={p.k} style={{ marginBottom: '10px', background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '12px', padding: '14px 16px' }}>
-                          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'var(--cursor-link)' }}>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
                             <input type="checkbox" checked={s.platforms[p.k as 'meta' | 'tiktok']} onChange={e => setS({ ...s, platforms: { ...s.platforms, [p.k]: e.target.checked } })} style={{ width: '18px', height: '18px', accentColor: 'var(--sky)' }} />
                             <Icon name={p.icon as any} size={16} color="var(--sky)" />
                             <span style={{ fontSize: '0.85rem', color: 'var(--white)', fontWeight: 500 }}>{p.label}</span>
@@ -369,7 +369,7 @@ export default function PackageBuilder() {
                     <div onClick={() => setS({ ...s, web: 'none', webBudget: 0 })} style={{
                       background: s.web === 'none' ? 'rgba(16,161,219,0.08)' : 'rgba(249,253,254,0.02)',
                       border: s.web === 'none' ? '1.5px solid var(--sky)' : '1.5px solid var(--glass-border)',
-                      borderRadius: '12px', padding: '20px 14px', textAlign: 'center', cursor: 'var(--cursor-link)', transition: 'all 0.2s',
+                      borderRadius: '12px', padding: '20px 14px', textAlign: 'center', cursor: 'pointer', transition: 'all 0.2s',
                     }}>
                       <div style={{ color: 'var(--text-muted)', marginBottom: '8px', display: 'flex', justifyContent: 'center' }}>
                         <Icon name="close" size={24} />
@@ -380,7 +380,7 @@ export default function PackageBuilder() {
                     <div onClick={() => setS({ ...s, web: 'yes' })} style={{
                       background: s.web === 'yes' ? 'rgba(16,161,219,0.08)' : 'rgba(249,253,254,0.02)',
                       border: s.web === 'yes' ? '1.5px solid var(--sky)' : '1.5px solid var(--glass-border)',
-                      borderRadius: '12px', padding: '20px 14px', textAlign: 'center', cursor: 'var(--cursor-link)', transition: 'all 0.2s',
+                      borderRadius: '12px', padding: '20px 14px', textAlign: 'center', cursor: 'pointer', transition: 'all 0.2s',
                     }}>
                       <div style={{ color: 'var(--sky)', marginBottom: '8px', display: 'flex', justifyContent: 'center' }}>
                         <Icon name="globe" size={24} />
@@ -391,7 +391,7 @@ export default function PackageBuilder() {
                     <div onClick={() => setS({ ...s, web: 'consultancy', webBudget: 0 })} style={{
                       background: s.web === 'consultancy' ? 'rgba(106,70,217,0.1)' : 'rgba(249,253,254,0.02)',
                       border: s.web === 'consultancy' ? '1.5px solid var(--purple)' : '1.5px solid var(--glass-border)',
-                      borderRadius: '12px', padding: '20px 14px', textAlign: 'center', cursor: 'var(--cursor-link)', transition: 'all 0.2s', position: 'relative',
+                      borderRadius: '12px', padding: '20px 14px', textAlign: 'center', cursor: 'pointer', transition: 'all 0.2s', position: 'relative',
                     }}>
                       <div style={{ position: 'absolute', top: '-8px', right: '10px', background: 'linear-gradient(135deg,var(--sky),var(--purple))', color: '#fff', fontSize: '0.55rem', fontWeight: 800, letterSpacing: '1px', padding: '2px 8px', borderRadius: '100px', textTransform: 'uppercase' }}>+ Free Audit</div>
                       <div style={{ color: 'var(--purple)', marginBottom: '8px', display: 'flex', justifyContent: 'center' }}>
@@ -508,7 +508,7 @@ export default function PackageBuilder() {
                       <div key={k} onClick={() => setS({ ...s, addons: { ...s.addons, [k]: !s.addons[k] } })} style={{
                         background: s.addons[k] ? 'rgba(16,161,219,0.08)' : 'rgba(249,253,254,0.02)',
                         border: s.addons[k] ? '1.5px solid var(--sky)' : '1.5px solid var(--glass-border)',
-                        borderRadius: '12px', padding: '14px', cursor: 'var(--cursor-link)', display: 'flex', alignItems: 'center', gap: '12px', transition: 'all 0.2s',
+                        borderRadius: '12px', padding: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', transition: 'all 0.2s',
                       }}>
                         <div style={{ width: '20px', height: '20px', borderRadius: '5px', border: `2px solid ${s.addons[k] ? 'var(--sky)' : 'var(--glass-border)'}`, background: s.addons[k] ? 'var(--sky)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--dark)' }}>
                           {s.addons[k] && <Icon name="check" size={12} strokeWidth={3} />}

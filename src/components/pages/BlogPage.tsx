@@ -42,7 +42,7 @@ export default function BlogPage() {
           {posts.map(p=>{
             const iconName = CATEGORY_ICONS[p.category] || 'edit'
             return (
-              <div key={p.id} style={{background:'var(--glass)',border:'1px solid var(--glass-border)',borderRadius:'16px',overflow:'hidden',transition:'all 0.3s',cursor: 'var(--cursor-link)'}}
+              <div key={p.id} style={{background:'var(--glass)',border:'1px solid var(--glass-border)',borderRadius:'16px',overflow:'hidden',transition:'all 0.3s',cursor:'pointer'}}
                 onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(16,161,219,0.2)';e.currentTarget.style.transform='translateY(-4px)'}}
                 onMouseLeave={e=>{e.currentTarget.style.borderColor='var(--glass-border)';e.currentTarget.style.transform='none'}}>
                 <div style={{background:'linear-gradient(135deg,rgba(16,161,219,0.08),rgba(106,70,217,0.06))',padding:'36px 24px',textAlign:'center',color:'var(--sky)'}}>

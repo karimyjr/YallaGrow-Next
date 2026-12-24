@@ -109,7 +109,7 @@ export default function ExitIntentPopup() {
             background: 'transparent',
             border: 'none',
             color: 'var(--text-muted)',
-            cursor: 'var(--cursor-link)',
+            cursor: 'pointer',
             width: '32px',
             height: '32px',
             borderRadius: '8px',

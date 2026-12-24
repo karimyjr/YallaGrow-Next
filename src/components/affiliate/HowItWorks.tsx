@@ -77,7 +77,7 @@ export default function HowItWorks({ id, title, bullets, accent = '#10a1db', for
           position: 'absolute', top: '10px', right: '10px',
           width: '24px', height: '24px', borderRadius: '6px',
           background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)',
-          color: 'rgba(255,255,255,0.6)', cursor: 'var(--cursor-link)',
+          color: 'rgba(255,255,255,0.6)', cursor: 'pointer',
           display: 'grid', placeItems: 'center',
           fontSize: '0.78rem', fontFamily: 'Inter, sans-serif',
         }}

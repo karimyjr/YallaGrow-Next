@@ -465,7 +465,7 @@ export function LinkBar({ link }: { link: string }) {
         style={{
           padding: '8px 14px', background: copied ? '#22c55e' : 'var(--sky)', color: '#080f1a',
           borderRadius: '9px', fontSize: '0.74rem', fontWeight: 700,
-          border: `1px solid ${copied ? '#22c55e' : 'var(--sky)'}`, cursor: 'var(--cursor-link)',
+          border: `1px solid ${copied ? '#22c55e' : 'var(--sky)'}`, cursor: 'pointer',
           fontFamily: 'Inter, sans-serif',
         }}
       >{copied ? 'Copied ✓' : 'Copy'}</button>
@@ -599,7 +599,7 @@ export function TemplateCard({ template, link, firstName }: { template: Template
             padding: '7px 13px', borderRadius: '8px',
             background: copied ? 'linear-gradient(180deg, #22c55e, #16a34a)' : 'var(--sky)',
             color: copied ? '#fff' : '#0a0f1a',
-            border: 'none', cursor: 'var(--cursor-link)', fontFamily: 'Inter, sans-serif',
+            border: 'none', cursor: 'pointer', fontFamily: 'Inter, sans-serif',
             whiteSpace: 'nowrap',
           }}
         >{copied ? 'Copied ✓' : 'Copy'}</button>
@@ -650,7 +650,7 @@ export function ObjectionCard({ objection }: { objection: Objection }) {
             background: copied ? '#22c55e' : 'rgba(255,255,255,0.1)',
             color: copied ? '#fff' : 'var(--white)',
             border: '1px solid rgba(255,255,255,0.12)',
-            cursor: 'var(--cursor-link)', fontFamily: 'Inter, sans-serif',
+            cursor: 'pointer', fontFamily: 'Inter, sans-serif',
             whiteSpace: 'nowrap',
           }}
         >{copied ? 'Copied ✓' : 'Copy'}</button>
@@ -675,7 +675,7 @@ export function FaqCard({ q, a }: { q: string; a: string }) {
           width: '100%', padding: '14px 18px',
           background: 'transparent', border: 'none', color: 'var(--white)',
           fontFamily: 'Inter, sans-serif', fontSize: '0.88rem', fontWeight: 600,
-          cursor: 'var(--cursor-link)',
+          cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           gap: '10px', textAlign: 'left',
         }}

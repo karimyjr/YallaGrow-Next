@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/Icons'
 export default function Footer() {
   return (
     <footer style={{ background: 'rgba(0,0,0,0.3)', borderTop: '1px solid var(--glass-border)', padding: '60px 6% 32px' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr 1fr', gap: '40px', marginBottom: '40px' }} className="footer-grid">
+      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr 1.4fr', gap: '40px', marginBottom: '48px' }} className="footer-grid">
         {/* Brand column */}
         <div>
           <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: '1.3rem', marginBottom: '12px' }}>
@@ -143,54 +143,14 @@ export default function Footer() {
           </Link>
         </div>
 
-      </div>
-
-      {/* PARTNER BADGES — MK7-style credibility row. Only display certs
-          we actually hold. Karim confirmed all three (Google Partner,
-          Shopify Partner, Meta Blueprint) in the redesign brief. If any
-          of these lapse, remove the entry — displaying a cert you don't
-          hold is a trademark violation and ad-platform policy breach. */}
-      <div style={{
-        borderTop: '1px solid var(--glass-border)',
-        padding: '28px 0',
-        display: 'flex',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: '14px',
-        marginBottom: '8px',
-      }}>
-        <span style={{ fontSize: '0.64rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-dim)', marginRight: '8px' }}>
-          Certified
-        </span>
-        {[
-          { label: 'Google Partner', sub: 'Ads certified' },
-          { label: 'Meta Blueprint', sub: 'Media buyer' },
-          { label: 'Shopify Partner', sub: 'Store builder' },
-        ].map(b => (
-          <div
-            key={b.label}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '8px 16px',
-              background: 'rgba(249,253,254,0.03)',
-              border: '1px solid var(--glass-border)',
-              borderRadius: '10px',
-            }}
-          >
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--sky)', flexShrink: 0 }} />
-            <div>
-              <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--white)', lineHeight: 1.2 }}>
-                {b.label}
-              </div>
-              <div style={{ fontSize: '0.64rem', color: 'var(--text-dim)', letterSpacing: '0.3px' }}>
-                {b.sub}
-              </div>
-            </div>
-          </div>
-        ))}
+        {/* Newsletter column */}
+        <div>
+          <h4 style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--sky)', marginBottom: '16px' }}>Newsletter</h4>
+          <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '14px', fontWeight: 300 }}>
+            Monthly growth tips for Lebanese businesses. No fluff, no spam.
+          </p>
+          <NewsletterForm source="footer" />
+        </div>
       </div>
 
       {/* Bottom bar — business identification + legal pages per

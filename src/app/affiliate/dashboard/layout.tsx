@@ -409,7 +409,7 @@ function StatusGate({ status, email, onSignOut }: { status: string; email: strin
               border: '1px solid rgba(255,255,255,0.1)',
               color: 'rgba(255,255,255,0.75)',
               fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: '0.84rem',
-              cursor: 'var(--cursor-link)',
+              cursor: 'pointer',
             }}
           >Sign out</button>
         </div>

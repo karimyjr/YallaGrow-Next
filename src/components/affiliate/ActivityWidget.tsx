@@ -129,7 +129,7 @@ export default function ActivityWidget() {
           style={{
             padding: '8px 14px', borderRadius: '9px',
             background: opened ? 'rgba(255,255,255,0.08)' : 'linear-gradient(135deg, #10a1db, #8d5cff)',
-            color: '#fff', border: 'none', cursor: 'var(--cursor-link)',
+            color: '#fff', border: 'none', cursor: 'pointer',
             fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: '0.76rem',
           }}
         >{opened ? 'Cancel' : '+ Log it'}</button>

@@ -256,7 +256,7 @@ export default function AdminAffiliatesPage() {
             background: tab === t.id ? 'rgba(16,161,219,0.08)' : 'transparent',
             border: 'none',
             borderBottom: tab === t.id ? '2px solid var(--sky)' : '2px solid transparent',
-            padding: '12px 20px', cursor: 'var(--cursor-link)',
+            padding: '12px 20px', cursor: 'pointer',
             color: tab === t.id ? 'var(--sky)' : 'var(--text-muted)',
             fontSize: '0.88rem', fontWeight: 600, fontFamily: 'Inter,sans-serif',
             marginBottom: '-1px',
@@ -324,7 +324,7 @@ export default function AdminAffiliatesPage() {
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '8px' }}>Commission Rate</div>
             <div style={{ display: 'flex', gap: '6px', marginBottom: '12px', flexWrap: 'wrap' }}>
               {[20, 25, 30, 35, 40].map(r => (
-                <button key={r} onClick={() => setRate(r)} style={{ background: rate === r ? 'var(--sky)' : 'transparent', color: rate === r ? 'var(--dark)' : 'var(--text-muted)', border: '1px solid ' + (rate === r ? 'var(--sky)' : 'var(--glass-border)'), padding: '6px 14px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 700, cursor: 'var(--cursor-link)' }}>{r}%</button>
+                <button key={r} onClick={() => setRate(r)} style={{ background: rate === r ? 'var(--sky)' : 'transparent', color: rate === r ? 'var(--dark)' : 'var(--text-muted)', border: '1px solid ' + (rate === r ? 'var(--sky)' : 'var(--glass-border)'), padding: '6px 14px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}>{r}%</button>
               ))}
             </div>
             {invoice && (
@@ -542,7 +542,7 @@ function ResourceEditor({ resource, onClose, onDelete }: { resource: Resource; o
 
   return (
     <div style={{ padding: '32px 24px', maxWidth: '1000px', margin: '0 auto' }}>
-      <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--sky)', fontSize: '0.85rem', cursor: 'var(--cursor-link)', marginBottom: '20px' }}>← Back to Resources</button>
+      <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--sky)', fontSize: '0.85rem', cursor: 'pointer', marginBottom: '20px' }}>← Back to Resources</button>
 
       <h2 style={{ fontFamily: 'Syne,sans-serif', fontWeight: 800, fontSize: '1.4rem', color: 'var(--white)', marginBottom: '20px' }}>Editing: {meta.title}</h2>
 
@@ -613,7 +613,7 @@ function ResourceEditor({ resource, onClose, onDelete }: { resource: Resource; o
       <div style={{ background: 'rgba(255,77,77,0.03)', border: '1px solid rgba(255,77,77,0.15)', borderRadius: '14px', padding: '20px' }}>
         <h3 style={{ fontSize: '0.8rem', color: '#ff4d4d', margin: '0 0 8px', fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase' }}>Danger Zone</h3>
         <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '12px' }}>Permanently delete this resource and all its content. Cannot be undone.</p>
-        <button onClick={onDelete} style={{ background: 'rgba(255,77,77,0.1)', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.3)', padding: '8px 16px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'var(--cursor-link)' }}>Delete Resource</button>
+        <button onClick={onDelete} style={{ background: 'rgba(255,77,77,0.1)', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.3)', padding: '8px 16px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}>Delete Resource</button>
       </div>
     </div>
   )
@@ -621,11 +621,11 @@ function ResourceEditor({ resource, onClose, onDelete }: { resource: Resource; o
 
 // === Shared styles ===
 const inputStyle: React.CSSProperties = { background: 'rgba(249,253,254,0.03)', border: '1px solid var(--glass-border)', borderRadius: '8px', padding: '10px 12px', color: 'var(--white)', fontFamily: 'Inter,sans-serif', fontSize: '0.85rem', outline: 'none', width: '100%' }
-const btnPrimary: React.CSSProperties = { background: 'var(--sky)', color: 'var(--dark)', border: 'none', padding: '7px 14px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'var(--cursor-link)', fontFamily: 'Inter,sans-serif' }
-const btnGreen: React.CSSProperties = { background: 'rgba(16,219,100,0.1)', color: '#16db64', border: '1px solid rgba(16,219,100,0.3)', padding: '5px 12px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, cursor: 'var(--cursor-link)' }
-const btnRed: React.CSSProperties = { background: 'rgba(255,77,77,0.1)', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.3)', padding: '5px 12px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, cursor: 'var(--cursor-link)' }
-const btnDelete: React.CSSProperties = { background: 'transparent', color: 'var(--text-dim)', border: '1px solid var(--glass-border)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'var(--cursor-link)' }
-const btnSmall: React.CSSProperties = { background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--glass-border)', padding: '4px 8px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'var(--cursor-link)' }
+const btnPrimary: React.CSSProperties = { background: 'var(--sky)', color: 'var(--dark)', border: 'none', padding: '7px 14px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'Inter,sans-serif' }
+const btnGreen: React.CSSProperties = { background: 'rgba(16,219,100,0.1)', color: '#16db64', border: '1px solid rgba(16,219,100,0.3)', padding: '5px 12px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }
+const btnRed: React.CSSProperties = { background: 'rgba(255,77,77,0.1)', color: '#ff4d4d', border: '1px solid rgba(255,77,77,0.3)', padding: '5px 12px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }
+const btnDelete: React.CSSProperties = { background: 'transparent', color: 'var(--text-dim)', border: '1px solid var(--glass-border)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer' }
+const btnSmall: React.CSSProperties = { background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--glass-border)', padding: '4px 8px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer' }
 const statusActive: React.CSSProperties = { fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', padding: '3px 10px', borderRadius: '100px', letterSpacing: '1px', background: 'rgba(16,219,100,0.1)', color: '#16db64', border: 'none' }
 const statusSuspended: React.CSSProperties = { fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', padding: '3px 10px', borderRadius: '100px', letterSpacing: '1px', background: 'rgba(255,193,7,0.1)', color: '#ffc107', border: 'none' }
 const statusRejected: React.CSSProperties = { fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', padding: '3px 10px', borderRadius: '100px', letterSpacing: '1px', background: 'rgba(255,77,77,0.1)', color: '#ff4d4d' }

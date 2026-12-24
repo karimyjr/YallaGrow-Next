@@ -100,10 +100,10 @@ export default function AdminPackages() {
               {p.feats.map((f, fi) => (
                 <div key={fi} style={{ display:'flex', gap:'6px', marginBottom:'6px' }}>
                   <input value={f} onChange={e=>updateFeat(pi,fi,e.target.value)} style={{...inputStyle,marginBottom:0}}/>
-                  <button onClick={()=>removeFeat(pi,fi)} style={{ background:'rgba(255,77,77,0.1)', border:'1px solid rgba(255,77,77,0.2)', borderRadius:'6px', color:'#ff4d4d', cursor: 'var(--cursor-link)', padding:'0 8px', fontSize:'0.8rem', flexShrink:0 }}>×</button>
+                  <button onClick={()=>removeFeat(pi,fi)} style={{ background:'rgba(255,77,77,0.1)', border:'1px solid rgba(255,77,77,0.2)', borderRadius:'6px', color:'#ff4d4d', cursor:'pointer', padding:'0 8px', fontSize:'0.8rem', flexShrink:0 }}>×</button>
                 </div>
               ))}
-              <button onClick={()=>addFeat(pi)} style={{ fontSize:'0.72rem', color:'var(--sky)', background:'rgba(16,161,219,0.08)', border:'1px solid rgba(16,161,219,0.2)', borderRadius:'7px', padding:'6px 12px', cursor: 'var(--cursor-link)', fontFamily:'Inter,sans-serif', marginTop:'4px' }}>+ Add Feature</button>
+              <button onClick={()=>addFeat(pi)} style={{ fontSize:'0.72rem', color:'var(--sky)', background:'rgba(16,161,219,0.08)', border:'1px solid rgba(16,161,219,0.2)', borderRadius:'7px', padding:'6px 12px', cursor:'pointer', fontFamily:'Inter,sans-serif', marginTop:'4px' }}>+ Add Feature</button>
             </div>
           </div>
         ))}

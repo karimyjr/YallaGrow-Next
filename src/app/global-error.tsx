@@ -65,7 +65,7 @@ export default function GlobalError({
                 fontSize: '0.9rem',
                 fontWeight: 700,
                 border: 'none',
-                cursor: 'var(--cursor-link)',
+                cursor: 'pointer',
               }}
             >
               Try again
@@ -100,7 +100,7 @@ export default function GlobalError({
               <summary style={{
                 fontSize: '0.78rem',
                 color: 'rgba(249,253,254,0.5)',
-                cursor: 'var(--cursor-link)',
+                cursor: 'pointer',
                 fontWeight: 600,
               }}>
                 Technical details (for debugging)

@@ -314,7 +314,7 @@ export default function QuizPage() {
                   display: 'flex', alignItems: 'center', gap: '16px',
                   background: answers[currentStepData.key] === o.v ? 'rgba(16,161,219,0.07)' : 'rgba(249,253,254,0.03)',
                   border: answers[currentStepData.key] === o.v ? '1.5px solid var(--sky)' : '1.5px solid var(--glass-border)',
-                  borderRadius: '14px', padding: '16px 20px', cursor: 'var(--cursor-link)',
+                  borderRadius: '14px', padding: '16px 20px', cursor: 'pointer',
                   transition: 'all 0.2s', textAlign: 'left', width: '100%',
                   fontFamily: 'Inter,sans-serif',
                 }}
@@ -352,7 +352,7 @@ export default function QuizPage() {
                   <div key={o.v} onClick={() => toggleMulti(currentStepData.key, o.v)} style={{
                     background: selected ? 'rgba(16,161,219,0.07)' : 'rgba(249,253,254,0.03)',
                     border: selected ? '1.5px solid var(--sky)' : '1.5px solid var(--glass-border)',
-                    borderRadius: '12px', padding: '14px 16px', cursor: 'var(--cursor-link)',
+                    borderRadius: '12px', padding: '14px 16px', cursor: 'pointer',
                     display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s',
                   }}>
                     <div style={{ width: '20px', height: '20px', borderRadius: '5px', border: `2px solid ${selected ? 'var(--sky)' : 'var(--glass-border)'}`, background: selected ? 'var(--sky)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--dark)' }}>
@@ -365,7 +365,7 @@ export default function QuizPage() {
               })}
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <button onClick={() => setStep(step + 1)} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.78rem', cursor: 'var(--cursor-link)', fontFamily: 'Inter,sans-serif' }}>
+              <button onClick={() => setStep(step + 1)} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'Inter,sans-serif' }}>
                 Skip this step
               </button>
               <button onClick={() => setStep(step + 1)} className="btn-primary">Continue →</button>
@@ -375,7 +375,7 @@ export default function QuizPage() {
 
         {step === 6 && currentStepData && (
           <div style={{ textAlign: 'center', marginTop: '20px' }}>
-            <button onClick={goToProcessing} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.78rem', cursor: 'var(--cursor-link)', fontFamily: 'Inter,sans-serif' }}>
+            <button onClick={goToProcessing} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'Inter,sans-serif' }}>
               Skip → See Results
             </button>
           </div>
@@ -435,7 +435,7 @@ export default function QuizPage() {
               <button onClick={() => setStep(9)} className="btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>Customize My Plan</button>
             </div>
             <div style={{ textAlign: 'center', marginTop: '16px' }}>
-              <button onClick={reset} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.72rem', cursor: 'var(--cursor-link)' }}>← Start Over</button>
+              <button onClick={reset} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.72rem', cursor: 'pointer' }}>← Start Over</button>
             </div>
           </div>
         )}
@@ -458,7 +458,7 @@ export default function QuizPage() {
                 <div key={a.id} onClick={() => setAddons({ ...addons, [a.id]: !addons[a.id] })} style={{
                   background: addons[a.id] ? 'rgba(16,161,219,0.07)' : 'rgba(249,253,254,0.03)',
                   border: addons[a.id] ? '1.5px solid var(--sky)' : '1.5px solid var(--glass-border)',
-                  borderRadius: '12px', padding: '12px 14px', cursor: 'var(--cursor-link)',
+                  borderRadius: '12px', padding: '12px 14px', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s',
                 }}>
                   <div style={{ width: '20px', height: '20px', borderRadius: '5px', border: `2px solid ${addons[a.id] ? 'var(--sky)' : 'var(--glass-border)'}`, background: addons[a.id] ? 'var(--sky)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--dark)' }}>
@@ -473,7 +473,7 @@ export default function QuizPage() {
               ))}
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <button onClick={goBack} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.78rem', cursor: 'var(--cursor-link)', fontFamily: 'Inter,sans-serif' }}>← Back</button>
+              <button onClick={goBack} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'Inter,sans-serif' }}>← Back</button>
               <button onClick={() => setStep(10)} className="btn-primary">See Final Summary →</button>
             </div>
           </div>
@@ -504,7 +504,7 @@ export default function QuizPage() {
               </p>
             </div>
             <div style={{ textAlign: 'center', marginTop: '20px' }}>
-              <button onClick={reset} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.72rem', cursor: 'var(--cursor-link)' }}>← Start Over</button>
+              <button onClick={reset} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.72rem', cursor: 'pointer' }}>← Start Over</button>
             </div>
           </div>
         )}
@@ -551,7 +551,7 @@ export default function QuizPage() {
               </div>
               <button type="button" onClick={() => setBookingOpen(false)} aria-label="Close" style={{
                 background: 'transparent', border: 'none', color: 'var(--text-dim)',
-                cursor: 'var(--cursor-link)', padding: '4px', fontSize: '1.2rem', lineHeight: 1,
+                cursor: 'pointer', padding: '4px', fontSize: '1.2rem', lineHeight: 1,
               }}>×</button>
             </div>
 
@@ -582,7 +582,7 @@ export default function QuizPage() {
                   ...modalInput,
                   width: '140px',
                   flexShrink: 0,
-                  cursor: 'var(--cursor-link)',
+                  cursor: 'pointer',
                   // Keep room for the native dropdown caret
                   paddingRight: '10px',
                 }}

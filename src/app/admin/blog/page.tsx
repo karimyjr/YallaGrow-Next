@@ -152,7 +152,7 @@ export default function AdminBlogPage() {
       <div style={{ padding: '32px 24px', maxWidth: '1000px', margin: '0 auto' }}>
         <button onClick={() => setEditing(null)} style={{
           background: 'none', border: 'none', color: 'var(--sky)',
-          fontSize: '0.85rem', cursor: 'var(--cursor-link)', marginBottom: '20px',
+          fontSize: '0.85rem', cursor: 'pointer', marginBottom: '20px',
         }}>← Back to Posts</button>
 
         <h2 style={{ fontFamily: 'Syne,sans-serif', fontWeight: 800, fontSize: '1.4rem', color: 'var(--white)', marginBottom: '20px' }}>
@@ -274,11 +274,11 @@ export default function AdminBlogPage() {
         <div style={{ background: 'var(--glass)', border: '1px solid var(--glass-border)', borderRadius: '14px', padding: '20px', marginBottom: '20px' }}>
           <h3 style={{ fontSize: '0.85rem', color: 'var(--white)', marginBottom: '14px', fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase' }}>Settings</h3>
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'var(--cursor-link)' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
               <input type="checkbox" checked={editing.published} onChange={e => updateEditing({ published: e.target.checked })} style={{ width: '18px', height: '18px', accentColor: 'var(--sky)' }} />
               <span style={{ fontSize: '0.85rem', color: 'var(--white)' }}>Published (visible to public)</span>
             </label>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'var(--cursor-link)' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
               <input type="checkbox" checked={editing.featured} onChange={e => updateEditing({ featured: e.target.checked })} style={{ width: '18px', height: '18px', accentColor: 'var(--sky)' }} />
               <span style={{ fontSize: '0.85rem', color: 'var(--white)' }}>Featured (show at top)</span>
             </label>
@@ -374,7 +374,7 @@ function ToolbarBtn({ onClick, children }: { onClick: () => void; children: Reac
         padding: '5px 10px',
         borderRadius: '6px',
         fontSize: '0.75rem',
-        cursor: 'var(--cursor-link)',
+        cursor: 'pointer',
         fontFamily: 'Inter, sans-serif',
         transition: 'all 0.15s',
       }}
@@ -386,7 +386,7 @@ function ToolbarBtn({ onClick, children }: { onClick: () => void; children: Reac
 
 const inputStyle: React.CSSProperties = { background: 'rgba(249,253,254,0.03)', border: '1px solid var(--glass-border)', borderRadius: '8px', padding: '10px 12px', color: 'var(--white)', fontFamily: 'Inter,sans-serif', fontSize: '0.85rem', outline: 'none', width: '100%' }
 const labelStyle: React.CSSProperties = { fontSize: '0.7rem', color: 'var(--text-dim)', marginBottom: '6px', display: 'block', fontWeight: 600, letterSpacing: '0.5px' }
-const btnPrimary: React.CSSProperties = { background: 'var(--sky)', color: 'var(--dark)', border: 'none', padding: '7px 14px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'var(--cursor-link)', fontFamily: 'Inter,sans-serif' }
-const btnDelete: React.CSSProperties = { background: 'transparent', color: 'var(--text-dim)', border: '1px solid var(--glass-border)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'var(--cursor-link)', display: 'inline-flex', alignItems: 'center' }
-const statusActive: React.CSSProperties = { fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', padding: '3px 10px', borderRadius: '100px', letterSpacing: '1px', background: 'rgba(16,219,100,0.1)', color: '#16db64', border: '1px solid rgba(16,219,100,0.25)', cursor: 'var(--cursor-link)' }
-const statusSuspended: React.CSSProperties = { fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', padding: '3px 10px', borderRadius: '100px', letterSpacing: '1px', background: 'rgba(255,193,7,0.1)', color: '#ffc107', border: '1px solid rgba(255,193,7,0.25)', cursor: 'var(--cursor-link)' }
+const btnPrimary: React.CSSProperties = { background: 'var(--sky)', color: 'var(--dark)', border: 'none', padding: '7px 14px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'Inter,sans-serif' }
+const btnDelete: React.CSSProperties = { background: 'transparent', color: 'var(--text-dim)', border: '1px solid var(--glass-border)', padding: '5px 10px', borderRadius: '6px', fontSize: '0.72rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }
+const statusActive: React.CSSProperties = { fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', padding: '3px 10px', borderRadius: '100px', letterSpacing: '1px', background: 'rgba(16,219,100,0.1)', color: '#16db64', border: '1px solid rgba(16,219,100,0.25)', cursor: 'pointer' }
+const statusSuspended: React.CSSProperties = { fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', padding: '3px 10px', borderRadius: '100px', letterSpacing: '1px', background: 'rgba(255,193,7,0.1)', color: '#ffc107', border: '1px solid rgba(255,193,7,0.25)', cursor: 'pointer' }

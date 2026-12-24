@@ -103,7 +103,7 @@ export default function PerformancePartnership() {
           flex: 1, padding: '11px 16px', borderRadius: '10px',
           background: activeModel === 1 ? 'linear-gradient(135deg,var(--sky),var(--purple))' : 'transparent',
           color: activeModel === 1 ? '#fff' : 'var(--text-muted)',
-          border: 'none', cursor: 'var(--cursor-link)',
+          border: 'none', cursor: 'pointer',
           fontFamily: 'Inter,sans-serif', fontSize: '0.78rem', fontWeight: 700,
           transition: 'all 0.2s',
         }}>Model 1 — Net Profit Share</button>
@@ -111,7 +111,7 @@ export default function PerformancePartnership() {
           flex: 1, padding: '11px 16px', borderRadius: '10px',
           background: activeModel === 2 ? 'linear-gradient(135deg,var(--sky),var(--purple))' : 'transparent',
           color: activeModel === 2 ? '#fff' : 'var(--text-muted)',
-          border: 'none', cursor: 'var(--cursor-link)',
+          border: 'none', cursor: 'pointer',
           fontFamily: 'Inter,sans-serif', fontSize: '0.78rem', fontWeight: 700,
           transition: 'all 0.2s',
         }}>Model 2 — Per Sale Commission</button>

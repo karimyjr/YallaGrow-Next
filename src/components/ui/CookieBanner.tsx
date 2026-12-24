@@ -38,7 +38,7 @@ export default function CookieBanner() {
         <Link href="/cookies" style={{ color: 'var(--sky)' }}>Cookie Policy</Link>.</span>
       </p>
       <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
-        <button onClick={decline} style={{ padding: '8px 16px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600, border: '1px solid var(--glass-border)', background: 'transparent', color: 'var(--text-muted)', cursor: 'var(--cursor-link)' }}>
+        <button onClick={decline} style={{ padding: '8px 16px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600, border: '1px solid var(--glass-border)', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer' }}>
           Decline
         </button>
         <button onClick={accept} className="btn-primary" style={{ padding: '8px 20px' }}>

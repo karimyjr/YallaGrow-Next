@@ -9,8 +9,6 @@ import ExitIntentPopup from '@/components/ui/ExitIntentPopup'
 import { ToastProvider } from '@/components/ui/Toast'
 import StickyMobileCTA from '@/components/ui/StickyMobileCTA'
 import Analytics from '@/components/Analytics'
-import LenisProvider from '@/components/ui/LenisProvider'
-import CursorAura from '@/components/ui/CursorAura'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://yallagrow.net'),
@@ -130,8 +128,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <LenisProvider />
-        <CursorAura />
         <ToastProvider>
   <MaintenanceGate>
     <Navbar />

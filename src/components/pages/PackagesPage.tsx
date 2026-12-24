@@ -166,7 +166,7 @@ export default function PackagesPage() {
                   </li>
                 ))}
               </ul>
-              <a href={process.env.NEXT_PUBLIC_BOOKING_URL} target="_blank" rel="noopener" style={{ width: '100%', padding: '14px', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 700, cursor: 'var(--cursor-link)', fontFamily: 'Inter, sans-serif', transition: 'all 0.25s', textAlign: 'center', textDecoration: 'none', display: 'block', background: p.featured ? 'var(--sky)' : 'transparent', color: p.featured ? 'var(--dark)' : 'var(--sky)', border: p.featured ? '1px solid var(--sky)' : '1px solid rgba(16,161,219,0.3)' }}>
+              <a href={process.env.NEXT_PUBLIC_BOOKING_URL} target="_blank" rel="noopener" style={{ width: '100%', padding: '14px', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'Inter, sans-serif', transition: 'all 0.25s', textAlign: 'center', textDecoration: 'none', display: 'block', background: p.featured ? 'var(--sky)' : 'transparent', color: p.featured ? 'var(--dark)' : 'var(--sky)', border: p.featured ? '1px solid var(--sky)' : '1px solid rgba(16,161,219,0.3)' }}>
                 Book a Free Strategy Call
               </a>
             </div>

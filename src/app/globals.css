@@ -17,9 +17,6 @@
   --glass-hover: rgba(249,253,254,0.07);
   --glass-border: rgba(249,253,254,0.08);
   --glass-border-hover: rgba(16,161,219,0.3);
-  /* Branded cursors — swap the SVG once to change site-wide. */
-  --cursor-default: url('/cursors/default.svg') 10 10, auto;
-  --cursor-link: url('/cursors/pointer.svg') 14 14, pointer;
   --text-muted: rgba(249,253,254,0.45);
   --text-dim: rgba(249,253,254,0.25);
   --transition: cubic-bezier(0.16,1,0.3,1);
@@ -38,68 +35,7 @@ body {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  /* Custom branded cursor (ported from moondev.solutions). The hotspot
-     numbers (10 10) point to the centre of the 20x20 SVG dot so clicks
-     land on the right pixel. Falls back to `auto` where SVG cursors
-     aren't supported (none of the current evergreen browsers, but safe). */
-  cursor: var(--cursor-default);
 }
-
-/* Pointer cursor on anything interactive — matches moondev.solutions'
-   `var(--cursor-link)` pattern. 14 14 centres the larger 28x28 ring.
-   Explicit per-class entries for .btn-primary / .btn-secondary because
-   their inline `cursor:` rules below (specificity 0,1,0) beat the
-   element-type selector here (0,0,1) without them. */
-a, a *,
-button, button *,
-.btn-primary, .btn-secondary,
-[role="button"]:not([aria-disabled="true"]),
-[role="link"],
-input[type="button"], input[type="submit"], input[type="reset"],
-input[type="checkbox"], input[type="radio"], input[type="file"],
-label[for],
-select,
-summary {
-  cursor: var(--cursor-link);
-}
-
-/* Keep the text cursor on actual text inputs — a pointer there feels wrong. */
-input[type="text"], input[type="email"], input[type="password"],
-input[type="tel"], input[type="url"], input[type="search"],
-input[type="number"], textarea {
-  cursor: text;
-}
-
-/* Lenis adds these classes to <html> while it's driving the scroll. */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: clip; }
-
-/* Infinite scrolling marquee (BlueDge-inspired hero strip). */
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@keyframes marquee-right {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
-.marquee-track { animation: marquee-left 32s linear infinite; }
-.marquee-track-reverse { animation: marquee-right 32s linear infinite; }
-.marquee:hover .marquee-track,
-.marquee:hover .marquee-track-reverse { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track, .marquee-track-reverse { animation: none; }
-}
-
-/* FAQ: hide the default triangle on <summary> across browsers so our
-   custom + icon is the only disclosure indicator. Chrome/Firefox honour
-   list-style:none; Safari needs the webkit pseudo-element hidden. */
-summary::-webkit-details-marker { display: none; }
-summary { list-style: none; }
-details[open] summary span[aria-hidden="true"],
-details[open] > summary > span:last-child { transform: rotate(45deg); }
 
 h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
 ::-webkit-scrollbar { width: 6px; }
@@ -131,7 +67,7 @@ h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
   font-size: 0.88rem;
   font-weight: 700;
   border: 1px solid var(--sky);
-  cursor: var(--cursor-link);
+  cursor: pointer;
   font-family: 'Inter', sans-serif;
   transition: all 0.25s var(--transition);
   display: inline-flex;
@@ -150,7 +86,7 @@ h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
   font-size: 0.88rem;
   font-weight: 500;
   border: 1px solid var(--glass-border);
-  cursor: var(--cursor-link);
+  cursor: pointer;
   font-family: 'Inter', sans-serif;
   transition: all 0.25s var(--transition);
   display: inline-flex;

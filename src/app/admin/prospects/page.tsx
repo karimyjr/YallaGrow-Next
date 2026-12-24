@@ -187,7 +187,7 @@ function Chip({ active, label, color, onClick }: { active: boolean; label: strin
         background: active ? `${c}2a` : 'rgba(255,255,255,0.03)',
         border: `1px solid ${active ? `${c}66` : 'rgba(255,255,255,0.08)'}`,
         color: active ? '#fff' : 'rgba(255,255,255,0.7)',
-        fontSize: '0.7rem', fontWeight: 600, cursor: 'var(--cursor-link)', fontFamily: 'Inter, sans-serif',
+        fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'Inter, sans-serif',
       }}
     >{label}</button>
   )
@@ -240,7 +240,7 @@ function AdminProspectRow({ prospect: p, onPatch }: { prospect: Prospect; onPatc
             style={{
               fontSize: '0.66rem', fontWeight: 800, padding: '5px 10px', borderRadius: '5px',
               background: `${stage.color}18`, color: stage.color, border: `1px solid ${stage.color}66`,
-              textTransform: 'uppercase', letterSpacing: '1.2px', cursor: 'var(--cursor-link)', outline: 'none',
+              textTransform: 'uppercase', letterSpacing: '1.2px', cursor: 'pointer', outline: 'none',
               fontFamily: 'Inter, sans-serif', appearance: 'none',
             }}
           >
@@ -252,7 +252,7 @@ function AdminProspectRow({ prospect: p, onPatch }: { prospect: Prospect; onPatc
             style={{
               fontSize: '0.68rem', padding: '5px 10px', borderRadius: '6px',
               background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
-              color: 'rgba(255,255,255,0.75)', cursor: 'var(--cursor-link)', fontFamily: 'Inter, sans-serif',
+              color: 'rgba(255,255,255,0.75)', cursor: 'pointer', fontFamily: 'Inter, sans-serif',
             }}
           >{expanded ? 'Close' : 'Notes'}</button>
         </div>

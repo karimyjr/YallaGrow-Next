@@ -93,7 +93,7 @@ export default function AffiliateOverviewPage() {
             padding: '7px 14px', fontSize: '0.72rem',
             color: 'var(--text-muted)',
             background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: '8px', cursor: 'var(--cursor-link)', fontFamily: 'Inter, sans-serif',
+            borderRadius: '8px', cursor: 'pointer', fontFamily: 'Inter, sans-serif',
           }}
         >Refresh</button>
       </div>
@@ -138,7 +138,7 @@ export default function AffiliateOverviewPage() {
                   background: copied ? 'linear-gradient(180deg, #22c55e, #16a34a)' : '#fff',
                   color: copied ? '#fff' : '#0a0f1a',
                   fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: '0.8rem',
-                  border: 'none', cursor: 'var(--cursor-link)',
+                  border: 'none', cursor: 'pointer',
                   boxShadow: copied ? '0 10px 24px -10px rgba(34,197,94,0.6)' : '0 10px 24px -10px rgba(255,255,255,0.5)',
                   transition: 'all 0.2s',
                 }}
@@ -366,7 +366,7 @@ export default function AffiliateOverviewPage() {
             onClick={copyLink}
             style={{
               fontFamily: 'JetBrains Mono, ui-monospace, monospace',
-              fontSize: '0.82rem', color: '#fff', wordBreak: 'break-all', cursor: 'var(--cursor-link)',
+              fontSize: '0.82rem', color: '#fff', wordBreak: 'break-all', cursor: 'pointer',
             }}
             title="Click to copy"
           >{referralLink}</div>
@@ -378,7 +378,7 @@ export default function AffiliateOverviewPage() {
           style={{
             padding: '9px 16px', background: copied ? '#22c55e' : 'var(--sky)', color: '#080f1a',
             borderRadius: '10px', fontSize: '0.76rem', fontWeight: 700,
-            border: `1px solid ${copied ? '#22c55e' : 'var(--sky)'}`, cursor: 'var(--cursor-link)',
+            border: `1px solid ${copied ? '#22c55e' : 'var(--sky)'}`, cursor: 'pointer',
             fontFamily: 'Inter, sans-serif',
           }}
         >{copied ? 'Copied ✓' : 'Copy link'}</button>
